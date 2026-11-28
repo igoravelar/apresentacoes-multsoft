@@ -65,8 +65,7 @@ def html_web(n=125, sub=10):
         <div class="wb-janela">
           <div class="wb-chrome"><i></i><i></i><i></i><div class="wb-url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>app.multbovinos.com.br/#/app/dashboard</div></div>
           <div class="wb-tela">
-            <header class="wb-top"><span class="wb-logo">{VACA}</span>
-              <button type="button" data-wb="menu">Menu</button><button type="button" data-wb="dash">Dashboard</button><button type="button" data-wb="toast" data-msg="Abrindo Indicadores">Indicadores</button>
+            <header class="wb-top"><button type="button" class="wb-menubt" data-wb="menu"><img class="wb-logo" src="assets/erp-senior/icone-mb.webp?v=1" alt="MultBovinos">Menu</button><button type="button" data-wb="dash">Dashboard</button><button type="button" data-wb="toast" data-msg="Abrindo Indicadores">Indicadores</button>
               <button type="button" class="wb-faz" data-wb="faz" data-wb-faz>FAZENDA BOA FORTUNA</button>
               <button type="button" class="wb-sino" data-wb="sino" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg><em>12</em></button>
               <button type="button" data-wb="busca">Busca de Animais</button><button type="button" data-wb="user">MultSoft ▾</button></header>

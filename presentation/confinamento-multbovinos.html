@@ -1060,6 +1060,76 @@
   .wb-leg{display:flex;justify-content:center;gap:1.4cqw;font-size:.55cqw;color:#444;margin-top:.3cqw;}
   .wb-leg i{display:inline-block;width:.55cqw;height:.55cqw;margin-right:.3cqw;vertical-align:-.05cqw;}
   .wb-box .wb-graf{display:block;width:100%;max-height:15cqw;}
+  /* ---- aba Confinamento ---- */
+  .wb-subabas{display:flex;height:2.1cqw;margin:-1.5cqw -1.35cqw 1.1cqw;background:#eef1f3;border-bottom:1px solid #dfe3e6;}
+  .wb-subabas button{border:0;border-right:1px solid #d3d7da;background:#e3e6e8;padding:0 .95cqw;font-size:.6cqw;color:#444;cursor:pointer;}
+  .wb-subabas button:hover{background:#eceff1;}
+  .wb-subabas button.is-ativa{background:#fff;color:#222;}
+  .wb-graf2{display:block;width:100%;height:auto;}
+  .wb-pizza{width:62%;margin:0 auto;}
+  .wb-kpis{display:flex;background:#f1f1f1;margin:.1cqw 1.5cqw .4cqw;height:1.75cqw;align-items:center;}
+  .wb-kpis > div{flex:1;display:flex;justify-content:center;align-items:center;gap:.25cqw;font-size:.55cqw;color:#222;height:100%;}
+  .wb-kpis > div + div{border-left:1px solid #ddd;}
+  .wb-kpis b{background:#c9edc9;padding:.22cqw .45cqw;border-radius:.12cqw;font-weight:700;}
+  .wb-leg--c svg{width:.55cqw;height:.55cqw;margin-right:.3cqw;vertical-align:-.05cqw;}
+  .wb-ferr .wb-pill{border:1px solid #2e7d32;border-radius:999px;background:#fff;color:#333;font-size:.56cqw;padding:.22cqw .65cqw;margin-right:.35cqw;}
+  .wb-ferr .wb-pill:hover{background:#eef4ea;}
+  .wb-tab--fab td{padding-top:.4cqw;padding-bottom:.4cqw;}
+  .wb-tab--sis td{padding-top:.38cqw;padding-bottom:.38cqw;}
+  .wb-tab--sis td:first-child{white-space:nowrap;}
+  .wb-tab--sis tr.wb-sem td{font-style:italic;}
+  .wb-dot{display:inline-block;width:.38cqw;height:.38cqw;border-radius:50%;margin-right:.3cqw;vertical-align:.05cqw;background:#333;}
+  .wb-dot--o{background:#fff;border:1px solid #333;}.wb-dot--g{background:#4da556;}.wb-dot--a{background:#f39c1f;}.wb-dot--p{background:#111;}.wb-dot--c{background:#999;}.wb-dot--s{display:none;}
+  .wb-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.55cqw;margin:.2cqw .1cqw .7cqw;}
+  .wb-cards > div{background:#d5ecd4;border-left:.2cqw solid #4da556;padding:.55cqw .9cqw .6cqw;}
+  .wb-cards small{display:flex;align-items:center;gap:.25cqw;font-size:.5cqw;font-weight:700;color:#3e7d3a;text-transform:uppercase;}
+  .wb-cards b{display:block;font-size:1.2cqw;margin-top:.3cqw;color:#222;}
+  .wb-grupo{margin:.7cqw .1cqw .45cqw;font-size:.95cqw;font-weight:700;color:#1d6b33;}
+  .wb-grupo small{font-size:.58cqw;color:#666;font-weight:400;margin-left:.35cqw;}
+  .wb-grupo--eng{color:#8a5a12;}.wb-grupo--nc{color:#333;}
+  .wb-tab--dieta thead th{text-transform:uppercase;background:#e7f0e3;}
+
+  /* ---- tooltips dos gráficos ---- */
+  .wb-tip{position:absolute;z-index:45;pointer-events:none;display:none;background:#fff;border:1px solid #777;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.25);padding:.35cqw .45cqw;font:.56cqw/1.45 Arial,Helvetica,sans-serif;color:#222;max-width:34cqw;}
+  .wb-tip.is-on{display:block;}
+  .wb-tip .wb-tip-h{background:#fdf6a3;margin:-.1cqw -.2cqw .15cqw;padding:.1cqw .2cqw;}
+  .wb-tip p{margin:.05cqw 0;}
+  .wb-tip table{border-collapse:collapse;margin-top:.35cqw;width:100%;}
+  .wb-tip th{font-weight:400;color:#444;padding:.2cqw .45cqw;border-bottom:2px solid #cfe2cc;text-align:center;white-space:nowrap;}
+  .wb-tip td{padding:.15cqw .45cqw;text-align:center;white-space:nowrap;}
+  .wb-tip tbody tr:nth-child(even) td{background:#f3f3f3;}
+  .wb-tip--escuro{background:rgba(25,25,25,.9);color:#fff;border:0;border-radius:.15cqw;}
+  .wb-tip--claro{border-color:#999;}
+  .wb-tg{cursor:pointer;}
+  .wb-tg:hover rect,rect.wb-tg:hover,.wb-fatia:hover{filter:brightness(1.35);}
+  .wb-fatia{cursor:pointer;}
+  /* ---- Produção ---- */
+  .wb-lotg{display:block;width:78%;margin:.2cqw auto 0;}
+  .wb-lot{display:flex;align-items:center;justify-content:center;gap:.4cqw;font-size:.72cqw;margin:.4cqw 0 .9cqw;}
+  .wb-lot b{background:#d2f1d0;padding:.3cqw .7cqw;border-radius:.2cqw;}
+  .wb-lot em{font-style:normal;margin-left:1.2cqw;display:flex;align-items:center;gap:.25cqw;}
+  .wb-lot em i{width:0;height:0;border:.3cqw solid transparent;}
+  .wb-lot em.is-sobe{color:#8fd14f;}.wb-lot em.is-sobe i{border-bottom:.38cqw solid #8fd14f;border-top:0;}
+  .wb-lot em.is-desce{color:#e25b4b;}.wb-lot em.is-desce i{border-top:.38cqw solid #e25b4b;border-bottom:0;}
+  .wb-lot-pe{border-top:1px solid #e3e3e3;margin:0 -.75cqw -1cqw;padding:.8cqw .75cqw;display:flex;align-items:center;justify-content:center;gap:.5cqw;font-size:.62cqw;color:#555;margin-top:auto;}
+  .wb-lot-pe b{background:#d2f1d0;color:#333;padding:.3cqw .9cqw;border-radius:.2cqw;}
+  .wb-lot-pe span + b + span{margin-left:1.2cqw;}
+  .wb-lot-pe i{font-size:.48cqw;line-height:1.2;}
+  .wb-rolar{max-height:13cqw;overflow-y:auto;scrollbar-width:thin;}
+  .wb-tab--mes td{white-space:nowrap;}
+  .wb-duo{grid-column:span 3;display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;}
+  .wb-tab--pesados tr.wb-tot td{background:#fff;}
+  /* ---- menu (logo MultBovinos e lista enxuta) ---- */
+  .wb-top > button.wb-menubt{gap:.5cqw;padding:0 .7cqw;margin-left:-.7cqw;}
+  .wb-menubt .wb-logo{width:1.55cqw;height:1.55cqw;border-radius:.3cqw;object-fit:cover;box-shadow:0 .05cqw .2cqw rgba(0,0,0,.35);}
+  .wb-menu{left:.65cqw;bottom:auto;max-height:calc(100% - 3.2cqw);background:transparent;box-shadow:none;align-items:flex-start;}
+  .wb-menu nav{width:12.2cqw;background:#dcdcdc;padding:.6cqw 0 .8cqw;box-shadow:.25cqw .3cqw .8cqw rgba(0,0,0,.3);max-height:100%;}
+  .wb-menu nav input{margin:0 .55cqw .6cqw;width:calc(100% - 1.1cqw);height:1.5cqw;border:1px solid #888;border-radius:.2cqw;font-size:.62cqw;padding:0 .4cqw;}
+  .wb-menu nav button{padding:.38cqw .75cqw;font-size:.68cqw;color:#111;}
+  .wb-menu nav button:hover,.wb-menu nav button.is-sel{background:#cfcfcf;color:#111;}
+  .wb-menu nav input + button{border-top:1px solid #c4c4c4;margin-top:.1cqw;}
+  .wb-menu section{background:#fff;box-shadow:.25cqw .3cqw .8cqw rgba(0,0,0,.25);max-height:100%;}
+  .wb-menu section:empty{display:none;}
 /* WEB-MB:CSS:FIM */
   /* TABLET-EVENTOS:CSS:INICIO */
   /* ================= EVENTOS COM TABLET 3D (App MB Curral) =================
@@ -2643,8 +2713,7 @@
         <div class="wb-janela">
           <div class="wb-chrome"><i></i><i></i><i></i><div class="wb-url"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>app.multbovinos.com.br/#/app/dashboard</div></div>
           <div class="wb-tela">
-            <header class="wb-top"><span class="wb-logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4c-1.5 0-2.5 1.2-2.5 2.6S2.6 9 4 9h1.2l1.3 4.5c.4 1.4 1.6 2.3 3 2.3h5c1.4 0 2.6-.9 3-2.3L18.8 9H20c1.4 0 2.5-1 2.5-2.4S21.5 4 20 4h-3l-1 2.5H8L7 4zm5.5 7.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM9 17h6v3H9z"/></svg></span>
-              <button type="button" data-wb="menu">Menu</button><button type="button" data-wb="dash">Dashboard</button><button type="button" data-wb="toast" data-msg="Abrindo Indicadores">Indicadores</button>
+            <header class="wb-top"><button type="button" class="wb-menubt" data-wb="menu"><img class="wb-logo" src="assets/erp-senior/icone-mb.webp?v=1" alt="MultBovinos">Menu</button><button type="button" data-wb="dash">Dashboard</button><button type="button" data-wb="toast" data-msg="Abrindo Indicadores">Indicadores</button>
               <button type="button" class="wb-faz" data-wb="faz" data-wb-faz>FAZENDA BOA FORTUNA</button>
               <button type="button" class="wb-sino" data-wb="sino" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg><em>12</em></button>
               <button type="button" data-wb="busca">Busca de Animais</button><button type="button" data-wb="user">MultSoft ▾</button></header>
@@ -4060,42 +4129,6 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           + L.map(l => '<tr><td><span class="wb-it">' + l[0] + ' ' + I('ativ') + '</span></td><td>' + c(Math.round(l[1] * k)) + '</td></tr>').join('') + '</tbody></table>'); };
 
       /* ---------------- dashboard Produção ---------------- */
-      const bxPEst = () => { const k = K(), ini = Math.round(13820 * k), e = Math.round(126 * k), s = Math.round(88 * k), m = Math.round(3 * k);
-        return box('pest', '', 'Estoque de Animais', 'De 28/10/2026 até 28/11/2026', '70 d', ['ref', 'fil', 'men', 'zoom'],
-          '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead><tbody>'
-          + [['Inicial', 'estoque', 0, ini], ['Entrada', 'entradapop', 1, e], ['Saídas', 'saidapop', 1, s], ['Mortes', 'morte', 0, m]].map(l => '<tr><td>' + lk(l[0], l[1], l[2], l[3]) + '</td><td>' + c(l[3]) + '</td></tr>').join('')
-          + '<tr class="wb-total"><td>Saldo</td><td>' + c(ini + e - s - m, 'v2') + '</td></tr></tbody></table><div class="wb-botoes"><button type="button" class="wb-pill" data-wb="toast" data-msg="Abrindo Demonstrativo de Movimentação de Gado">Demonstrativo de Movimentação de Gado</button></div>'); };
-      const bxPLot = () => box('plot', '', 'Taxa de Lotação', '', '', ['ref', 'gear'], '<div class="wb-vazio">Sem dados para exibir</div>');
-      const bxPCons = () => { const k = K(), L = [['RETIRO SÃO JOÃO', 94], ['CONFINAMENTO', 241], ['CONFINAMENTO (ANTIGO)', 80], ['CURRAL', 215], ['BEIRA RIO', 27], ['MÓDULO A1', 231]];
-        return box('pcons', '', 'Consumo por Retiro Pasto', 'De 17/04/2025 até 28/11/2026', '70 d', ['ref', 'fil', 'dl', 'men'],
-          '<table class="wb-tab wb-tab--linhas wb-tab--grade"><thead><tr><th rowspan="2">Setor</th><th rowspan="2">Qtde animais ' + I('qtde') + '</th><th colspan="3">Oferta nutricional</th><th rowspan="2">UA/ha ' + I('uaha') + '</th></tr><tr class="wb-sub2"><th>Qtde (Kg) ' + I('kg') + '</th><th>Cab/dia ' + I('cab') + '</th><th>%Var ' + I('var') + '</th></tr></thead><tbody>'
-          + L.map(l => '<tr><td>' + l[0] + '</td><td>' + Math.round(l[1] * k) + '</td><td></td><td></td><td></td><td></td></tr>').join('') + '</tbody></table>'); };
-      const FAIXAS = [['Até 180', 1, 54, 304.2], ['180 a 270', 324, 880, 9605.5], ['270 a 360', 1431, 1161, 26440.4], ['360 a 450', 112, 104, 2845.2], ['450 a 540', 5, 1106, 18657.6], ['Acima de 540', 3, 5429, 114489.4]];
-      const bxPFaixa = () => { const k = K(), L = FAIXAS.map(f => [f[0], Math.round(f[1] * k), Math.round(f[2] * k), f[3] * k]);
-        const T = [1, 2, 3].map(j => L.reduce((a, l) => a + l[j], 0));
-        return box('pfaixa', '', 'Estoque por Faixa de Peso', '31/12/2025 - animais de engorda e reprodução', '70 d', ['ref', 'fil', 'zoom'],
-          '<table class="wb-tab wb-tab--linhas wb-tab--grade"><thead><tr><th>Faixas de pesos</th><th>Machos</th><th>Fêmeas</th><th>Total</th><th>Peso @ ' + I('arroba') + '</th><th>Valor estoque ' + I('valor') + '</th></tr></thead><tbody>'
-          + L.map(l => '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td><td>' + (l[1] + l[2]) + '</td><td>' + l[3].toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '</td><td>0,00</td></tr>').join('')
-          + '<tr class="wb-total"><td>Total</td><td>' + T[0] + '</td><td>' + T[1] + '</td><td>' + (T[0] + T[1]) + '</td><td>' + T[2].toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</td><td>0,00</td></tr></tbody></table>'); };
-      const bxPFaixaG = () => { const k = K(), L = FAIXAS.map(f => [f[0], Math.round(f[1] * k), Math.round(f[2] * k)]), mx = Math.max(...L.map(l => l[1] + l[2]));
-        const W = 600, H = 190, bw = 26; let s = '<svg class="wb-graf" viewBox="0 0 ' + W + ' ' + (H + 40) + '">';
-        for(let g = 0; g <= 4; g++){ const y = 10 + (H - 20) * g / 4; s += '<line x1="40" x2="' + (W - 10) + '" y1="' + y + '" y2="' + y + '" stroke="#e6e6e6"/><text x="34" y="' + (y + 3) + '" font-size="9" text-anchor="end" fill="#666">' + Math.round(mx * (1 - g / 4)) + '</text>'; }
-        L.forEach((l, i) => { const x = 70 + i * 88, hm = (H - 20) * l[1] / mx, hf = (H - 20) * l[2] / mx;
-          s += '<rect x="' + x + '" y="' + (H - 10 - hm) + '" width="' + bw + '" height="' + hm + '" fill="#1b5e20"/><rect x="' + (x + bw + 4) + '" y="' + (H - 10 - hf) + '" width="' + bw + '" height="' + hf + '" fill="#66bb6a"/>'
-            + '<text x="' + (x + bw + 2) + '" y="' + (H + 6) + '" font-size="9" text-anchor="middle" fill="#444">' + l[0] + '</text>'; });
-        s += '</svg><div class="wb-leg"><span><i style="background:#1b5e20"></i>Machos</span><span><i style="background:#66bb6a"></i>Fêmeas</span></div>';
-        return '<div class="wb-box wb-box--2" data-box="pfaixag"><div class="wb-ferr"><button type="button" class="wb-pill" data-wb="toast" data-msg="Abrindo Previsão de vendas" style="color:#333">Previsão de vendas</button><button type="button" data-wb="ref" data-box="pfaixag">' + IC.ref + '</button><button type="button" data-wb="toast" data-msg="Próximo período">' + IC.fim + '</button></div><h4>Estoque por Faixa de Peso ' + I('faixa') + '</h4><p class="wb-sub">&nbsp;</p>'
-          + (st.carregando || st.boxCarregando === 'pfaixag' ? '<div class="wb-car"><i></i><i></i><i></i></div>' : s) + '</div>'; };
-      const bxPPes = () => { const k = K(), L = [['MB2841', 'Macho', 412.5], ['MB2847', 'Macho', 398.0], ['MB3012', 'Fêmea', 356.5], ['MB3020', 'Fêmea', 341.0], ['MB2903', 'Macho', 427.0]];
-        return box('ppes', '', 'Últimas Pesagens', 'Hoje', '', ['ref', 'fil', 'men', 'zoom'], '<table class="wb-tab wb-tab--linhas"><thead><tr><th>ID Usual</th><th>Sexo</th><th>Peso (Kg)</th><th>GMD</th></tr></thead><tbody>'
-          + L.slice(0, Math.max(2, Math.round(5 * Math.min(1, k)))).map((l, i) => '<tr><td>' + lk(l[0], 'pesagem', 0, 1) + '</td><td>' + l[1] + '</td><td>' + pc(l[2]) + '</td><td>' + (0.612 + i * .041).toFixed(3) + '</td></tr>').join('') + '</tbody></table>'); };
-      const bxPVend = () => { const k = K(), M = [['10/2026', 0, 0, 0, 0, 38, 38, 512.4, .621], ['08/2026', 112, 112, 541.2, .702, 24, 24, 468.0, .588], ['05/2026', 64, 64, 528.7, .689, 0, 0, 0, 0], ['03/2026', 0, 0, 0, 0, 2, 0, 0, 0], ['01/2026', 0, 0, 0, 0, 104, 104, 144.2, -.096]];
-        return box('pvend', 'wb-box--2', 'Vendas (Mês a Mês)', 'De 01/01/2026 até 31/12/2026', '70 d', ['ref', 'fil', 'zoom', 'men'],
-          '<table class="wb-tab wb-tab--linhas wb-tab--grade"><thead><tr><th rowspan="2">Meses</th><th colspan="4">Machos</th><th colspan="4">Fêmeas</th><th colspan="4">Total</th></tr><tr class="wb-sub2">'
-          + [0, 1, 2].map(() => '<th>Quantidade</th><th>Com peso</th><th>Peso médio ' + I('pm') + '</th><th>GMD ' + I('gmd') + '</th>').join('') + '</tr></thead><tbody>'
-          + M.map(m => { const mq = Math.round(m[1] * k), mc = Math.round(m[2] * k), fq = Math.round(m[5] * k), fc = Math.round(m[6] * k);
-            return '<tr><td>' + m[0] + '</td><td>' + lk(mq, 'venda', 0, mq) + '</td><td>' + lk(mc, 'venda', 0, mc) + '</td><td>' + pc(m[3]) + '</td><td>' + m[4].toFixed(4).replace('.', ',') + '</td><td>' + lk(fq, 'venda', 0, fq) + '</td><td>' + lk(fc, 'venda', 0, fc) + '</td><td>' + pc(m[7]) + '</td><td>' + m[8].toFixed(4).replace('.', ',') + '</td><td>' + lk(mq + fq, 'venda', 0, mq + fq) + '</td><td>' + lk(mc + fc, 'venda', 0, mc + fc) + '</td><td>' + pc(mq + fq ? (m[3] * mq + m[7] * fq) / (mq + fq) : 0) + '</td><td>' + ((m[4] + m[8]) / 2).toFixed(4).replace('.', ',') + '</td></tr>'; }).join('') + '</tbody></table>'); };
-
       /* ---------------- páginas internas ---------------- */
       const pgResumoEM = () => '<span class="wb-form-aba">Informações Gerais</span><div class="wb-form">'
         + '<label>Estação de Monta * ' + I('estacao') + '</label><div class="wb-campo" style="justify-content:space-between">' + st.em.replace('EM ', 'EM - ').replace('/', '/') + '<span>▾</span></div>'
@@ -4123,9 +4156,293 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           + cx('<h5>Resultado da Parição ' + I('partos') + '</h5><table class="wb-tab wb-tab--linhas wb-tab--grade"><thead><tr><th>Categoria</th><th>Prenhes</th><th>Partos</th><th>Perdas</th><th>Taxa de Parição</th><th>Machos</th><th>Fêmeas</th></tr></thead><tbody>'
             + [['Novilha', 1180, 1094], ['Primípara', 932, 871], ['Secundípara', 598, 561], ['Multípara', 1366, 1348]].map(l => { const a = Math.round(l[1] * k), b = Math.round(l[2] * k); return '<tr><td>' + l[0] + '</td><td>' + a + '</td><td>' + b + '</td><td>' + (a - b) + '</td><td>' + pc(100 * b / Math.max(1, a)) + '%</td><td>' + Math.round(b * .51) + '</td><td>' + (b - Math.round(b * .51)) + '</td></tr>'; }).join('') + '</tbody></table>'); };
 
+      /* ---------------- dashboard Confinamento (subabas Fabricação, Fornecimento, Estoque) ---------------- */
+      st.sub = 'fab';
+      const CDATA = '27/11/2026', CPER = 'De 23/11/2026 até 27/11/2026';
+      const semente = s => { let h = 2166136261; for(const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return i => { const x = Math.sin(h % 9973 + i * 12.9898) * 43758.5453; return x - Math.floor(x); }; };
+      const dataF = k => ((st.fil[k] || {}).data || CDATA);
+      const varia = (arr, k, sinal) => { const d = dataF(k); if(d === CDATA && !st.faz) return arr; const r = semente(d + '|' + st.faz);
+        return arr.map((v, i) => { const m = .35 + 1.3 * r(i); return sinal && r(i + 40) > .8 ? -v * m : v * m; }); };
+      const br = (v, n) => v.toLocaleString('pt-BR', {minimumFractionDigits: n, maximumFractionDigits: n});
+      const COR = {lar: '#ff7a1a', lar2: '#e8650c', roxo: '#c86af4', tq: '#20c9b0', verde: '#4da556'};
+      /* gráfico de barras com eixo negativo (SVG) */
+      const grafB = o => { const W = 1500, H = o.alt || 240, L = 78, R = o.dir ? W - 70 : W - 30, T = 14, B = H - (o.rot ? 92 : 46);
+        const y = v => T + (o.ymax - v) / (o.ymax - o.ymin) * (B - T), n = o.cats.length, cw = (R - L) / n, cx = i => L + cw * (i + .5);
+        let s = '<svg class="wb-graf2" viewBox="0 0 ' + W + ' ' + H + '">';
+        const tk = o.ticks || (() => { const a = []; for(let v = o.ymin; v <= o.ymax + 1e-9; v += o.passo) a.push(v); return a; })();
+        tk.forEach(v => { const yy = y(v); s += '<line x1="' + L + '" x2="' + R + '" y1="' + yy + '" y2="' + yy + '" stroke="#bbb" stroke-dasharray="2 3"/>'
+          + '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" font-size="12" text-anchor="end" fill="#333">' + o.fy(v) + '</text>' + (o.dir ? '<text x="' + (R + 8) + '" y="' + (yy + 4) + '" font-size="12" fill="#333">' + o.fy(v) + '</text>' : ''); });
+        (o.linhas || []).forEach(l => { s += '<line x1="' + L + '" x2="' + R + '" y1="' + y(l.v) + '" y2="' + y(l.v) + '" stroke="' + l.cor + '" stroke-width="2"/>'; });
+        o.vals.forEach((v, i) => { const mk = o.marca(cx(i), y(0), y(v), v, i, cw); s += o.tip ? '<g class="wb-tg"' + tipA(o.tip(v, i), o.tipCls) + '>' + mk + '</g>' : mk; });
+        o.cats.forEach((c, i) => { s += o.rot ? '<text transform="translate(' + (cx(i) + 4) + ',' + (B + 10) + ') rotate(-62)" font-size="12" text-anchor="end" fill="#333">' + c + '</text>'
+          : '<text x="' + cx(i) + '" y="' + (B + 18) + '" font-size="12" text-anchor="middle" fill="#333">' + c + '</text>'; });
+        s += '<text x="' + ((L + R) / 2) + '" y="' + (H - 6) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#222">' + o.ex + '</text>';
+        if(o.ey) s += '<text transform="translate(22,' + ((T + B) / 2) + ') rotate(-90)" font-size="12" font-weight="700" text-anchor="middle" fill="#222">' + o.ey + '</text>';
+        return s + '</svg>'; };
+      const barra = cor => (x, y0, yv, v, i, cw) => { const w = Math.min(60, cw * .42); return '<rect x="' + (x - w / 2) + '" y="' + Math.min(y0, yv) + '" width="' + w + '" height="' + Math.max(1.5, Math.abs(yv - y0)) + '" fill="' + cor(v) + '"/>'; };
+      const legC = itens => '<div class="wb-leg wb-leg--c">' + itens.map(([c, t]) => '<span><svg viewBox="0 0 10 10"><rect x="0" y="4" width="2.4" height="6" fill="' + c + '"/><rect x="3.6" y="0" width="2.4" height="10" fill="' + c + '"/><rect x="7.2" y="2.5" width="2.4" height="7.5" fill="' + c + '"/></svg>' + t + '</span>').join('') + '</div>';
+      const kpis = itens => '<div class="wb-kpis">' + itens.map(it => '<div>' + (it ? it[0] + ' <b>' + it[1] + '</b>' : '') + '</div>').join('') + '</div>';
+      const subabas = () => '<nav class="wb-subabas">' + [['fab', 'Fabricação'], ['forn', 'Fornecimento'], ['est', 'Estoque']].map(([k, t]) => '<button type="button" data-wb="subaba" data-sub="' + k + '"' + (st.sub === k ? ' class="is-ativa"' : '') + '>' + t + '</button>').join('') + '</nav>';
+
+      /* Fabricação */
+      const INGR = ['SILAGEM DE MILHO', 'MILHO MOÍDO', 'NÚCLEO ENGORDA', 'UREIA PECUÁRIA', 'FARELO DE SOJA', 'CAROÇO DE ALGODÃO', 'DDG'];
+      const DIETAS = [['ENGORDA 11/2026', 58597.95, 56183.00, .6931, .6973], ['ADAPTAÇÃO', 9320.00, 9102.50, .7230, .7230], ['TERMINAÇÃO', 24810.00, 25106.40, .7412, .7448]];
+      const bxCInc = () => { const f = st.fil.cinc || {}, lim = 2, v = varia([-1.1, -4.08, 2.67, .62, .35, -.48, 1.84].map(x => x), 'cinc', 1).map(x => +x.toFixed(2));
+        const so = f.dieta ? 1 : 0, vals = v.map((x, i) => so && i > 4 ? 0 : x), mx = Math.max(4, Math.ceil(Math.max(...vals.map(Math.abs)) / 2) * 2);
+        const g = grafB({cats: INGR, vals, ymin: -mx - 2, ymax: mx, passo: 2, fy: x => x + '%', ex: 'Ingredientes', alt: 210, tip: (v, i) => tipIngr(i, v),
+          marca: (x, y0, yv, val) => { const t = String(val).replace(/\.0+$/, '') + '%';
+            if(Math.abs(val) >= lim) return '<rect x="' + (x - 30) + '" y="' + Math.min(y0, yv) + '" width="60" height="' + Math.abs(yv - y0) + '" fill="' + COR.lar + '"/><rect x="' + (x - 24) + '" y="' + ((y0 + yv) / 2 - 10) + '" width="48" height="20" rx="2" fill="#fff"/><text x="' + x + '" y="' + ((y0 + yv) / 2 + 5) + '" font-size="12" text-anchor="middle" fill="#222">' + t + '</text>';
+            const c = val > 0 ? COR.tq : val < 0 ? COR.lar : '#f0a060'; return '<rect x="' + (x - 34) + '" y="' + (yv - 5) + '" width="10" height="10" fill="' + c + '"/><rect x="' + (x + 24) + '" y="' + (yv - 5) + '" width="10" height="10" fill="' + c + '"/><text x="' + x + '" y="' + (yv + 4) + '" font-size="12" text-anchor="middle" fill="#222">' + t + '</text>'; }});
+        const tf = .6931, tp = tf * (1 + (.61 + .5 * v.reduce((a, b) => a + b, 0) + .18 * .5) / 100);
+        return box('cinc', 'wb-box--3', 'Inconformidade na Fabricação do Dia', dataF('cinc'), '46 d', ['ref', 'fil', 'men'],
+          kpis([['Total Fórmula por KG:', 'R$ ' + br(tf, 4)], ['Total Produção por KG:', 'R$ ' + br(tp, 4)], ['% Var. Custo Por Kg', br(100 * (tp - tf) / tf, 2) + ' %']]) + g
+          + legC([[COR.lar, 'INCONFORME'], [COR.tq, 'ACIMA DO PREVISTO'], [COR.roxo, 'ABAIXO DO PREVISTO']]), 'cinc:db'); };
+      const linhasDieta = () => { const k = K(), r = semente(dataF('cinc') + st.faz), f = st.fil.cinc || {};
+        return DIETAS.filter(d => !f.dieta || d[0].toLowerCase().includes(f.dieta.toLowerCase())).map((d, i) => { const ok = dataF('cinc') === CDATA && !st.faz, m = ok ? 1 : .5 + r(i);
+          const pv = d[1] * k * m, rl = (ok ? d[2] * k : pv * (.93 + .1 * r(i + 9))), sf = pv * d[3], sb = rl * (ok ? d[4] : d[3] * (.99 + .03 * r(i + 3)));
+          return {n: d[0], pv, rl, dif: 100 * (rl - pv) / pv, sf, kf: d[3], sb, kb: sb / rl}; }); };
+      const bxCRes = () => { const L = linhasDieta(), T = L.reduce((a, l) => ({pv: a.pv + l.pv, rl: a.rl + l.rl, sf: a.sf + l.sf, sb: a.sb + l.sb}), {pv: 0, rl: 0, sf: 0, sb: 0});
+        const lin = (l, tot) => { const kf = tot ? T.sf / T.pv : l.kf, kb = tot ? T.sb / T.rl : l.kb, pv = tot ? T.pv : l.pv, rl = tot ? T.rl : l.rl;
+          return '<tr' + (tot ? ' class="wb-total"' : '') + '><td>' + (tot ? 'TOTAL' : '<button type="button" class="wb-lk" data-wb="dieta" data-i="' + l.i + '">' + l.n + '</button>') + '</td><td>' + br(pv, 2) + '</td><td>' + br(rl, 2) + '</td><td>' + br(100 * (rl - pv) / pv, 2) + '</td><td>' + br(tot ? T.sf : l.sf, 2) + '</td><td>' + br(kf, 4) + '</td><td>' + br(tot ? T.sb : l.sb, 2) + '</td><td>' + br(kb, 4) + '</td><td>' + br(100 * (kb - kf) / kf, 2) + ' %</td></tr>'; };
+        L.forEach((l, i) => l.i = i);
+        return box('cres', 'wb-box--3', 'Resumo da Fabricação no Dia', dataF('cinc'), '0 m', ['ref', 'men'],
+          '<table class="wb-tab wb-tab--linhas wb-tab--grade wb-tab--fab"><thead><tr><th rowspan="2" style="width:25%">Dieta ' + I('cres:dieta') + '</th><th colspan="3">Qtde. Fabricação Previsto x Realizado ' + I('cres:qtde') + '</th><th colspan="2">Custo fórmula ' + I('cres:formula') + '</th><th colspan="2">Custo fabricação ' + I('cres:fabricacao') + '</th><th rowspan="2">% Var. Custo Por Kg ' + I('cres:var') + '</th></tr>'
+          + '<tr class="wb-sub2"><th>Prev. (Kg)</th><th>Realiz. (Kg)</th><th>% Diferença</th><th>Soma (R$)</th><th>Por Kg (R$)</th><th>Soma (R$)</th><th>Por Kg (R$)</th></tr></thead><tbody>'
+          + (L.length ? L.map(l => lin(l)).join('') + lin(null, 1) : '<tr><td colspan="9" style="text-align:center;padding:2cqw">Sem dados para exibir</td></tr>') + '</tbody></table><div style="height:5cqw"></div>', 'cres:db'); };
+      const DIAS = ['23/11', '24/11', '25/11', '26/11', '27/11'];
+      const bxCVar = (key, tit, base, leg, aj) => { const k = K(), v = varia(base.map(x => x * k), key, 0).map(Math.round), mx = Math.max(...v.map(Math.abs)), p = mx > 6000 ? 2000 : mx > 3000 ? 1000 : 500;
+        const ymax = Math.ceil(Math.max(...v) / p + .3) * p, ymin = Math.min(-p * 2, Math.floor(Math.min(...v) / p - .3) * p);
+        return box(key, 'wb-box--3', tit, (st.fil[key] || {}).per || CPER, '0 m', ['ref', 'fil'],
+          grafB({cats: DIAS, vals: v, ymin, ymax, passo: p, fy: x => x === 0 ? '0' : (x / 1000) + 'K', ex: 'Período', ey: 'Diferença (Kg)', alt: 230, tip: (v, i) => tipVar(key, i, v), marca: barra(x => x >= 0 ? COR.lar : COR.roxo)})
+          + legC([[COR.lar, 'ACIMA DO ' + leg], [COR.roxo, 'ABAIXO DO ' + leg]]), aj); };
+
+      /* Fornecimento */
+      const CURRAIS = ['CURRAL A - 01', 'CURRAL A - 05', 'CURRAL A - 06', 'CURRAL A - 09', 'CURRAL B - 02', 'CURRAL B - 07', 'CURRAL B - 08', 'CURRAL B - 11', 'CURRAL C - 03'];
+      const tratos = (key, base, limDef) => { const f = st.fil[key] || {}, lim = +(f.lim || limDef), so = f.so !== false, v = varia(base, key, 0).map(x => +x.toFixed(2));
+        const idx = v.map((x, i) => i).filter(i => !so || Math.abs(v[i]) >= lim); return {cats: idx.map(i => CURRAIS[i]), vals: idx.map(i => v[i]), lim, f}; };
+      const bxTMS = () => { const d = tratos('tms', [-17.52, -7.9, -6.65, -11.18, -100, -7.78, 6.28, -2.1, 3.4], 5), md = d.vals.length ? d.vals.reduce((a, b) => a + b, 0) / d.vals.length : 0;
+        const pills = '<button type="button" class="wb-pill" data-wb="toast" data-msg="Abrindo «Gestão Nutricional»">Gestão Nutricional</button><button type="button" class="wb-pill" data-wb="toast" data-msg="Gerando «Relatório diário de arraçoamento»">Relatório diário de arraçoamento</button>';
+        const g = d.vals.length ? grafB({cats: d.cats, vals: d.vals, ymin: -110, ymax: 6, ticks: [0, -20, -40, -60, -80, -100, -110], fy: x => x + '%', ex: 'Currais', rot: 1, dir: 1, alt: 300, tip: (v, i) => tipTrato('tms', d.cats[i], v, 'pct'),
+          linhas: [{v: 3, cor: COR.lar}, {v: md, cor: COR.lar}],
+          marca: (x, y0, yv, v, i, cw) => barra(() => COR.lar)(x, y0, yv, v, i, cw) + (v <= -60 ? '<rect x="' + (x - 22) + '" y="' + (yv - 26) + '" width="44" height="18" rx="2" fill="#fff"/><text x="' + x + '" y="' + (yv - 13) + '" font-size="12" text-anchor="middle">' + v + '%</text>' : '<text x="' + x + '" y="' + (v < 0 ? yv + 16 : yv + 16) + '" font-size="12" text-anchor="middle">' + v + '%</text>')})
+          + legC([[COR.lar, 'INCONFORME']]) : '<div class="wb-vazio" style="min-height:14cqw">Sem dados para exibir</div>';
+        return box('tms', 'wb-box--3', 'Tratos - Variação Previsto x Realizado - % MS', dataF('tms'), '46 d', ['ref', 'fil', 'men'], kpis([0, 0, ['% Médio de Variação', br(md, 2) + ' %']]) + g, 'tms:db').replace('<div class="wb-ferr">', '<div class="wb-ferr">' + pills); };
+      const bxTKG = () => { const k = K(), d = tratos('tkg', [-228.37, -58.71, -83.47, -171.87, -68.21, -118.59, -75.36, -12.4, 8.1].map(x => x * Math.min(k, 1.4)), 50), md = d.vals.length ? d.vals.reduce((a, b) => a + b, 0) / d.vals.length : 0;
+        const mo = d.f.mo, fat = mo ? 2.86 : 1, vals = d.vals.map(x => +(x * fat).toFixed(2)), lo = Math.min(-300, Math.floor(Math.min(...vals, 0) / 100) * 100);
+        const g = vals.length ? grafB({cats: d.cats, vals, ymin: lo, ymax: 58.22 * fat, ticks: [58.22 * fat, 0, ...[...Array(Math.round(-lo / 100))].map((_, i) => -100 * (i + 1))], fy: x => (Math.abs(x - 58.22 * fat) < 1 ? br(58.22 * fat, 2).replace(',', '.') : Math.round(x)) + 'KG', ex: 'Currais', rot: 1, dir: 1, alt: 300, tip: (v, i) => tipTrato('tkg', d.cats[i], v, mo ? 'MO' : 'MS'),
+          linhas: [{v: 58.22 * fat, cor: COR.lar}, {v: md * fat, cor: COR.lar}],
+          marca: (x, y0, yv, v, i, cw) => barra(() => COR.lar)(x, y0, yv, v, i, cw) + '<text x="' + x + '" y="' + (yv + 16) + '" font-size="12" text-anchor="middle">' + v + 'KG</text>'}) + legC([[COR.lar, 'INCONFORME']]) : '<div class="wb-vazio" style="min-height:14cqw">Sem dados para exibir</div>';
+        return box('tkg', 'wb-box--3', 'Tratos - Variação Previsto x Realizado - KG de ' + (mo ? 'MO' : 'MS'), dataF('tkg'), '0 m', ['ref', 'fil'], kpis([0, 0, ['KG Médio de Variação', br(md * fat, 2) + ' KG']]) + g, 'tkg:db'); };
+      const bxTHor = () => { const L = [['ENGORDA', [[6, 7.2], [10, 10.7], [15.5, 16.4]]], ['TERMINAÇÃO', [[6.4, 7.4], [11, 11.6], [16, 16.8]]], ['ADAPTAÇÃO', [[7, 7.6], [14, 14.6]]]];
+        const W = 1000, rowH = 70, top = 46, h0 = 5, h1 = 18, X = t => 140 + (t - h0) / (h1 - h0) * (W - 150);
+        let s = '<svg class="wb-graf2" viewBox="0 0 ' + W + ' ' + (top + rowH * L.length + 8) + '"><rect x="0" y="0" width="138" height="' + (top + rowH * L.length) + '" fill="#66bb6a"/><rect x="0" y="0" width="138" height="' + top + '" fill="#4da556"/><text x="6" y="30" font-size="17" font-weight="700" fill="#fff">Dieta</text>'
+          + '<rect x="140" y="0" width="' + (W - 150) + '" height="22" fill="#4da556"/><text x="' + (140 + (W - 150) / 2) + '" y="16" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">Horário</text><rect x="140" y="23" width="' + (W - 150) + '" height="22" fill="#66bb6a"/>';
+        for(let t = h0 + 1; t < h1; t++) s += '<text x="' + X(t) + '" y="39" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">' + t + 'h</text><line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + top + '" y2="' + (top + rowH * L.length) + '" stroke="#eee"/>';
+        L.forEach(([d, tr], r) => { const y0 = top + r * rowH; s += '<text x="6" y="' + (y0 + rowH / 2 + 5) + '" font-size="13" font-weight="700" fill="#fff">' + d + '</text><line x1="140" x2="' + (W - 10) + '" y1="' + (y0 + rowH) + '" y2="' + (y0 + rowH) + '" stroke="#ddd"/>';
+          tr.forEach(([a, b], i) => { const c = i === 0 ? '#00a843' : i === tr.length - 1 ? '#c94040' : '#757575'; s += '<text x="' + ((X(a) + X(b)) / 2) + '" y="' + (y0 + 22) + '" font-size="11" text-anchor="middle">Trato ' + (i + 1) + '</text><rect class="wb-tg"' + tipA('<b>' + d + ' · Trato ' + (i + 1) + '</b><br>Início: ' + hh(a) + '<br>Fim: ' + hh(b) + '<br>Fornecido: ' + br((2400 + 900 * ((r + i) % 3)) * K(), 2) + ' Kg', 'claro') + ' x="' + X(a) + '" y="' + (y0 + 28) + '" width="' + (X(b) - X(a)) + '" height="30" fill="' + c + '" stroke="#555" stroke-width=".6"></rect>'; }); });
+        s += '</svg><div class="wb-leg"><span><i style="background:#00a843"></i>Primeiro trato</span><span><i style="background:#757575"></i>Tratos intermediários</span><span><i style="background:#c94040"></i>Último trato</span></div>';
+        return box('thor', 'wb-box--2', 'Horários de Trato', dataF('thor'), '0 m', ['ref', 'fil'], s, 'thor:db'); };
+      const bxTCoc = () => { const P = [['Manutenção', 67.85, '#002e12'], ['Aumento', 5.36, '#4f7d2a'], ['Redução', 26.79, '#3fae55']], cx = 150, cy = 120, R = 74; let a = -Math.PI / 2 + .05, s = '<svg class="wb-graf2 wb-pizza" viewBox="0 0 300 230">';
+        P.forEach(([n, v, c]) => { const b = a + 2 * Math.PI * v / 100, g = (b - a) > Math.PI ? 1 : 0, m = (a + b) / 2;
+          s += '<path d="M' + cx + ' ' + cy + 'L' + (cx + R * Math.cos(a)) + ' ' + (cy + R * Math.sin(a)) + 'A' + R + ' ' + R + ' 0 ' + g + ' 1 ' + (cx + R * Math.cos(b)) + ' ' + (cy + R * Math.sin(b)) + 'Z" fill="' + c + '" class="wb-fatia"' + tipA(n + '<br>' + br(v, 2), 'escuro') + '></path>';
+          const lx = cx + (R + 22) * Math.cos(m), ly = cy + (R + 16) * Math.sin(m); s += '<text x="' + lx + '" y="' + ly + '" font-size="10.5" text-anchor="' + (Math.cos(m) < 0 ? 'end' : 'start') + '" fill="' + (n === 'Redução' ? '#2e9a46' : n === 'Aumento' ? '#4f7d2a' : '#003b16') + '">' + br(v, 2) + '%</text>'; a = b; });
+        return box('tcoc', '', 'Leitura de Cocho', 'De 26/11/2026 até 27/11/2026', '0 m', ['ref', 'fil'], s + '</svg><div class="wb-leg">' + P.map(([n, , c]) => '<span><i style="background:' + c + ';border-radius:50%"></i>' + n + '</span>').join('') + '</div>', 'tcoc:db'); };
+
+      /* Estoque */
+      const bxEConf = () => { const k = K(), ini = Math.round(1094 * k), e = Math.round(126 * k), s = Math.round(48 * k), m = Math.round(2 * k);
+        return box('cest', '', 'Estoque de Confinamento', 'Hoje', '381 d', ['ref', 'fil', 'men', 'zoom'],
+          '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead><tbody>'
+          + [['Inicial', 'estoque', 0, ini], ['Entradas', 'estoque', 0, e], ['Saídas', 'saidapop', 1, s], ['Mortes', 'morte', 0, m]].map(l => '<tr><td>' + lk(l[0], l[1], l[2], l[3]) + '</td><td>' + c(l[3]) + '</td></tr>').join('')
+          + '<tr class="wb-total"><td>Saldo</td><td>' + c(ini + e - s - m, 'v2') + '</td></tr></tbody></table><div class="wb-botoes"><button type="button" class="wb-pill" data-wb="toast" data-msg="Abrindo o estoque sintético do confinamento">Sintético</button></div>', 'cest:db'); };
+      const bxEMort = (key = 'cmor', tools = ['ref', 'fil'], dias = '', per = 'De 27/10/2026 até 27/11/2026') => { const k = K(), F = [['0 a 4 meses', 0, 0], ['5 a 12 meses', 1, 0], ['13 a 24 meses', 1, 1], ['25 a 36 meses', 0, 0], ['Acima de 36 meses', 0, 0]].map(f => [f[0], Math.round(f[1] * k), Math.round(f[2] * k)]);
+        const tm = F.reduce((a, f) => a + f[1], 0), tf = F.reduce((a, f) => a + f[2], 0), T = tm + tf;
+        return box(key, '', 'Mortalidade', per, dias, tools,
+          '<table class="wb-tab"><thead><tr><th>Faixas</th><th style="width:15%">Machos</th><th style="width:15%">Fêmeas</th><th style="width:15%">Total</th><th style="width:15%">% Part ' + I('cmor:part') + '</th></tr></thead><tbody>'
+          + F.map(f => '<tr><td>' + lk(f[0], 'morte', 0, f[1] + f[2]) + '</td><td>' + c(f[1], 'b') + '</td><td>' + c(f[2], 'b') + '</td><td>' + c(f[1] + f[2]) + '</td><td>' + c(br(T ? 100 * (f[1] + f[2]) / T : 0, 2)) + '</td></tr>').join('')
+          + '<tr><td>' + lk('Total', 'morte', 0, T) + '</td><td>' + c(tm, 'p') + '</td><td>' + c(tf, 'p') + '</td><td>' + c(T, 'v') + '</td><td>' + c('100,00', 'v') + '</td></tr></tbody></table>', key + ':db'); };
+      const SIS = [['Recria', 'rec', [['Pré-Processamento', 'o', 0, 32], ['Recria a Pasto', 'g', 3, 214, 318], ['Recria a Pasto — Sem Tratos', 's', 1, 0], ['RIP', 'a', 1, 46, 362], ['Recria Confinada', 'p', 2, 88, 341]]],
+                   ['Engorda / terminação', 'eng', [['Pré-Processamento', 'o', 0, 22], ['Engorda a Pasto', 'g', 2, 140, 448], ['Engorda a Pasto — Sem Tratos', 's', 0, 0], ['TIP', 'a', 1, 64, 471], ['Confinamento', 'p', 7, 1170, 512]]],
+                   ['Não classificado', 'nc', [['Não Classificado', 'c', 1, 14, 485]]]];
+      const bxESis = () => { const k = K(), r = x => Math.round(x * k);
+        const grupos = SIS.map(([nome, cl, L]) => { const rows = L.map(([n, t, loc, cab, kg]) => { const ini = r(cab), comp = t === 'p' ? r(cab * .11) : 0, tr = t === 'g' ? r(cab * .05) : 0, vend = t === 'p' ? r(cab * .04) : 0, mor = t === 'p' ? r(2) : 0;
+            return {n, t, loc: t === 'o' ? '-' : loc, kg, ini: t === 's' ? '-' : ini, comp, tr, vend, mor, fin: ini + comp + tr - vend - mor}; });
+          const tot = rows.reduce((a, x) => ({loc: a.loc + (+x.loc || 0), ini: a.ini + (+x.ini || 0), comp: a.comp + x.comp, tr: a.tr + x.tr, vend: a.vend + x.vend, mor: a.mor + x.mor, fin: a.fin + x.fin}), {loc: 0, ini: 0, comp: 0, tr: 0, vend: 0, mor: 0, fin: 0});
+          return {nome, cl, rows, tot}; });
+        const cab = grupos.reduce((a, g) => a + g.tot.fin, 0), locs = grupos.reduce((a, g) => a + g.tot.loc, 0), pm = Math.round(grupos.flatMap(g => g.rows).reduce((a, x) => a + (x.kg || 0) * x.fin, 0) / Math.max(1, cab));
+        const head = '<thead><tr><th rowspan="2">Sistema</th><th rowspan="2">Localidades</th><th rowspan="2">Peso (kg) ' + I('csis:peso') + '</th><th rowspan="2">Peso (@) ' + I('csis:peso') + '</th><th rowspan="2">UA/ha ' + I('csis:ua') + '</th><th rowspan="2">Saldo inicial</th><th colspan="4">ENTRADA</th><th colspan="5">SAÍDA</th><th rowspan="2">Saldo final</th></tr>'
+          + '<tr class="wb-sub2"><th>Compras</th><th>Out Ent ' + I('csis:out') + '</th><th>Tr Faz +</th><th>Tr Prod +</th><th>Vendas</th><th>Out Saíd ' + I('csis:out') + '</th><th>Tr Faz −</th><th>Tr Prod −</th><th>Mortes</th></tr></thead>';
+        const dash = x => x == null ? '-' : x;
+        const corpoG = g => '<h5 class="wb-grupo wb-grupo--' + g.cl + '">' + g.nome + ' <small>' + (g.cl === 'nc' ? 'grupo alimentar "não informado" · fase não determinável' : g.tot.fin + ' cabeças · ' + g.tot.loc + ' localidades') + '</small></h5><table class="wb-tab wb-tab--linhas wb-tab--sis">' + head + '<tbody>'
+          + g.rows.map(x => { const s = x.t === 's'; return '<tr' + (s ? ' class="wb-sem"' : '') + '><td><i class="wb-dot wb-dot--' + x.t + '"></i>' + (s ? '↳ ' : '') + x.n + '</td><td>' + dash(x.loc) + '</td><td>' + (x.kg && x.fin ? x.kg : '-') + '</td><td>' + (x.kg && x.fin ? br(x.kg / 15, 1) : '-') + '</td><td>' + (x.kg && x.fin ? br(x.fin * x.kg / 450 / Math.max(1, x.loc * 12), 1) : '-') + '</td><td>' + x.ini + '</td>'
+            + [x.comp, 0, x.tr, 0, x.vend, 0, 0, 0, x.mor].map(v => '<td>' + (s ? '-' : v) + '</td>').join('') + '<td>' + (s ? 0 : x.fin) + '</td></tr>'; }).join('')
+          + '<tr class="wb-total"><td>Total ' + (g.cl === 'rec' ? 'Recria' : g.cl === 'eng' ? 'Terminação' : 'não classificado') + '</td><td>' + g.tot.loc + '</td><td>-</td><td>-</td><td>-</td><td>' + g.tot.ini + '</td><td>' + g.tot.comp + '</td><td>0</td><td>' + g.tot.tr + '</td><td>0</td><td>' + g.tot.vend + '</td><td>0</td><td>0</td><td>0</td><td>' + g.tot.mor + '</td><td>' + g.tot.fin + '</td></tr></tbody></table>';
+        const T = grupos.reduce((a, g) => ({ini: a.ini + g.tot.ini, comp: a.comp + g.tot.comp, tr: a.tr + g.tot.tr, vend: a.vend + g.tot.vend, mor: a.mor + g.tot.mor}), {ini: 0, comp: 0, tr: 0, vend: 0, mor: 0});
+        return box('csis', 'wb-box--3', 'Estoque por Sistema de Produção', 'De 29/10/2026 até 27/11/2026', '38 d', ['ref', 'fil'],
+          '<div class="wb-cards"><div><small>Saldo final de cabeças</small><b>' + nm(cab) + '</b></div><div><small>Peso médio geral ' + I('csis:peso') + '</small><b>' + pm + ' kg</b></div><div><small>Total de localidades</small><b>' + locs + '</b></div><div><small>UA total ' + I('csis:ua') + '</small><b>' + nm(Math.round(cab * pm / 450)) + '</b></div></div>'
+          + grupos.map(corpoG).join('') + '<table class="wb-tab wb-tab--linhas wb-tab--sis" style="margin-top:.8cqw"><tbody><tr class="wb-total"><td>Total Geral</td><td>' + locs + '</td><td>' + pm + '</td><td>' + br(pm / 15, 1) + '</td><td>-</td><td>' + T.ini + '</td><td>' + T.comp + '</td><td>0</td><td>' + T.tr + '</td><td>0</td><td>' + T.vend + '</td><td>0</td><td>0</td><td>0</td><td>' + T.mor + '</td><td>' + cab + '</td></tr></tbody></table>', 'csis:db'); };
+      const confDash = () => st.sub === 'fab' ? bxCInc() + bxCRes() + bxCVar('cvar', 'Variação na Fabricação Previsto x Realizado', [7300, 1900, 4450, 2250, -2300], 'PREVISTO', 'cvar:db') + bxCVar('cvff', 'Variação de Fabricação x Fornecimento', [5800, 1850, 700, 900, -1050], 'FABRICADO', 'cvff:db')
+        : st.sub === 'forn' ? bxTMS() + bxTKG() + bxTHor() + bxTCoc() : bxEConf() + bxEMort() + bxESis();
+      /* drill da dieta */
+      const OPER = ['JOÃO PEREIRA', 'MARCOS VIANA', 'ANTÔNIO SILVA'];
+      const abreDieta = i => { const l = linhasDieta()[i], n = 1 + (i === 0 ? 0 : 1) + (l.pv > 20000 ? 1 : 0), r = semente(l.n + dataF('cinc'));
+        const rows = [...Array(n)].map((_, j) => { const mo = l.pv / n, ms = mo * .574, mor = l.rl / n, msr = mor * (.574 + .008 * (r(j) - .3)); return [j + 1, String(3 + j * 4).padStart(2, '0') + ':00', j % 2, OPER[(i + j) % 3], br(mo, 2), br(ms, 2), br(mor, 2), br(msr, 2), br(100 * (msr - ms) / ms, 2), br((mor * l.kb) - (mo * l.kf), 2)]; });
+        modal('', '<header>Dieta: ' + l.n + ' | Data: ' + dataF('cinc') + ' ' + I('cres:drill') + '<button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><table class="wb-tab wb-tab--lista wb-tab--dieta"><thead><tr>'
+          + ['Trato', 'Hora', 'Vagão', 'Operador', 'FABR MO PREV', 'FABR MS PREV', 'FABR MO REAL', 'FABR MS REAL', '%DIFF', 'DIFF (R$)'].map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>'
+          + rows.map(x => '<tr>' + x.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('') + '</tbody></table><div class="wb-pag"><button type="button" class="wb-seta-pag">«</button><button type="button" class="wb-seta-pag">‹</button><button type="button" class="is-sel">1</button><button type="button" class="wb-seta-pag">›</button><button type="button" class="wb-seta-pag">»</button></div><p class="wb-pag-n">' + n + ' registros</p></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>'); };
+      /* filtros e menus dos boxes */
+      const tx = (rot, nome, v, cal) => '<label>' + rot + '</label>' + (cal ? '<div style="display:flex;align-items:center;gap:.3cqw"><input type="text" data-f="' + nome + '" value="' + (v || '') + '" style="flex:1">' + IC.cal.replace('<svg', '<svg style="width:.9cqw;height:.9cqw"') + '</div>' : '<input type="text" data-f="' + nome + '" value="' + (v || '') + '">');
+      const ck = (rot, nome, v) => '<label class="wb-ck"><input type="checkbox" data-f="' + nome + '"' + (v ? ' checked' : '') + ' style="accent-color:#2e7d32"> ' + rot + '</label>';
+      const CONF_FIL = {
+        cinc: f => tx('Data produção', 'data', f.data || CDATA, 1) + tx('Dieta', 'dieta', f.dieta) + tx('Responsável', 'resp', f.resp) + tx('Nº Trato', 'trato', f.trato),
+        cvar: f => '<div class="wb-duas"><div>' + tx('Período (De)', 'de', f.de || '23/11/2026', 1) + '</div><div>' + tx('Período (Até)', 'ate', f.ate || '27/11/2026', 1) + '</div></div>',
+        tms: f => tx('Data Trato', 'data', f.data || CDATA, 1) + tx('Dieta', 'dieta', f.dieta) + tx('Tratador', 'trat', f.trat) + tx('% Inconformidade', 'lim', f.lim || 5) + ck('Exibir somente currais inconformes.', 'so', f.so !== false),
+        tkg: f => tx('Data Trato', 'data', f.data || CDATA, 1) + tx('Dieta', 'dieta', f.dieta) + tx('Tratador', 'trat', f.trat) + tx('KG Inconformidade', 'lim', f.lim || 50) + ck('Exibir somente currais inconformes.', 'so', f.so !== false) + ck('Exibir em MO', 'mo', f.mo),
+        thor: f => tx('Data Trato', 'data', f.data || CDATA, 1) + tx('Dieta', 'dieta', f.dieta), tcoc: f => '<div class="wb-duas"><div>' + tx('Período (De)', 'de', '26/11/2026', 1) + '</div><div>' + tx('Período (Até)', 'ate', '27/11/2026', 1) + '</div></div>',
+        cest: f => tx('Data', 'data', 'Hoje', 1) + tx('Localidade', 'loc', f.loc), cmor: f => '<div class="wb-duas"><div>' + tx('Período (De)', 'de', '27/10/2026', 1) + '</div><div>' + tx('Período (Até)', 'ate', '27/11/2026', 1) + '</div></div>',
+        csis: f => '<div class="wb-duas"><div>' + tx('Período (De)', 'de', '29/10/2026', 1) + '</div><div>' + tx('Período (Até)', 'ate', '27/11/2026', 1) + '</div></div>'};
+      CONF_FIL.cvff = CONF_FIL.cvar;
+      const CONF_MEN = {cinc: ['Produção de Ração', 'Definição Diária de Tratos', 'Fórmulas de Ração', 'Exportar Fabricação (View)'], cres: ['Produção de Ração', 'Sobras de Cocho', 'Exportar Resumo (View)'],
+        tms: ['Oferta de Ração', 'Leitura de Cocho', 'Sobras de Cocho', 'Definição Diária de Tratos'], cest: ['Entrada no Confinamento', 'Saída do Confinamento', 'Lotes de Confinamento', 'Exportar Estoque (View)']};
+      /* textos da ajuda (painel lateral) */
+      const AJC = {
+        cinc: [['db', '<h6>DB Inconformidade na Fabricação do Dia</h6>Exibe, para a data de produção filtrada, a variação percentual entre a quantidade prevista e a quantidade realizada de cada ingrediente na fabricação das dietas.<br><br><b>Inconforme:</b> variação acima da tolerância configurada para o ingrediente.<br><b>Acima do previsto / Abaixo do previsto:</b> variação dentro da tolerância, para mais ou para menos.<br><br><b>Total Fórmula por KG:</b> custo por Kg previsto na fórmula.<br><b>Total Produção por KG:</b> custo por Kg efetivamente produzido.<br><b>% Var. Custo Por Kg:</b> diferença percentual entre os dois custos.']],
+        cres: [['db', '<h6>DB Resumo da Fabricação no Dia</h6>Este dashboard exibe as produções de ração realizadas no dia conforme filtrado no DB Inconformidade na Fabricação do Dia.'],
+          ['dieta', '<h6>Dieta</h6>Nome da ração produzida.'],
+          ['qtde', '<h6>Qtde Fabricação</h6>Exibe a comparação entre a quantidade prevista para o dia, o realizado e % diferença.<ul><li>Prev. (Kg): total de previsão de oferta do dia. Vide definição diária de tratos [Menu / Confinamento / Definição Diária de Tratos];</li><li>Realiz. (Kg): total em kg da ração produzida no dia. Vide produção de ração [Menu / Confinamento / Produção de Ração];</li><li>%Diferença: ((Realiz. Kg - Prev Kg) / Prev Kg) * 100</li></ul>'],
+          ['formula', '<h6>Custo Fórmula</h6>Exibe o custo da produção total prevista e o custo por Kg previsto conforme fórmula.<ul><li>Soma (R$): custo total previsto = Quantidade total prevista * Total Custo/Kg MO da Ração;</li><li>Por Kg (R$): Total Custo/Kg MO da Ração. Vide [Menu / Confinamento / Ração];</li><li>Total por Kg (R$): cálculo da média ponderada das dietas.</li></ul>'],
+          ['fabricacao', '<h6>Custo Fabricação</h6>Exibe o custo da produção total realizada e o custo por Kg realizado.<ul><li>Soma (R$): custo total da produção da ração no dia = Fabricação Realiz. (Kg) * Fabricação Por Kg (R$);</li><li>Por Kg (R$): calculado de acordo com a quantidade utilizada em cada fabricação. Ex.: Custo total produção / Realiz. (Kg);</li><li>Total por Kg (R$): cálculo da média ponderada das dietas.</li></ul>'],
+          ['var', '<h6>% Variação Custo por Kg</h6>Relação entre o custo total da produção realizada e o custo total da produção prevista;<br>% Var Custo por Kg = ((Soma Por KG da fabricação - Soma Por KG da fórmula) / Soma Por KG da fórmula) * 100'],
+          ['drill', '<h6>Dados do Drill</h6>Ao clicar na ração exibe os dados das fabricações que foram realizadas:<ul><li>Batida: número da produção de ração relativo ao dia;</li><li>Hora: hora em que é iniciada a produção da ração;</li><li>Vagão: número do vagão misturador;</li><li>Operador: responsável pela produção da ração;</li><li>Fabr MO Prev / Fabr MS Prev: quantidade total prevista dos ingredientes em Matéria Original e em Matéria Seca;</li><li>Fabr MO Real / Fabr MS Real: quantidade produzida em MO e em MS;</li><li>% Diff: ((Fabr MS Real - Fabr MS Prev) / Fabr MS Prev) * 100;</li><li>Diff (R$): custo total realizado - custo total previsto.</li></ul>']],
+        cvar: [['db', '<h6>DB Variação na Fabricação Previsto x Realizado</h6>Exibe, dia a dia no período filtrado, a diferença em Kg entre a quantidade de ração prevista e a quantidade fabricada.<br><br><b>Acima do previsto:</b> fabricação maior que a prevista.<br><b>Abaixo do previsto:</b> fabricação menor que a prevista.']],
+        cvff: [['db', '<h6>DB Variação de Fabricação x Fornecimento</h6>Este dashboard exibe a diferença entre quantidade de dieta fabricada e a quantidade fornecida no dia, mostrando no dia o que foi fabricado acima e abaixo do esperado, e também o que foi ofertado.<br><br><b>Dia:</b> exibe o dia que foi realizada a fabricação da dieta.<br><b>Diferença:</b> Qtde fornecida - qtde fabricada em Kg na data filtrada.<br><b>Qtde Fabricada:</b> total da dieta fabricada em Kg na data filtrada. Vide [Menu / Confinamento / Produção de Ração];<br><b>Qtde Fornecida:</b> total da dieta fornecida em Kg na data filtrada. Vide [Menu / Confinamento / Tratos (Oferta de Ração)];<br><b>Qtde Perdas:</b> total de perdas lançadas em [Menu / Estoque de Materiais / Outras Saídas e Movimentações];<br><b>Ocorrência:</b> descrição de qualquer ocorrência registrada na sobra de cocho [Menu / Confinamento / Sobras de Cocho].']],
+        tms: [['db', '<h6>DB Tratos - Variação Previsto x Realizado - % MS</h6>Exibe, por curral, a variação percentual entre a matéria seca prevista e a fornecida nos tratos da data filtrada.<br><br><b>% Médio de Variação:</b> média das variações dos currais exibidos.<br><b>Inconforme:</b> currais com variação acima do % de inconformidade informado no filtro.']],
+        tkg: [['db', '<h6>DB Tratos - Variação Previsto x Realizado - KG de MS</h6>Exibe, por curral, a diferença em Kg de matéria seca (ou matéria original, se marcado no filtro) entre o previsto e o fornecido.<br><br><b>KG Médio de Variação:</b> média das diferenças dos currais exibidos.']],
+        thor: [['db', '<h6>DB Horários de Trato</h6>Exibe, por dieta, o horário de início e fim de cada trato fornecido na data filtrada: primeiro trato, tratos intermediários e último trato.']],
+        tcoc: [['db', '<h6>DB Leitura de Cocho</h6>Distribuição das leituras de cocho do período entre manutenção, aumento e redução da oferta de ração.']],
+        cest: [['db', '<h6>DB Estoque de Confinamento</h6>Movimentação dos animais nas localidades de confinamento: saldo inicial, entradas, saídas, mortes e saldo atual.']],
+        cmor: [['db', '<h6>DB Mortalidade</h6>Mortes ocorridas no período por faixa etária e sexo.'], ['part', '<h6>% Part</h6>Participação da faixa no total de mortes do período.']],
+        csis: [['db', '<h6>DB Estoque por Sistema de Produção</h6>Saldo de animais por fase (Recria, Engorda / terminação) e sistema de produção, com as entradas e saídas do período.'], ['peso', '<h6>Peso</h6>Peso médio dos animais na última pesagem, em Kg e em arrobas (@ = Kg / 15).'],
+          ['ua', '<h6>UA</h6>Unidade Animal: peso vivo / 450 Kg.'], ['out', '<h6>Outras entradas / saídas</h6>Movimentações que não são compras, vendas, transferências ou mortes (ajustes de inventário, nascimentos, etc.).']]};
+      const ajudaConf = k => { const [b, sec] = k.split(':'), L = AJC[b]; if(!L) return false; const a = $('[data-wb-ajuda]');
+        a.querySelector('.wb-ajc').innerHTML = L.map(([id, h]) => '<div' + (id === (sec || 'db') ? ' class="is-destaque"' : '') + '>' + h + '</div>').join('') + '<hr><p class="wb-cp">MultSoft © 2026</p>';
+        a.classList.add('is-aberta'); const d = a.querySelector('.is-destaque'); if(d) a.querySelector('.wb-ajc').scrollTop = Math.max(0, d.offsetTop - 20); return true; };
+
+      /* ---------------- tooltips dos gráficos ---------------- */
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const tipA = (html, cls) => ' data-tip="' + esc(html) + '"' + (cls ? ' data-tip-cls="' + cls + '"' : '');
+      const TIP = document.createElement('div'); TIP.className = 'wb-tip'; tela.appendChild(TIP);
+      const DIETA_CURRAL = c => /^CURRAL A/.test(c) ? 'ENGORDA 11/2026' : /^CURRAL B/.test(c) ? 'TERMINAÇÃO' : 'ADAPTAÇÃO';
+      const tipTrato = (key, curral, v, un) => { const r = semente(curral + dataF(key) + st.faz), n = 2 + Math.floor(r(1) * 2), fat = un === 'MO' ? 1.67 : 1;
+        const P = (1000 + 600 * r(2)) * Math.min(Math.max(K(), .6), 1.5) * fat, R = un === 'pct' ? P * (1 + v / 100) : P + v; let ap = 0, ar = 0;
+        const L = [...Array(n)].map((_, j) => { const w = j === n - 1 ? null : (1 / n) * (1 + (r(10 + j) - .5) * .12); const p = w == null ? P - ap : P * w, q = w == null ? R - ar : R * w * (1 + (r(20 + j) - .5) * .06); ap += p; ar += q;
+          return '<tr><td>' + (j + 1) + '</td><td>' + DIETA_CURRAL(curral) + '</td><td>' + OPER[(j + Math.floor(r(3) * 3)) % 3] + '</td><td>' + br(p / fat, 2) + '</td><td>' + br(q / fat, 2) + '</td><td>' + br(p / fat / .6, 2) + '</td><td>' + br(q / fat / .6, 2) + '</td></tr>'; }).join('');
+        const tit = un === 'pct' ? '% Variação MS: </b>' + br(v, 2) + ' %' : 'KG Variação ' + un + ': </b>' + br(v, 2) + ' KG';
+        return '<div class="wb-tip-h"><b>' + tit + '</div><p><b>Total CMS Previsto:</b> ' + br(P / fat, 2) + '</p><p><b>Total CMS Realizado:</b> ' + br(R / fat, 2) + '</p><table><thead><tr><th>Nº Trato</th><th>Dieta</th><th>Responsável</th><th>CMS Previsto</th><th>CMS Realizado</th><th>CMO Previsto</th><th>CMO Realizado</th></tr></thead><tbody>' + L + '</tbody></table>'; };
+      const tipIngr = (i, v) => { const prev = [21500, 14800, 3900, 410, 5200, 6100, 6700][i] * K(); return '<b>' + INGR[i] + '</b><br>Previsto: ' + br(prev, 2) + ' Kg<br>Realizado: ' + br(prev * (1 + v / 100), 2) + ' Kg<br>Variação: ' + br(v, 2) + ' %' + (Math.abs(v) >= 2 ? '<br><span style="color:#e8650c;font-weight:700">Inconforme</span>' : ''); };
+      const tipVar = (key, i, v) => { const base = (key === 'cvar' ? 52400 : 49800) * K() * (1 + (i % 3) * .04), d = '<b>' + DIAS[i] + '/2026</b><br>';
+        if(key === 'cvar') return d + 'Qtde Prevista: ' + br(base, 2) + ' Kg<br>Qtde Fabricada: ' + br(base + v, 2) + ' Kg<br>Diferença: ' + br(v, 2) + ' Kg';
+        return d + 'Qtde Fabricada: ' + br(base, 2) + ' Kg<br>Qtde Fornecida: ' + br(base + v, 2) + ' Kg<br>Qtde Perdas: ' + br(Math.abs(v) * .04, 2) + ' Kg<br>Diferença: ' + br(v, 2) + ' Kg<br>Ocorrência: ' + (i === 4 ? 'Sobra de cocho acima do normal no CURRAL B - 02' : '-'); };
+      const hh = t => String(Math.floor(t)).padStart(2, '0') + ':' + String(Math.round((t % 1) * 60)).padStart(2, '0');
+
+      /* ---------------- dashboard Produção (dados fictícios) ---------------- */
+      const nice = v => { if(v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+      const pillP = (txt, msg) => '<div class="wb-botoes"><button type="button" class="wb-pill" data-wb="toast" data-msg="' + msg + '">' + txt + '</button></div>';
+      const bxPEst = () => { const f = st.fil.pest || {}, kb = K() * (f.sis && f.sis !== 'Todos' ? .55 : 1), k = kb * (f.mult || 1), ini = Math.round(2335 * kb), e = Math.round(3 * k), s = Math.round(565 * k), m = Math.round(4 * k);
+        return box('pest', '', 'Estoque de Animais', (f.per || 'De 01/11/2026 até 27/11/2026') + ' - ' + (f.sis && f.sis !== 'Todos' ? f.sis.toLowerCase() : 'geral'), '7 d', ['ref', 'fil', 'men', 'zoom'],
+          '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead><tbody>'
+          + [['Inicial', 'estoque', 0, ini], ['Entrada', 'entradapop', 1, e], ['Saídas', 'saidapop', 1, s], ['Mortes', 'morte', 0, m]].map(l => '<tr><td>' + lk(l[0], l[1], l[2], l[3]) + '</td><td>' + c(l[3]) + '</td></tr>').join('')
+          + '<tr class="wb-total"><td>Saldo</td><td>' + c(ini + e - s - m, 'v2') + '</td></tr></tbody></table>' + pillP('Demonstrativo de Movimentação de Gado', 'Abrindo «Demonstrativo de Movimentação de Gado»'), 'pest:db'); };
+      const bxPLot = () => { const f = st.fil.plot || {}, mx = Math.max(.2, parseFloat(String(f.max || '1').replace(',', '.')) || 1), upa = (f.pesos || 'Por UPA') === 'Por UPA';
+        const at = +(0.54 * Math.min(1.8, Math.max(.4, K())) * (upa ? 1 : 1.06)).toFixed(2), md = +(at / 1.22).toFixed(2), vr = Math.round(100 * (at - md) / md);
+        const cx = 200, cy = 196, R1 = 150, R0 = 76, P = (fr, r) => [cx - r * Math.cos(Math.PI * fr), cy - r * Math.sin(Math.PI * fr)];
+        const seg = (a, b, cor) => { const [x1, y1] = P(a, R1), [x2, y2] = P(b, R1), [x3, y3] = P(b, R0), [x4, y4] = P(a, R0); return '<path d="M' + x1 + ' ' + y1 + 'A' + R1 + ' ' + R1 + ' 0 0 1 ' + x2 + ' ' + y2 + 'L' + x3 + ' ' + y3 + 'A' + R0 + ' ' + R0 + ' 0 0 0 ' + x4 + ' ' + y4 + 'Z" fill="' + cor + '"/>'; };
+        let s = '<svg class="wb-lotg" viewBox="0 -6 400 214">' + seg(0, .27, '#8af7e2') + seg(.27, .74, '#6be0c9') + seg(.74, 1, '#58c4ae');
+        [0, .25, .5, .75, 1].forEach(fr => { const [a1, b1] = P(fr, R1 - 1), [a2, b2] = P(fr, R1 - 25), [lx, ly] = P(fr, R1 + 30), v = mx * fr;
+          s += '<line x1="' + a1 + '" y1="' + b1 + '" x2="' + a2 + '" y2="' + b2 + '" stroke="#2e7d6b" stroke-width="3.2" stroke-linecap="round"/><text x="' + lx + '" y="' + (ly + 5) + '" font-size="15" text-anchor="middle" fill="#333">' + (Number.isInteger(v) ? v : v.toFixed(1)) + '</text>'; });
+        const p = Math.min(at / mx, 1), [tx, ty] = P(p, R1 - 6), ang = Math.PI * p, px = Math.sin(ang) * 7, py = Math.cos(ang) * 7, [bx, by] = P(p, -12);
+        s += '<polygon points="' + tx + ',' + ty + ' ' + (bx - px) + ',' + (by + py) + ' ' + (bx + px) + ',' + (by - py) + '" fill="#2f7a68" stroke="#fff" stroke-width="1.5"' + tipA('Taxa de Lotação atual: ' + at.toFixed(2) + ' UA/ha', 'escuro') + '/><circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#8af7e2"/></svg>';
+        return box('plot', '', 'Taxa de Lotação', (f.area || 'Pecuária') + ' (27/11/2026)', '', ['ref', 'gear'], s
+          + '<div class="wb-lot"><span>Atual:</span><b>' + at.toFixed(2) + ' UA/ha</b><em class="' + (vr >= 0 ? 'is-sobe' : 'is-desce') + '"><i></i>' + Math.abs(vr) + '%</em></div>'
+          + '<div class="wb-lot-pe"><span>Animais sem localidade:</span><b>' + Math.max(0, Math.round(2 * K())) + '</b><span>Média:</span><b>' + br(md, 2) + ' UA/ha</b><i>De ' + (f.ini || '09/11/2025') + '<br>até ' + (f.fim || '27/11/2026') + '</i></div>', 'plot:db'); };
+      const bxPCons = () => { const f = st.fil.pcons || {}, k = K(), L = [['CONFINAMENTO', 1018, 11198, 11.0, 2.4, 4.85], ['RETIRO SEDE', 1119, 89.5, .08, -1.2, .92]].concat(f.sem ? [['RETIRO SÃO JOÃO', 0, 0, 0, 0, 0], ['RETIRO BEIRA RIO', 0, 0, 0, 0, 0]] : [])
+          .map(l => [l[0], Math.round(l[1] * k), l[2] * k, l[3], l[4], l[5] * k]); const T = L.reduce((a, l) => [a[0] + l[1], a[1] + l[2]], [0, 0]);
+        return box('pcons', '', 'Consumo por Retiro Pasto', 'De 01/01/2026 até 27/11/2026', '38 d', ['ref', 'fil', 'dl', 'men'],
+          '<table class="wb-tab wb-tab--linhas wb-tab--grade"><thead><tr><th rowspan="2">Setor</th><th rowspan="2">Qtde animais<br>' + I('pcons:qtde') + '</th><th colspan="3">Oferta nutricional</th><th rowspan="2">UA/ha ' + I('pcons:ua') + '</th></tr><tr class="wb-sub2"><th>Qtde (Kg) ' + I('pcons:kg') + '</th><th>Cab/dia ' + I('pcons:cab') + '</th><th>%Var ' + I('pcons:var') + '</th></tr></thead><tbody>'
+          + L.map(l => '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + (l[2] ? br(l[2], 2) : '') + '</td><td>' + (l[3] ? br(l[3], 2) : '') + '</td><td>' + (l[4] ? br(l[4], 1) : '') + '</td><td>' + (l[5] ? br(l[5], 2) : '') + '</td></tr>').join('')
+          + '<tr class="wb-total"><td>Total</td><td>' + T[0] + '</td><td>' + br(T[1], 2) + '</td><td></td><td></td><td></td></tr></tbody></table>', 'pcons:db'); };
+      const FAIXAS = [['Até 180', 45, 49, 304.5], ['180 a 270', 23, 32, 452.0], ['270 a 360', 319, 156, 5145.8], ['360 a 450', 218, 319, 7151.8], ['450 a 540', 83, 116, 3234.4], ['Acima de 540', 94, 259, 8176.0]];
+      const bxPFaixa = () => { const f = st.fil.pfaixa || {}, proj = f.data && f.data !== '27/11/2026' ? 1.03 : 1, k = K(), L = FAIXAS.map(x => [x[0], Math.round(x[1] * k), Math.round(x[2] * k), x[3] * k * proj]);
+        const T = [1, 2, 3].map(j => L.reduce((a, l) => a + l[j], 0)), arroba = 312;
+        return box('pfaixa', '', 'Estoque por Faixa de Peso', (f.data || '27/11/2026') + ' - animais de engorda e reprodução', '7 d', ['ref', 'fil', 'zoom'],
+          '<table class="wb-tab wb-tab--linhas wb-tab--grade"><thead><tr><th>Faixas de pesos</th><th>Machos</th><th>Fêmeas</th><th>Total</th><th>Peso @ ' + I('pfaixa:arroba') + '</th><th>Valor estoque ' + I('pfaixa:valor') + '</th></tr></thead><tbody>'
+          + L.map(l => '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td><td>' + (l[1] + l[2]) + '</td><td>' + br(l[3], 1) + '</td><td>' + br(l[3] * arroba, 2) + '</td></tr>').join('')
+          + '<tr class="wb-total"><td>Total</td><td>' + T[0] + '</td><td>' + T[1] + '</td><td>' + (T[0] + T[1]) + '</td><td>' + br(T[2], 2) + '</td><td>' + br(T[2] * arroba, 2) + '</td></tr></tbody></table>', 'pfaixa:db'); };
+      const BINS = ['0 a 150', '150 a 180', '180 a 210', '210 a 240', '240 a 270', '270 a 300', '300 a 330', '330 a 360', '360 a 390', '390 a 420', '420 a 450', '450 a 480', '480 a 510', '510 a 540', '540 a 570', '570 a 600', '600+'];
+      const bxPFaixaG = () => { const f = st.fil.pfaixag || {}, dias = +(f.dias || 0), sh = Math.round(dias * .95 / 30), k = K(), base = [0, 1, 3, 6, 11, 24, 52, 88, 131, 152, 128, 84, 47, 19, 7, 2, 1];
+        const v = BINS.map((_, i) => { if(i === BINS.length - 1) return Math.round(base.slice(Math.max(0, i - sh)).reduce((a, b) => a + b, 0) * k); const j = i - sh; return j < 0 ? 0 : Math.round(base[j] * k); });
+        const top = nice(Math.max(1, ...v) * 1.08), lo = [0, 150, 180, 210, 240, 270, 300, 330, 360, 390, 420, 450, 480, 510, 540, 570, 600];
+        const g = grafB({cats: BINS, vals: v, ymin: 0, ymax: top, passo: top / 5, fy: x => br(x, top < 5 ? 1 : 0), ex: '', ey: 'Quantidade de cabeças', alt: 250,
+          tip: (q, i) => 'Qtde animais: ' + q + '<br>Peso médio: ' + (q ? (lo[i] + (i ? 15 : 120) + (i * 7) % 11).toFixed(2) : '0.00'), tipCls: 'claro',
+          marca: (x, y0, yv, q, i, cw) => { const w = cw * .8; return '<rect x="' + (x - w / 2) + '" y="' + yv + '" width="' + w + '" height="' + Math.max(0, y0 - yv) + '" fill="#06380f"/><text x="' + x + '" y="' + (q ? yv - 5 : y0 - 6) + '" font-size="12" text-anchor="middle" fill="#222">' + q + '</text>'; }});
+        const pill = '<button type="button" class="wb-pill" data-wb="toast" data-msg="Abrindo «Previsão de vendas»">Previsão de vendas</button>';
+        return box('pfaixag', 'wb-box--2', 'Estoque por Faixa de Peso', '27/11/2026' + (dias ? ' + ' + dias + ' dias (projeção)' : '') + ' - animais de engorda', '', ['ref', 'fim'], g + legC([['#06380f', 'Faixas de pesos']]), 'pfaixag:db').replace('<div class="wb-ferr">', '<div class="wb-ferr">' + pill); };
+      const bxPPes = () => { const k = K(), m = Math.round(350 * k), fe = Math.round(1431 * k);
+        return box('ppes', '', 'Últimas Pesagens', 'De 01/07/2026 até 27/11/2026', '7 d', ['ref', 'fil', 'men', 'zoom'],
+          '<table class="wb-tab"><thead><tr><th>Reprodução</th><th style="width:16%">Machos</th><th style="width:16%">Fêmeas</th></tr></thead><tbody>'
+          + '<tr><td><button type="button" class="wb-lk" data-wb="pesados">Animais pesados</button></td><td>' + c('<button type="button" class="wb-lk" data-wb="plista" data-t="entrada" data-n="' + m + '" data-tit="MACHOS PESADOS | TOTAL">' + m + '</button>') + '</td><td>' + c('<button type="button" class="wb-lk" data-wb="plista" data-t="entrada" data-n="' + fe + '" data-tit="FÊMEAS PESADAS | TOTAL">' + fe + '</button>') + '</td></tr>'
+          + [['Peso médio', 402.97, 418.83], ['GMD', .85, .39], ['GPD', .95, .55]].map(l => '<tr><td>' + l[0] + '</td><td>' + c(br(l[1], 2)) + '</td><td>' + c(br(l[2], 2)) + '</td></tr>').join('') + '</tbody></table>'
+          + pillP('Estoque e Produção por Localidade', 'Abrindo «Estoque e Produção por Localidade»'), 'ppes:db'); };
+      const CAMPO = {q: 'Quantidade', cp: 'Com peso', pm: 'Peso médio', gmd: 'GMD', gpd: 'GPD'};
+      const tabMensal = (rows, campos, tl) => { const k = K(), med = (a, b, cpo) => { const w = a.cp + b.cp; return w ? (a[cpo] * a.cp + b[cpo] * b.cp) / w : (a[cpo] || b[cpo] || 0); };
+        const R = rows.map(r => { const g = [r[1], r[2]].map(a => { const o = {}; campos.forEach((cpo, j) => o[cpo] = cpo === 'q' || cpo === 'cp' ? Math.round(a[j] * k) : a[j]); return o; });
+          const t = {q: g[0].q + g[1].q, cp: g[0].cp + g[1].cp}; campos.slice(2).forEach(cpo => t[cpo] = med(g[0], g[1], cpo)); g.push(t); return {mes: r[0], g}; });
+        const tot = [0, 1, 2].map(gi => { const o = {q: 0, cp: 0}; campos.slice(2).forEach(cpo => o[cpo] = 0); let w = 0; R.forEach(r => { const x = r.g[gi]; o.q += x.q; o.cp += x.cp; campos.slice(2).forEach(cpo => o[cpo] += x[cpo] * x.cp); w += x.cp; }); campos.slice(2).forEach(cpo => o[cpo] = w ? o[cpo] / w : 0); return o; });
+        const cel = (x, cpo, gi, mes) => cpo === 'q' || cpo === 'cp' ? '<td><button type="button" class="wb-lk" data-wb="plista" data-t="' + tl + '" data-n="' + x[cpo] + '" data-tit="' + ['MACHOS', 'FÊMEAS', 'TOTAL'][gi] + (cpo === 'cp' ? ' COM PESO' : '') + ' | ' + mes + '">' + x[cpo] + '</button></td>' : '<td>' + br(x[cpo], cpo === 'pm' ? 2 : 4) + '</td>';
+        const linha = (r, total) => '<tr' + (total ? ' class="wb-total"' : '') + '><td>' + r.mes + '</td>' + r.g.map((x, gi) => campos.map(cpo => total && !(cpo === 'q' || cpo === 'cp') ? '<td>' + br(x[cpo], cpo === 'pm' ? 2 : 4) + '</td>' : cel(x, cpo, gi, total ? 'TOTAL' : r.mes)).join('')).join('') + '</tr>';
+        return '<div class="wb-rolar"><table class="wb-tab wb-tab--linhas wb-tab--grade wb-tab--mes"><thead><tr><th rowspan="2">Meses</th>' + ['Machos', 'Fêmeas', 'Total'].map(t => '<th colspan="' + campos.length + '">' + t + '</th>').join('') + '</tr><tr class="wb-sub2">'
+          + [0, 1, 2].map(() => campos.map(cpo => '<th>' + CAMPO[cpo] + (cpo === 'q' || cpo === 'cp' ? '' : ' ' + I(tl + ':' + cpo)) + '</th>').join('')).join('') + '</tr></thead><tbody>'
+          + R.map(r => linha(r)).join('') + linha({mes: 'Total', g: tot}, 1) + '</tbody></table></div>'; };
+      const bxPVend = () => box('pvend', 'wb-box--2', 'Vendas (Mês a Mês)', 'De 01/01/2026 até 27/11/2026', '7 d', ['ref', 'fil', 'zoom', 'men'], tabMensal([
+          ['11/2026', [1, 0, 0, 0, 0], [557, 37, 363.41, .2555, .4054]], ['10/2026', [8, 0, 0, 0, 0], [47, 27, 339.67, .3050, .2917]], ['09/2026', [1, 0, 0, 0, 0], [2, 0, 0, 0, 0]], ['08/2026', [15, 0, 0, 0, 0], [12, 1, 820, -.0541, .2676]],
+          ['07/2026', [80, 2, 569, .2059, .8491], [4, 4, 594, .2339, .8245]], ['06/2026', [104, 0, 0, 0, 0], [0, 0, 0, 0, 0]], ['04/2026', [9, 0, 0, 0, 0], [3, 1, 572, 1.8947, 0]], ['02/2026', [22, 22, 498.6, .7120, .8034], [0, 0, 0, 0, 0]], ['01/2026', [6, 6, 512.3, .6890, .7421], [14, 14, 388.2, .5530, .6011]]],
+        ['q', 'cp', 'pm', 'gmd', 'gpd'], 'venda'), 'pvend:db');
+      const bxPTra = () => box('ptra', 'wb-box--2', 'Transferências (Mês a Mês)', 'De 01/05/2025 até 27/11/2026', '7 d', ['ref', 'fil'], tabMensal([
+          ['06/2026', [0, 0, 0, 0], [8, 0, 0, 0]], ['03/2026', [210, 210, 564.68, .9680], [0, 0, 0, 0]], ['12/2025', [149, 0, 0, 0], [0, 0, 0, 0]], ['10/2025', [0, 0, 0, 0], [1, 0, 0, 0]],
+          ['07/2025', [30, 18, 196.61, 0], [0, 0, 0, 0]], ['06/2025', [36, 36, 203.86, .2468], [0, 0, 0, 0]], ['05/2025', [0, 0, 0, 0], [58, 58, 234.34, .4301]]], ['q', 'cp', 'pm', 'gpd'], 'transf'), 'ptra:db');
+      const bxPEnt = () => box('pent', 'wb-box--2', 'Entradas (Mês a Mês)', 'De 01/01/2025 até 27/11/2026', '7 d', ['ref', 'fil'], tabMensal([
+          ['10/2026', [0, 0, 0], [16, 0, 0]], ['09/2026', [0, 0, 0], [5, 0, 0]], ['08/2026', [0, 0, 0], [4, 0, 0]], ['07/2026', [2, 2, 759], [142, 136, 331.35]], ['06/2026', [10, 0, 0], [649, 590, 365.74]],
+          ['05/2026', [0, 0, 0], [117, 106, 665.08]], ['04/2026', [0, 0, 0], [2, 0, 0]], ['10/2025', [0, 0, 0], [3, 3, 170.33]], ['08/2025', [2, 0, 0], [11, 10, 373.90]], ['07/2025', [4, 4, 618], [0, 0, 0]], ['06/2025', [2, 2, 306.5], [20, 20, 528.30]], ['01/2025', [0, 0, 0], [1, 1, 335]]],
+        ['q', 'cp', 'pm'], 'entrada'), 'pent:db');
+      const bxBrinco = (key, tit, forn) => { const k = Math.min(K(), 1.3), L = [['PED 0142', forn[0], 2000, Math.round(1462 * k), 18, 4], ['PED 0157', forn[1], 1000, Math.round(212 * k), 3, 2]];
+        return box(key, '', tit, 'Hoje', '7 d', ['ref', 'fil', 'men'], '<table class="wb-tab wb-tab--linhas"><thead><tr><th>Pedido</th><th>Fornecedor</th><th>Adquirido</th><th>Utilizado</th><th>Perdas</th><th>Caixas</th><th>Saldo</th></tr></thead><tbody>'
+          + L.map(l => '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + nm(l[2]) + '</td><td>' + nm(l[3]) + '</td><td>' + l[4] + '</td><td>' + l[5] + '</td><td>' + nm(l[2] - l[3] - l[4]) + '</td></tr>').join('') + '</tbody></table><div style="min-height:7cqw"></div>', key + ':db'); };
+      const prodDash = () => bxPEst() + bxPLot() + bxPCons() + bxPFaixa() + bxPFaixaG() + bxPPes() + bxPVend() + bxEMort('pmor', ['ref', 'fil', 'zoom'], '7 d', 'De 01/11/2026 até 27/11/2026') + bxPTra() + bxPEnt()
+        + '<div class="wb-duo">' + bxBrinco('brus', 'Estoque de Brincos Usual', ['IDENTIFICA BRINCOS LTDA', 'AGROTAG COMÉRCIO LTDA']) + bxBrinco('brel', 'Estoque de Brincos Eletrônicos', ['ELETROTAG RASTREIO LTDA', 'RASTRO CAMPO TECNOLOGIA']) + '</div>';
+      /* listas (drill) da Produção */
+      const DESTINOS = ['FRIGORÍFICO BOM CORTE', 'AGROPECUÁRIA MODELO LTDA', 'JOSÉ ALMEIDA PRADO', 'FRIGORÍFICO VALE DO RIO'];
+      const COLSP = {venda: ['ID Usual', 'Raça', 'Tipo', 'Idade ⓘ', 'Categoria ⓘ', 'Situação/Estado ⓘ', 'Fornecedor ⓘ', 'Últ. localidade ⓘ', 'Destino', 'Primeiro peso ⓘ', 'Peso venda'],
+        entrada: ['ID Usual', 'Raça', 'Tipo', 'Idade', 'Categoria', 'Situação/Estado', 'Tipo de entrada', 'Data de entrada', 'Data pesagem', 'Peso', 'Fornecedor', 'Documento'],
+        transf: ['ID Usual', 'Raça', 'Categoria', 'Data', 'Origem', 'Destino', 'Peso', 'GPD']};
+      const linhaP = (tp, i, tit) => { const r = semente(tp + tit)(i), id = 'BF ' + (15200 + Math.floor(r * 2400)), mes = (tit.match(/\d{2}\/\d{4}/) || ['11/2026'])[0], d = String(1 + (i * 3) % 27).padStart(2, '0') + '/' + mes;
+        const fem = /FÊMEAS/.test(tit) || (!/MACHOS/.test(tit) && i % 3 !== 0), cat = fem ? (i % 4 ? 'Novilha' : 'Vaca') : (i % 2 ? 'Novilho' : 'Boi'), raca = ['Nelore', 'Nelore', 'Angus', 'Brangus'][i % 4], idade = 14 + (i * 7) % 30;
+        const sit = fem ? ['Vazia / Solteira / Reprodução', 'Servida / Solteira / Reprodução', 'Gestante / Solteira / Reprodução'][i % 3] : 'Engorda / Terminação', tipo = fem ? 'Doadora' : 'Engorda', peso = (fem ? 330 : 480) + Math.round(r * 90);
+        if(tp === 'venda') return [id, raca, tipo, idade, cat, sit, FAZ[st.faz].n, ['PASTO 17 (PASTAGENS)', 'PASTO 12 (PASTAGENS)', 'CURRAL 3 (CONFINAMENTO)'][i % 3], DESTINOS[i % 4], i % 5 === 4 ? d + ' | ' + br(232 + r * 40, 2) + ' Kg' : '', br(peso, 2) + ' Kg'];
+        if(tp === 'transf') return [id, raca, cat, d, FAZ[st.faz].n, FAZ[(st.faz + 1 + i % 2) % FAZ.length].n, br(peso, 2) + ' Kg', br(.4 + r * .6, 4)];
+        return [id, raca, tipo, idade, cat, sit, ['Compra', 'Compra', 'Nascimento', 'Transferência'][i % 4], d, d, peso, ['AGROPECUÁRIA MODELO LTDA', FAZ[(st.faz + 2) % FAZ.length].n, 'FAZENDA SÃO BENTO'][i % 3], 'NF ' + (4100 + i * 3)]; };
+      const abreListaP = (tp, n, tit) => { const total = Math.max(0, Math.min(n || 0, 400)), m = modal('', '<header>' + tit + '<button type="button" class="wb-exp" data-wb="toast" data-msg="Arquivo Excel gerado">' + IC.dl + ' Exportar</button><button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><div class="wb-busca"><input type="text" placeholder="Pesquisa rápida em: Identificação usual" data-wb-busca>' + IC.lupa + '</div><div data-wb-lista></div></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>');
+        m._dados = {cols: COLSP[tp] || COLSP.entrada, linhas: [...Array(total)].map((_, i) => linhaP(tp, i, tit)), pag: 1, q: ''}; desenhaLista(m); };
+      const abrePesados = () => { const k = K(), R = [['13/11/2026', 257, 0, 416.18, .80, .90], ['06/11/2026', 0, 42, 352.67, .65, .80], ['30/10/2026', 1, 227, 413.26, .50, .62], ['23/10/2026', 0, 228, 335.41, .57, .66], ['09/10/2026', 0, 98, 400.35, .39, .60],
+          ['02/10/2026', 0, 400, 384.85, .33, .52], ['25/09/2026', 0, 52, 602.36, .51, .70], ['24/07/2026', 80, 0, 313.37, .88, .97], ['10/07/2026', 0, 72, 302.46, 1.06, 1.16], ['03/07/2026', 12, 312, 587.49, -.32, .10]].map(r => [r[0], Math.round(r[1] * k), Math.round(r[2] * k), r[3], r[4], r[5]]);
+        const tm = R.reduce((a, r) => a + r[1], 0), tf = R.reduce((a, r) => a + r[2], 0), w = R.reduce((a, r) => a + r[1] + r[2], 0) || 1, md = j => R.reduce((a, r) => a + r[j] * (r[1] + r[2]), 0) / w;
+        modal('', '<header>Animais pesados<button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><table class="wb-tab wb-tab--lista wb-tab--pesados"><thead><tr><th>Data</th><th>Qtd. Machos</th><th>Qtd. Fêmeas</th><th>Peso médio</th><th>GMD</th><th>GPD</th></tr></thead><tbody>'
+          + R.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + br(r[3], 2) + '</td><td>' + br(r[4], 2) + '</td><td>' + br(r[5], 2) + '</td></tr>').join('')
+          + '<tr class="wb-tot"><td><b>Totais</b></td><td><b>' + tm + '</b></td><td><b>' + tf + '</b></td><td></td><td></td><td></td></tr><tr class="wb-tot"><td><b>Média</b></td><td></td><td></td><td><b>' + br(md(3), 2) + '</b></td><td><b>' + br(md(4), 2) + '</b></td><td><b>' + br(md(5), 2) + '</b></td></tr></tbody></table>'
+          + '<div class="wb-pag"><button type="button" class="wb-seta-pag">«</button><button type="button" class="wb-seta-pag">‹</button><button type="button" class="is-sel">1</button><button type="button" class="wb-seta-pag">›</button><button type="button" class="wb-seta-pag">»</button></div><p class="wb-pag-n">' + R.length + ' registros</p></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>'); };
+
       /* ---------------- render ---------------- */
       const ABAS_DASH = {reprodutivo: () => bxResumo() + bxAptas() + bxDias() + bxIA() + bxPartos() + bxEstoque() + bxDescarte() + bxDesmame() + bxMonit() + bxAtiv(),
-                         producao: () => bxPEst() + bxPLot() + bxPCons() + bxPFaixa() + bxPFaixaG() + bxPPes() + bxPVend()};
+                         confinamento: confDash,
+                         producao: prodDash};
       const MIG = {resumoEM: 'Resumo Estação de Monta', partos: 'Partos'};
       const render = () => {
         $$('[data-wb-aba]').forEach(b => b.classList.toggle('is-ativa', b.dataset.wbAba === st.aba));
@@ -4137,7 +4454,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         const f = ABAS_DASH[st.aba];
         if(!f){ const nome = $('[data-wb-aba="' + st.aba + '"]').textContent;
           corpo.innerHTML = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : '<div class="wb-grade">' + ['Indicadores', 'Resumo', 'Movimentação'].map((t, i) => '<div class="wb-box' + (i === 2 ? ' wb-box--3' : '') + '"><div class="wb-ferr">' + IC.ref.replace('<svg', '<svg style="width:.8cqw;height:.8cqw"') + '</div><h4>' + nome + ' — ' + t + '</h4><p class="wb-sub">&nbsp;</p><div class="wb-vazio">Sem dados para exibir</div></div>').join('') + '</div>'; return; }
-        corpo.innerHTML = '<div class="wb-grade">' + f() + '</div>';
+        corpo.innerHTML = (st.aba === 'confinamento' ? subabas() : '') + '<div class="wb-grade">' + f() + '</div>';
       };
       const carrega = (fn, alvo) => { fecharTudo(); if(fn) fn(); if(alvo) st.boxCarregando = alvo; else st.carregando = true; render();
         setTimeout(() => { st.carregando = false; st.boxCarregando = ''; render(); }, alvo ? 450 : 650); };
@@ -4146,7 +4463,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       const toast = msg => { const t = $('[data-wb-toast]'); t.textContent = msg; t.classList.add('is-visivel'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('is-visivel'), 2200); };
       const fecharPops = () => $$('.wb-pop').forEach(p => p.remove());
       const fecharTudo = () => { fecharPops(); $$('.wb-menu, .wb-drop').forEach(x => x.classList.remove('is-aberto')); $$('.wb-top > button').forEach(x => x.classList.remove('is-aberto')); };
-      const posPop = (pop, ref, alinha) => { tela.appendChild(pop); const T = tela.getBoundingClientRect(), R = ref.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      const posPop = (pop, ref, alinha) => { tela.appendChild(pop); pop.classList.add('is-aberto'); const T = tela.getBoundingClientRect(), R = ref.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
         let x = alinha === 'esq' ? R.left - T.left : R.right - T.left - w, y = R.bottom - T.top + 4;
         x = Math.max(6, Math.min(x, T.width - w - 6)); if(y + h > T.height - 6) y = Math.max(6, R.top - T.top - h - 4);
         pop.style.left = x + 'px'; pop.style.top = y + 'px'; pop.classList.add('is-aberto'); };
@@ -4166,20 +4483,20 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         pfaixa: f => '<label>Data</label><input type="text" value="31/12/2025"><label>Tipo</label>' + sel('tipo', ['Engorda e reprodução', 'Engorda', 'Reprodução'], f.tipo), ppes: f => '<div class="wb-duas">' + dat('Período (De)', '28/11/2026') + dat('Período (Até)', '28/11/2026') + '</div>',
         pvend: f => '<div class="wb-duas">' + dat('Período (De)', '01/01/2026') + dat('Período (Até)', '31/12/2026') + '</div>'};
       const abreFiltro = (bt, key) => { fecharPops(); const f = st.fil[key] || {}, pop = document.createElement('div'); pop.className = 'wb-pop wb-pop--filtro'; pop.dataset.box = key;
-        pop.innerHTML = '<header>Filtro</header><div class="wb-pc">' + (FILTROS[key] || (() => '<label>Período</label><input type="text" value="Últimos 12 meses">'))(f) + '</div><footer><button type="button" class="wb-bt wb-bt--cheio" data-wb="aplicar">Aplicar</button><button type="button" class="wb-bt" data-wb="limpar">Limpar</button><button type="button" class="wb-bt" data-wb="fpop">Fechar</button></footer>';
+        pop.innerHTML = '<header>Filtro</header><div class="wb-pc">' + (FILTROS[key] || CONF_FIL[key] || (() => '<label>Período</label><input type="text" value="Últimos 12 meses">'))(f) + '</div><footer><button type="button" class="wb-bt wb-bt--cheio" data-wb="aplicar">Aplicar</button><button type="button" class="wb-bt" data-wb="limpar">Limpar</button><button type="button" class="wb-bt" data-wb="fpop">Fechar</button></footer>';
         posPop(pop, bt); };
       const MENUS = {resumo: ['Lotes E.M', 'Cronograma IATF', 'Manejo de IATF', 'Planejamento da E.M', 'Estoque Sêmen', 'Resumo Produção', 'Configura E.M. – IA', 'Exportar Dados Reprodutivos (View)', 'Estação Monta MC'],
         desmame: ['Lançamento de Desmame', 'Relatório de Desmame', 'Bezerros por Lote', 'Exportar Desmame (View)'], pest: ['Demonstrativo de Movimentação', 'Estoque por Categoria', 'Estoque por Localidade', 'Exportar Estoque (View)'],
         pcons: ['Consumo por Retiro', 'Oferta Nutricional', 'Configurar Retiros'], ppes: ['Lançar Pesagem', 'Relatório de Pesagens', 'Curva de Crescimento'], pvend: ['Vendas Realizadas', 'Previsão de Vendas', 'Exportar Vendas (View)']};
       const abreMenuBox = (bt, key) => { fecharPops(); const pop = document.createElement('div'); pop.className = 'wb-pop wb-pop--menu';
-        pop.innerHTML = (MENUS[key] || ['Exportar']).map(m => '<button type="button" data-wb="toast" data-msg="Abrindo «' + m + '»">' + m + '</button>').join(''); posPop(pop, bt); };
+        pop.innerHTML = (MENUS[key] || CONF_MEN[key] || ['Exportar']).map(m => '<button type="button" data-wb="toast" data-msg="Abrindo «' + m + '»">' + m + '</button>').join(''); posPop(pop, bt); };
       const POPS = {
         femeas: n => [['IATF', .78], ['IA Convencional', .17], ['Repasse', .05]], prenhez: n => [['Prenhez IA', .86], ['Prenhez Repasse', .14]], taxaprenhez: n => [['Novilhas', .29], ['Primíparas', .23], ['Multíparas', .48]],
         insem: n => [['Novilhas', .31], ['Primíparas', .22], ['Secundíparas', .14], ['Multíparas', .33]], diag: n => [['DG Positivo', .86], ['DG Negativo', .14]], descarte: n => [['Descarte por idade', .5], ['Descarte por falha reprodutiva', .5]],
         perdas: n => [['DG+ | DG-', .4], ['Morte Embrionária', .3], ['Aborto', .2], ['Morte de Gestante', .1]], perdasdg: n => [['DG+ | DG-', .4], ['Morte Embrionária', .3], ['Aborto', .2], ['Morte de Gestante', .1]],
         conceppop: n => [['DG+ | DG-', 0], ['Morte Embrionária', 0], ['Aborto', 0], ['Morte de Gestante', 0]], partospop: n => [['Parto Normal', .93], ['Parto Puxado', .05], ['Cesariana', .02]], nascidospop: n => [['Machos', .51], ['Fêmeas', .49]],
         desmamepop: n => [['Machos', .12], ['Fêmeas', .88]], cobpop: n => [['IA', .84], ['Repasse', .16]], nascpop: n => [['Partos', 1]], regpop: n => [['Cadastros incompletos', .5], ['Pesagens pendentes', .5]],
-        entradapop: n => [['Compra', .62], ['Nascimento', .38]], saidapop: n => [['Venda', .9], ['Transferência', .1]]};
+        entradapop: n => [['Compras', .6], ['Nascimentos', .2], ['Transferências', .15], ['Outras entradas', .05]], saidapop: n => [['Vendas', .86], ['Transferências', .1], ['Outras saídas', .04]]};
       const abreDrillPop = (bt, chave) => { fecharPops(); const n = +bt.dataset.n || 0, L = (POPS[chave] || POPS.insem)(n), pop = document.createElement('div'); pop.className = 'wb-pop wb-pop--drill';
         let resto = n; pop.innerHTML = L.map((l, i) => { const v = i === L.length - 1 ? resto : Math.round(n * l[1]); resto -= v; return '<div>' + lk(l[0], 'lista' + chave, 0, Math.max(0, v)).replace('data-wb="lista"', 'data-wb="lista"') + '<b>' + Math.max(0, v) + '</b></div>'; }).join('');
         posPop(pop, bt, 'esq'); };
@@ -4192,7 +4509,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         partos: ['Id. usual', 'Raça', 'Data da Cob', 'Tipo Cob', 'Touro', 'Data DG', 'Data Prevista', 'Data Parto', 'Gestação', 'Cria', 'Sexo', 'Peso Nasc', 'Sit no Parto', 'Sit da Cria'],
         descanso: ['ID Usual', 'Raça', 'Ordem', 'Último Parto', 'Dias em Descanso', 'Lote', 'Pasto'],
         estoque: ['ID Usual', 'Raça', 'Categoria', 'Situação', 'Estado', 'Nascimento', 'Pasto'], venda: ['ID Usual', 'Sexo', 'Peso (Kg)', 'Data Venda', 'Destino']};
-      const TIPO = d => /parto|nascido|anascer|aparir|morte|nasc/.test(d) ? 'partos' : /descanso|dg30|ainseminar/.test(d) ? 'descanso' : /estoque|descarte|pesagem/.test(d) ? 'estoque' : /venda/.test(d) ? 'venda' : 'insem';
+      const TIPO = d => /parto|nascido|anascer|aparir|morte|nasc/.test(d) ? 'partos' : /descanso|dg30|ainseminar/.test(d) ? 'descanso' : /estoque|descarte|pesagem|entrada|saida/.test(d) ? 'estoque' : /venda/.test(d) ? 'venda' : 'insem';
       const TITULOS = {femeas: 'Inseminações', insem: 'Inseminações', prenhez: 'Fêmeas Prenhes', semres: 'Sem Resultados', perdas: 'Perdas Gestacionais', descanso: 'Fêmeas Descanso', descanso40: 'Descanso > 40 dias', dg30: 'Diagnósticos > 30 dias',
         ainseminar: 'Fêmeas a Inseminar', anascer: 'Bezerros a Nascer', nascidos: 'Previsão Total Nascimentos', aparir: 'Fêmeas a Parir', morte: 'Morte de Gestante', estoque: 'Estoque de Reprodutores', descarte: 'Estoque de Descartadas',
         adesmamar: 'Bezerros a Desmamar', desmame: 'Desmame', concepcao: 'Concepção IA', taxaprenhez: 'Taxa de Prenhez', venda: 'Vendas', pesagem: 'Pesagens', diag: 'Diagnósticos', descarte2: 'Descartes'};
@@ -4231,7 +4548,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         femeas: '<h6>Fêmeas Inseminadas:</h6><b>• Previsão:</b> quantidade de fêmeas previstas para inseminar na estação de monta. Valor informado nas configurações da Estação de Monta, aba Projeção.<br><b>• Quantidade:</b> quantidade de fêmeas que foram inseminadas no período.<br><br><b>• Como comparar com o MB Desktop:</b> selecione o menu Reprodução / Coberturas / Fêmeas Servidas e informe o mesmo período do Dashboard.',
         estacao: '<h6>Estação Monta:</h6>Informações de inseminações e diagnósticos de gestação da estação de monta selecionada, separadas por serviço (1ª a 5ª IA).<br><br><b>DG Inicial:</b> primeiro diagnóstico após o serviço.<br><b>DG Final:</b> diagnóstico realizado no período configurado para o DG final.',
         partos: '<h6>Partos:</h6><b>• Partos:</b> quantidade de fêmeas paridas no período.<br><b>• Bezerros Nascidos:</b> quantidade de crias nascidas, considerando gêmeos.<br><b>• Previsão Total Nascimentos:</b> nascidos + a nascer.<br><br><b>• Como comparar com o MB Desktop:</b> selecione o menu Reprodução / Partos e informe o mesmo período.'};
-      const abreAjuda = k => { k = String(k || '').replace(/pop$/, ''); k = {nascidos: 'partos', anascer: 'partos', morte: 'partos', insem: 'femeas', estoque: 'femeas', semres: 'perdas', ia: 'estacao', servicos: 'estacao', dgini: 'estacao', dgfim: 'estacao'}[k] || k; const a = $('[data-wb-ajuda]'), txt = AJ[k] || AJ[k === 'taxaprenhez' || k === 'prenhez' ? 'femeas' : k === 'partosper' ? 'partos' : ''] || '<h6>Ajuda do indicador</h6>Este indicador considera os registros da fazenda selecionada no período exibido no box. Use o filtro para alterar o período e a lupa para ver os animais.';
+      const abreAjuda = k => { if(ajudaConf(String(k || ''))) return; k = String(k || '').replace(/pop$/, ''); k = {nascidos: 'partos', anascer: 'partos', morte: 'partos', insem: 'femeas', estoque: 'femeas', semres: 'perdas', ia: 'estacao', servicos: 'estacao', dgini: 'estacao', dgfim: 'estacao'}[k] || k; const a = $('[data-wb-ajuda]'), txt = AJ[k] || AJ[k === 'taxaprenhez' || k === 'prenhez' ? 'femeas' : k === 'partosper' ? 'partos' : ''] || '<h6>Ajuda do indicador</h6>Este indicador considera os registros da fazenda selecionada no período exibido no box. Use o filtro para alterar o período e a lupa para ver os animais.';
         a.querySelector('.wb-ajc').innerHTML = '<p><b>Comparação com o MB Desktop</b><br>Este indicador <b>não é comparável</b> com o MB Desktop.</p><p><b>Motivo:</b></p><ul><li><b>Web:</b> considera apenas os serviços de <b>fêmeas ativas na fazenda</b>.</li><li><b>Desktop:</b> considera os serviços de <b>fêmeas ativas e inativas</b>.</li></ul><hr><div class="is-destaque">' + txt + '</div><hr><p class="wb-cp">MultSoft © 2026</p>';
         a.classList.add('is-aberta'); };
       /* menu principal */
@@ -4251,7 +4568,43 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       const desenhaSub = cat => { const s = $('.wb-menu section'), M = MENU[cat] || {};
         s.innerHTML = Object.entries(M).map(([t, its]) => '<div><h6>' + t + '</h6>' + its.map(x => '<button type="button" data-wb="toast" data-msg="Abrindo «' + x + '»">' + x + '</button>').join('') + '</div>').join('');
         $$('.wb-menu nav button').forEach(b => b.classList.toggle('is-sel', b.dataset.cat === cat)); };
-      const montaMenu = () => { const m = $('.wb-menu'); m.querySelector('nav').innerHTML = '<input type="text" placeholder="Digite uma funcionalidade" data-wb-menubusca>' + Object.keys(MENU).map(c => '<button type="button" data-cat="' + c + '">' + c + '</button>').join(''); desenhaSub('Melhoramento Genético'); };
+      const MENU_CATS = ['Gerenciamento de Tarefas', 'Estoque de Animais', 'Reprodução', 'Controle Ponderal', 'Zoossanitário', 'Taxa de Lotação e Tratos', 'Melhoramento Genético', 'Lab FIV', 'FIV', 'Confinamento', 'Estoque de Materiais', 'Custos Pecuários', 'Tabelas Básicas', 'Administração', 'Curral', 'Comunicação Online ABCZ'];
+      const montaMenu = () => { const m = $('.wb-menu'); m.querySelector('nav').innerHTML = '<input type="text" placeholder="Digite uma funcionalidade" data-wb-menubusca>' + MENU_CATS.map(c => '<button type="button" data-cat="' + c + '">' + c + '</button>').join(''); $('.wb-menu section').innerHTML = ''; };
+
+      /* ---------------- filtros, menus e ajuda da Produção ---------------- */
+      const rap = (t, m, per) => '<button type="button" data-wb="rapido" data-mult="' + m + '" data-per="' + per + '">' + t + '</button>';
+      Object.assign(FILTROS, {
+        pest: f => '<div class="wb-rapido">' + rap('Hoje', .05, 'Hoje') + rap('7 Dias', .3, 'Últimos 7 dias') + rap('Mês', 1, 'De 28/10/2026 até 27/11/2026') + '</div><div class="wb-duas">' + dat('Período De', '01/11/2026') + dat('Até', '27/11/2026') + '</div><label>Sistema de produção</label>' + sel('sis', ['Todos', 'Recria a pasto', 'Engorda a pasto', 'Confinamento'], f.sis),
+        plot: f => '<label>Taxa de Lotação Máxima Para o Dashboard</label><input type="text" data-f="max" value="' + (f.max || '1') + '"><div style="font-size:.66cqw;margin-top:.7cqw">Período padrão para cálculo da média de UA/ha</div><div class="wb-duas"><div><label>Data Início</label><input type="text" data-f="ini" value="' + (f.ini || '09/11/2025') + '"></div><div><label>Data Fim</label><input type="text" data-f="fim" value="' + (f.fim || '27/11/2026') + '"></div></div>'
+          + '<label>Apresentação dos Pesos Projetados</label>' + sel('pesos', ['Por UPA', 'Por Lote Alimentar'], f.pesos) + '<label>Considerar como área útil, áreas do tipo</label>' + sel('area', ['Pecuária', 'Pecuária e Agricultura', 'Integração Lavoura-Pecuária'], f.area),
+        pcons: f => '<div class="wb-duas">' + dat('Período De', '01/01/2026') + dat('Até', '27/11/2026') + '</div>' + dat('Estoque em', '27/11/2026') + '<label class="wb-ck"><input type="checkbox" data-f="sem"' + (f.sem ? ' checked' : '') + ' style="accent-color:#2e7d32"> Exibir retiros sem animais</label><label>Insumos nutricionais</label><input type="text" data-f="ins" value="' + (f.ins || '') + '">',
+        pfaixa: f => '<label>Data projetada</label><div style="display:flex;align-items:center;gap:.3cqw"><input type="text" data-f="data" value="' + (f.data || '27/11/2026') + '" style="flex:1">' + IC.cal.replace('<svg', '<svg style="width:.9cqw;height:.9cqw"') + '</div>',
+        pfaixag: f => '<div class="wb-rapido"><button type="button" data-wb="projdias" data-d="30">+30 Dias</button><button type="button" data-wb="projdias" data-d="60">+60 Dias</button></div><label>Quantidade de dias</label><input type="text" data-f="dias" value="' + (f.dias || '') + '">',
+        ppes: f => '<div class="wb-duas">' + dat('Período De', '01/07/2026') + dat('Até', '27/11/2026') + '</div>', pvend: f => '<div class="wb-duas">' + dat('Período De', '01/01/2026') + dat('Até', '27/11/2026') + '</div>',
+        ptra: f => '<div class="wb-duas">' + dat('Período De', '01/05/2025') + dat('Até', '27/11/2026') + '</div>', pent: f => '<div class="wb-duas">' + dat('Período De', '01/01/2025') + dat('Até', '27/11/2026') + '</div>',
+        pmor: f => '<div class="wb-duas">' + dat('Período De', '01/11/2026') + dat('Até', '27/11/2026') + '</div>', brus: f => '<label>Fornecedor</label><input type="text">', brel: f => '<label>Fornecedor</label><input type="text">'});
+      Object.assign(MENUS, {pest: ['Por categoria', 'Por categoria e segmentos', 'Por categoria e custos', 'Por categoria analítico', 'Estoque por fazendas', 'Relatório de Listagem Animal', 'Gerador de Relatórios'],
+        pcons: ['Monitoramento Diário de Tratos', 'Produção e Custos por Pastos', 'Produção e Custos Por Animal', 'Planilha de Fornecimento de Trato'],
+        ppes: ['Relatório Últimas Pesagens', 'Estoque por animal com Pesagens', 'Relatório de Processamento de Animais'], pvend: ['Relatório de Vendas', 'Vendas por Destino', 'Exportar Vendas (View)'],
+        brus: ['Entrada de Brincos', 'Baixa de Brincos', 'Relatório de Brincos'], brel: ['Entrada de Brincos Eletrônicos', 'Baixa de Brincos', 'Relatório de Brincos']});
+      Object.assign(AJC, {
+        pest: [['db', '<h6>DB Estoque de Animais</h6>Movimentação do rebanho no período filtrado: estoque inicial, entradas (compras, nascimentos, transferências e outras entradas), saídas (vendas, transferências e outras saídas), mortes e o saldo final.']],
+        plot: [['db', '<h6>DB Taxa de Lotação</h6>Exibe a lotação atual em UA/ha (Unidade Animal por hectare) das áreas do tipo selecionado no filtro.<ul><li><b>Atual:</b> UA total / área útil na data;</li><li><b>Seta:</b> variação da lotação atual em relação à média do período padrão;</li><li><b>Animais sem localidade:</b> animais sem localidade definida, não considerados no cálculo;</li><li><b>Média:</b> média de UA/ha no período padrão configurado.</li></ul>O valor máximo do mostrador é configurado na engrenagem (Taxa de Lotação Máxima Para o Dashboard).']],
+        pcons: [['db', '<h6>DB Consumo por Retiro Pasto</h6>Consumo de insumos nutricionais por setor (retiro), com a quantidade de animais, a oferta nutricional no período e a lotação em UA/ha.'], ['qtde', '<h6>Qtde animais</h6>Quantidade de animais no setor na data do estoque.'], ['kg', '<h6>Qtde (Kg)</h6>Total de insumos ofertados no período.'], ['cab', '<h6>Cab/dia</h6>Consumo médio por cabeça por dia.'], ['var', '<h6>%Var</h6>Variação do consumo em relação ao previsto.'], ['ua', '<h6>UA/ha</h6>Unidade Animal por hectare do setor.']],
+        pfaixa: [['db', '<h6>DB Estoque por Faixa de Peso</h6>Quantidade de machos e fêmeas por faixa de peso (última pesagem projetada para a data), peso total em arrobas e valor do estoque.'], ['arroba', '<h6>Peso @</h6>Peso total da faixa em arrobas (Kg / 15).'], ['valor', '<h6>Valor estoque</h6>Peso @ multiplicado pela cotação da arroba cadastrada.']],
+        pfaixag: [['db', '<h6>DB Estoque por Faixa de Peso (gráfico)</h6>Distribuição dos animais de engorda por faixa de peso. Use o botão ⏭ para projetar o rebanho em +30, +60 ou N dias, considerando o ganho médio diário. Passe o mouse sobre as barras para ver a quantidade e o peso médio.']],
+        ppes: [['db', '<h6>DB Últimas Pesagens</h6>Animais de reprodução pesados no período, com peso médio, GMD (ganho médio diário desde a pesagem anterior) e GPD (ganho por dia de vida).']],
+        pvend: [['db', '<h6>DB Vendas (Mês a Mês)</h6>Animais vendidos por mês, separados em machos, fêmeas e total, com a quantidade de animais com peso, peso médio, GMD e GPD.']], ptra: [['db', '<h6>DB Transferências (Mês a Mês)</h6>Animais transferidos entre fazendas por mês.']],
+        pent: [['db', '<h6>DB Entradas (Mês a Mês)</h6>Entradas de animais por mês (compras, nascimentos e transferências), com quantidade, animais com peso e peso médio.']],
+        brus: [['db', '<h6>DB Estoque de Brincos Usual</h6>Pedidos de brincos visuais: quantidade adquirida, utilizada, perdas, caixas e saldo.']], brel: [['db', '<h6>DB Estoque de Brincos Eletrônicos</h6>Pedidos de brincos eletrônicos: quantidade adquirida, utilizada, perdas, caixas e saldo.']]});
+      AJC.pmor = AJC.cmor; ['venda', 'transf', 'entrada'].forEach(t => AJC[t] = [['pm', '<h6>Peso médio</h6>Média do peso dos animais com peso no mês.'], ['gmd', '<h6>GMD</h6>Ganho médio diário entre a penúltima e a última pesagem.'], ['gpd', '<h6>GPD</h6>Ganho de peso por dia de vida.']]);
+      /* tooltip que segue o mouse */
+      tela.addEventListener('mousemove', e => { const el = e.target.closest ? e.target.closest('[data-tip]') : null; if(!el){ TIP.classList.remove('is-on'); TIP._el = null; return; }
+        if(TIP._el !== el){ TIP._el = el; TIP.innerHTML = el.getAttribute('data-tip'); TIP.className = 'wb-tip is-on' + (el.getAttribute('data-tip-cls') ? ' wb-tip--' + el.getAttribute('data-tip-cls') : ''); }
+        const T = tela.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight; let x = e.clientX - T.left + 14, y = e.clientY - T.top + 14;
+        if(x + w > T.width - 6) x = e.clientX - T.left - w - 14; if(y + h > T.height - 6) y = e.clientY - T.top - h - 14; TIP.style.left = Math.max(4, x) + 'px'; TIP.style.top = Math.max(4, y) + 'px'; });
+      tela.addEventListener('mouseleave', () => { TIP.classList.remove('is-on'); TIP._el = null; });
+      corpo.addEventListener('scroll', () => { TIP.classList.remove('is-on'); TIP._el = null; });
 
       /* ---------------- eventos ---------------- */
       tela.addEventListener('mouseover', e => { const b = e.target.closest('.wb-menu nav button'); if(b) desenhaSub(b.dataset.cat); });
@@ -4274,7 +4627,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         if(a === 'ref'){ b.classList.remove('is-girando'); void b.offsetWidth; b.classList.add('is-girando'); carrega(null, key); return; }
         if(a === 'fil'){ const ab2 = $('.wb-pop--filtro'); if(ab2 && ab2.dataset.box === key){ fecharPops(); return; } abreFiltro(b, key); return; }
         if(a === 'men'){ abreMenuBox(b, key); return; }
-        if(a === 'zoom'){ abreLista({aptas: 'femeas', ia: 'insem', partos: 'nascidos', estoque: 'estoque', desmame: 'desmame', pest: 'estoque', pfaixa: 'estoque', ppes: 'pesagem', pvend: 'venda'}[key] || 'insem', 30); if(key === 'partos'){ fecharModal(); carrega(() => { st.pag = 'partos'; }); } return; }
+        if(a === 'zoom'){ abreLista({aptas: 'femeas', ia: 'insem', partos: 'nascidos', estoque: 'estoque', desmame: 'desmame', pest: 'estoque', pfaixa: 'estoque', ppes: 'pesagem', pvend: 'venda', pmor: 'morte', cest: 'estoque'}[key] || 'insem', 30); if(key === 'partos'){ fecharModal(); carrega(() => { st.pag = 'partos'; }); } return; }
         if(a === 'pop'){ abreDrillPop(b, b.dataset.drill); return; }
         if(a === 'lista'){ fecharPops(); abreLista(b.dataset.drill, b.dataset.n != null ? +b.dataset.n : 30); return; }
         if(a === 'pg'){ const m = $('[data-wb-modal]'); m._dados.pag = +b.dataset.p; desenhaLista(m); return; }
@@ -4286,12 +4639,20 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         if(a === 'fajuda'){ $('[data-wb-ajuda]').classList.remove('is-aberta'); return; }
         if(a === 'rapido'){ b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('is-sel', x === b)); b.closest('.wb-pop')._rapido = {mult: +b.dataset.mult, per: b.dataset.per}; return; }
         if(a === 'aplicar'){ const pop = b.closest('.wb-pop'), k2 = pop.dataset.box, f = st.fil[k2] = st.fil[k2] || {};
-          pop.querySelectorAll('[data-f]').forEach(x => { if(x.dataset.f === 'em') st.em = x.value; else if(x.dataset.f === 'prop') st.escopo = x.value === 'Todas as fazendas' ? 'todas' : 'esta'; else f[x.dataset.f] = x.value; });
+          pop.querySelectorAll('[data-f]').forEach(x => { if(x.dataset.f === 'em') st.em = x.value; else if(x.dataset.f === 'prop') st.escopo = x.value === 'Todas as fazendas' ? 'todas' : 'esta'; else f[x.dataset.f] = x.type === 'checkbox' ? x.checked : x.value; });
+          if(['cinc', 'tms', 'tkg', 'thor'].includes(k2)){ carrega(); return; }
           if(pop._rapido){ f.mult = pop._rapido.mult; f.per = pop._rapido.per; }
           carrega(null, ['resumo', 'ia', 'aptas'].includes(k2) && pop.querySelector('[data-f="em"]') ? '' : k2); if(pop.querySelector('[data-f="em"]') || pop.querySelector('[data-f="prop"]')) carrega(); return; }
         if(a === 'limpar'){ const k2 = b.closest('.wb-pop').dataset.box; delete st.fil[k2]; carrega(null, k2); return; }
         if(a === 'fpop'){ fecharPops(); return; }
-        if(a === 'menu'){ const m = $('.wb-menu'), ab3 = !m.classList.contains('is-aberto'); fecharTudo(); if(ab3){ m.classList.add('is-aberto'); b.classList.add('is-aberto'); m.querySelector('input').value = ''; $$('.wb-menu nav button').forEach(x => x.classList.remove('is-oculto')); } return; }
+        if(a === 'dl'){ toast('Arquivo Excel gerado'); return; }
+        if(a === 'gear' || a === 'fim'){ const ab5 = $('.wb-pop--filtro'); if(ab5 && ab5.dataset.box === key){ fecharPops(); return; } abreFiltro(b, key); return; }
+        if(a === 'plista'){ fecharPops(); abreListaP(b.dataset.t, +b.dataset.n, b.dataset.tit); return; }
+        if(a === 'pesados'){ abrePesados(); return; }
+        if(a === 'projdias'){ const pop = b.closest('.wb-pop'); pop.querySelector('[data-f="dias"]').value = b.dataset.d; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('is-sel', x === b)); return; }
+        if(a === 'subaba'){ carrega(() => { st.sub = b.dataset.sub; }); return; }
+        if(a === 'dieta'){ abreDieta(+b.dataset.i); return; }
+        if(a === 'menu'){ const m = $('.wb-menu'), ab3 = !m.classList.contains('is-aberto'); fecharTudo(); if(ab3){ m.classList.add('is-aberto'); b.classList.add('is-aberto'); m.querySelector('input').value = ''; $('.wb-menu section').innerHTML = ''; $$('.wb-menu nav button').forEach(x => x.classList.remove('is-sel')); $$('.wb-menu nav button').forEach(x => x.classList.remove('is-oculto')); } return; }
         if(a === 'faz'){ fecharTudo(); abreFazendas(); return; }
         if(a === 'escolhefaz'){ fecharModal(); carrega(() => { st.faz = +b.dataset.i; st.escopo = 'esta'; st.pag = 'dash'; }); return; }
         if(a === 'user' || a === 'sino'){ const d = $('[data-wb-drop="' + a + '"]'), ab4 = !d.classList.contains('is-aberto'); $$('.wb-drop').forEach(x => x.classList.remove('is-aberto')); if(ab4) d.classList.add('is-aberto'); return; }
@@ -4299,7 +4660,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         if(a === 'radio'){ b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('is-sel', x === b)); return; }
         if(a === 'toast'){ fecharPops(); $$('.wb-menu, .wb-drop').forEach(x => x.classList.remove('is-aberto')); toast(b.dataset.msg); return; }
       });
-      window.abreWebMB = aba => { st.aba = aba; st.pag = 'dash'; fecharTudo(); fecharModal(); $('[data-wb-ajuda]').classList.remove('is-aberta'); st.carregando = true; render(); goToSlide(125);
+      window.abreWebMB = aba => { st.aba = aba; st.pag = 'dash'; st.sub = 'fab'; fecharTudo(); fecharModal(); $('[data-wb-ajuda]').classList.remove('is-aberta'); st.carregando = true; render(); goToSlide(125);
         setTimeout(() => { st.carregando = false; render(); }, 700); };
       montaMenu(); render();
     })();

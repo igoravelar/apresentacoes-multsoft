@@ -218,3 +218,73 @@
   .wb-leg{display:flex;justify-content:center;gap:1.4cqw;font-size:.55cqw;color:#444;margin-top:.3cqw;}
   .wb-leg i{display:inline-block;width:.55cqw;height:.55cqw;margin-right:.3cqw;vertical-align:-.05cqw;}
   .wb-box .wb-graf{display:block;width:100%;max-height:15cqw;}
+  /* ---- aba Confinamento ---- */
+  .wb-subabas{display:flex;height:2.1cqw;margin:-1.5cqw -1.35cqw 1.1cqw;background:#eef1f3;border-bottom:1px solid #dfe3e6;}
+  .wb-subabas button{border:0;border-right:1px solid #d3d7da;background:#e3e6e8;padding:0 .95cqw;font-size:.6cqw;color:#444;cursor:pointer;}
+  .wb-subabas button:hover{background:#eceff1;}
+  .wb-subabas button.is-ativa{background:#fff;color:#222;}
+  .wb-graf2{display:block;width:100%;height:auto;}
+  .wb-pizza{width:62%;margin:0 auto;}
+  .wb-kpis{display:flex;background:#f1f1f1;margin:.1cqw 1.5cqw .4cqw;height:1.75cqw;align-items:center;}
+  .wb-kpis > div{flex:1;display:flex;justify-content:center;align-items:center;gap:.25cqw;font-size:.55cqw;color:#222;height:100%;}
+  .wb-kpis > div + div{border-left:1px solid #ddd;}
+  .wb-kpis b{background:#c9edc9;padding:.22cqw .45cqw;border-radius:.12cqw;font-weight:700;}
+  .wb-leg--c svg{width:.55cqw;height:.55cqw;margin-right:.3cqw;vertical-align:-.05cqw;}
+  .wb-ferr .wb-pill{border:1px solid #2e7d32;border-radius:999px;background:#fff;color:#333;font-size:.56cqw;padding:.22cqw .65cqw;margin-right:.35cqw;}
+  .wb-ferr .wb-pill:hover{background:#eef4ea;}
+  .wb-tab--fab td{padding-top:.4cqw;padding-bottom:.4cqw;}
+  .wb-tab--sis td{padding-top:.38cqw;padding-bottom:.38cqw;}
+  .wb-tab--sis td:first-child{white-space:nowrap;}
+  .wb-tab--sis tr.wb-sem td{font-style:italic;}
+  .wb-dot{display:inline-block;width:.38cqw;height:.38cqw;border-radius:50%;margin-right:.3cqw;vertical-align:.05cqw;background:#333;}
+  .wb-dot--o{background:#fff;border:1px solid #333;}.wb-dot--g{background:#4da556;}.wb-dot--a{background:#f39c1f;}.wb-dot--p{background:#111;}.wb-dot--c{background:#999;}.wb-dot--s{display:none;}
+  .wb-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.55cqw;margin:.2cqw .1cqw .7cqw;}
+  .wb-cards > div{background:#d5ecd4;border-left:.2cqw solid #4da556;padding:.55cqw .9cqw .6cqw;}
+  .wb-cards small{display:flex;align-items:center;gap:.25cqw;font-size:.5cqw;font-weight:700;color:#3e7d3a;text-transform:uppercase;}
+  .wb-cards b{display:block;font-size:1.2cqw;margin-top:.3cqw;color:#222;}
+  .wb-grupo{margin:.7cqw .1cqw .45cqw;font-size:.95cqw;font-weight:700;color:#1d6b33;}
+  .wb-grupo small{font-size:.58cqw;color:#666;font-weight:400;margin-left:.35cqw;}
+  .wb-grupo--eng{color:#8a5a12;}.wb-grupo--nc{color:#333;}
+  .wb-tab--dieta thead th{text-transform:uppercase;background:#e7f0e3;}
+
+  /* ---- tooltips dos gráficos ---- */
+  .wb-tip{position:absolute;z-index:45;pointer-events:none;display:none;background:#fff;border:1px solid #777;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.25);padding:.35cqw .45cqw;font:.56cqw/1.45 Arial,Helvetica,sans-serif;color:#222;max-width:34cqw;}
+  .wb-tip.is-on{display:block;}
+  .wb-tip .wb-tip-h{background:#fdf6a3;margin:-.1cqw -.2cqw .15cqw;padding:.1cqw .2cqw;}
+  .wb-tip p{margin:.05cqw 0;}
+  .wb-tip table{border-collapse:collapse;margin-top:.35cqw;width:100%;}
+  .wb-tip th{font-weight:400;color:#444;padding:.2cqw .45cqw;border-bottom:2px solid #cfe2cc;text-align:center;white-space:nowrap;}
+  .wb-tip td{padding:.15cqw .45cqw;text-align:center;white-space:nowrap;}
+  .wb-tip tbody tr:nth-child(even) td{background:#f3f3f3;}
+  .wb-tip--escuro{background:rgba(25,25,25,.9);color:#fff;border:0;border-radius:.15cqw;}
+  .wb-tip--claro{border-color:#999;}
+  .wb-tg{cursor:pointer;}
+  .wb-tg:hover rect,rect.wb-tg:hover,.wb-fatia:hover{filter:brightness(1.35);}
+  .wb-fatia{cursor:pointer;}
+  /* ---- Produção ---- */
+  .wb-lotg{display:block;width:78%;margin:.2cqw auto 0;}
+  .wb-lot{display:flex;align-items:center;justify-content:center;gap:.4cqw;font-size:.72cqw;margin:.4cqw 0 .9cqw;}
+  .wb-lot b{background:#d2f1d0;padding:.3cqw .7cqw;border-radius:.2cqw;}
+  .wb-lot em{font-style:normal;margin-left:1.2cqw;display:flex;align-items:center;gap:.25cqw;}
+  .wb-lot em i{width:0;height:0;border:.3cqw solid transparent;}
+  .wb-lot em.is-sobe{color:#8fd14f;}.wb-lot em.is-sobe i{border-bottom:.38cqw solid #8fd14f;border-top:0;}
+  .wb-lot em.is-desce{color:#e25b4b;}.wb-lot em.is-desce i{border-top:.38cqw solid #e25b4b;border-bottom:0;}
+  .wb-lot-pe{border-top:1px solid #e3e3e3;margin:0 -.75cqw -1cqw;padding:.8cqw .75cqw;display:flex;align-items:center;justify-content:center;gap:.5cqw;font-size:.62cqw;color:#555;margin-top:auto;}
+  .wb-lot-pe b{background:#d2f1d0;color:#333;padding:.3cqw .9cqw;border-radius:.2cqw;}
+  .wb-lot-pe span + b + span{margin-left:1.2cqw;}
+  .wb-lot-pe i{font-size:.48cqw;line-height:1.2;}
+  .wb-rolar{max-height:13cqw;overflow-y:auto;scrollbar-width:thin;}
+  .wb-tab--mes td{white-space:nowrap;}
+  .wb-duo{grid-column:span 3;display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;}
+  .wb-tab--pesados tr.wb-tot td{background:#fff;}
+  /* ---- menu (logo MultBovinos e lista enxuta) ---- */
+  .wb-top > button.wb-menubt{gap:.5cqw;padding:0 .7cqw;margin-left:-.7cqw;}
+  .wb-menubt .wb-logo{width:1.55cqw;height:1.55cqw;border-radius:.3cqw;object-fit:cover;box-shadow:0 .05cqw .2cqw rgba(0,0,0,.35);}
+  .wb-menu{left:.65cqw;bottom:auto;max-height:calc(100% - 3.2cqw);background:transparent;box-shadow:none;align-items:flex-start;}
+  .wb-menu nav{width:12.2cqw;background:#dcdcdc;padding:.6cqw 0 .8cqw;box-shadow:.25cqw .3cqw .8cqw rgba(0,0,0,.3);max-height:100%;}
+  .wb-menu nav input{margin:0 .55cqw .6cqw;width:calc(100% - 1.1cqw);height:1.5cqw;border:1px solid #888;border-radius:.2cqw;font-size:.62cqw;padding:0 .4cqw;}
+  .wb-menu nav button{padding:.38cqw .75cqw;font-size:.68cqw;color:#111;}
+  .wb-menu nav button:hover,.wb-menu nav button.is-sel{background:#cfcfcf;color:#111;}
+  .wb-menu nav input + button{border-top:1px solid #c4c4c4;margin-top:.1cqw;}
+  .wb-menu section{background:#fff;box-shadow:.25cqw .3cqw .8cqw rgba(0,0,0,.25);max-height:100%;}
+  .wb-menu section:empty{display:none;}
