@@ -1130,6 +1130,29 @@
   .wb-menu nav input + button{border-top:1px solid #c4c4c4;margin-top:.1cqw;}
   .wb-menu section{background:#fff;box-shadow:.25cqw .3cqw .8cqw rgba(0,0,0,.25);max-height:100%;}
   .wb-menu section:empty{display:none;}
+  /* ---- Zoossanitário ---- */
+  .wb-box--zoo h4{text-transform:none;font-size:.95cqw;color:#3e6b35;}
+  .wb-box--zoo .wb-sub{font-weight:700;color:#2f5a26;margin-bottom:.35cqw;}
+  .wb-tab--zoo{margin-bottom:1.6cqw;}
+  .wb-tab--zoo thead th{background:#4a6b44;font-weight:400;font-size:.58cqw;border-left:1px solid #2f4f2a;padding:.38cqw .4cqw;}
+  .wb-tab--zoo thead th:first-child{border-left:0;text-align:center;}
+  .wb-tab--zoo thead tr:first-child th.wb-zt{border-left:0;text-align:center;padding:.3cqw;}
+  .wb-tab--zoo td{padding:.36cqw .45cqw;border-bottom:1px solid #e6e6e6;}
+  .wb-tab--zoo td + td{border-left:1px solid #4a6b44;}
+  .wb-tab--zoo tr.wb-total td{background:#e6e6e6;font-weight:700;}
+  .wb-tab--zprod th:first-child{width:46%;}
+  .wb-tab--zprod td:first-child{text-transform:none;}
+  .wb-zl{border:0;background:transparent;color:#3f7a35;font-size:inherit;padding:0;cursor:pointer;}
+  button.wb-zl:hover{text-decoration:underline;}
+  .wb-zrolar{max-height:11.5cqw;overflow-y:auto;scrollbar-width:thin;margin-bottom:1.6cqw;}
+  .wb-zrolar .wb-tab--zoo{margin-bottom:0;}
+  .wb-zrolar thead th{position:sticky;top:0;z-index:1;}
+  .wb-pop--filtro:has(.wb-fgrid){width:31cqw;}
+  .wb-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.1cqw 1.2cqw;}
+  .wb-fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:0 .8cqw;}
+  .wb-ztag{min-height:2.2cqw;border:1px solid #ccc;padding:.25cqw;background:#fff;}
+  .wb-ztag span{display:inline-block;border:1px solid #ccc;padding:.1cqw .35cqw;font-size:.6cqw;}
+  .wb-pop--filtro:has(.wb-fgrid) header{background:#4a6b44;}
 /* WEB-MB:CSS:FIM */
   /* TABLET-EVENTOS:CSS:INICIO */
   /* ================= EVENTOS COM TABLET 3D (App MB Curral) =================
@@ -4439,10 +4462,40 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           + '<tr class="wb-tot"><td><b>Totais</b></td><td><b>' + tm + '</b></td><td><b>' + tf + '</b></td><td></td><td></td><td></td></tr><tr class="wb-tot"><td><b>Média</b></td><td></td><td></td><td><b>' + br(md(3), 2) + '</b></td><td><b>' + br(md(4), 2) + '</b></td><td><b>' + br(md(5), 2) + '</b></td></tr></tbody></table>'
           + '<div class="wb-pag"><button type="button" class="wb-seta-pag">«</button><button type="button" class="wb-seta-pag">‹</button><button type="button" class="is-sel">1</button><button type="button" class="wb-seta-pag">›</button><button type="button" class="wb-seta-pag">»</button></div><p class="wb-pag-n">' + R.length + ' registros</p></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>'); };
 
+      /* ---------------- dashboard Zoossanitário (dados fictícios) ---------------- */
+      const FX_ID = ['0 a 4 meses', '5 a 12 meses', '13 a 24 meses', '25 a 36 meses', 'Acima de 36 meses'];
+      const ZOO = {
+        zvac: {tit: 'Controle Zoossanitário', per: ['01/10/2026', '27/11/2026'], col: 'Vacinas e Vermífugos', falta: 'Faltam Vacinar - Resumo por Faixa Etária',
+          F: [1, 17, 0, 0, 0], M: [0, 14, 0, 0, 0], fF: [1, 68, 86, 25, 34], fM: [0, 100, 281, 6, 0],
+          P: [['BOVILIS POLISTAR', 14, 18, '5,00 UN'], ['BRUCELOSE RB-51', 0, 18, '2,00 ML'], ['DECTOMAX', 14, 18, '4,41 UN'], ['RAIVACEL', 14, 18, '2,00 UN'], ['VISTA ONCE', 14, 18, '5,00 ML']]},
+        ztra: {tit: 'Controle de Tratamentos', per: ['01/11/2026', '27/11/2026'], col: 'Tratamentos', falta: 'Faltam Tratamentos - Resumo por Faixa Etária',
+          F: [0, 1, 0, 0, 0], M: [0, 6, 1, 0, 0], fF: [2, 84, 86, 25, 34], fM: [0, 108, 280, 6, 0],
+          P: [['BANAMINE', 1, 0, '10,00 ML'], ['BANAMINE - BF', 1, 0, '10,00 ML'], ['BANAMINE PEC', 1, 0, '10,00'], ['BIO - BAC PEC', 1, 0, '15,00 BISNAGA'], ['BLO TROL - PEC', 1, 0, '100,00'], ['BORGAL', 0, 1, '10,00 ML'],
+            ['BORGAL - PEC', 1, 0, '10,00'], ['DRAXXIN - PEC', 4, 0, '7,00'], ['HEPATOXAN VALLEE', 1, 0, '40,00 ML'], ['PENCILVET - MCB', 1, 0, '10,00 ML'], ['Potenay - PEC', 1, 0, '10,00']]}};
+      const zlk = (v, tit) => v ? '<button type="button" class="wb-zl" data-wb="zlista" data-n="' + v + '" data-tit="' + esc(tit) + '">' + v + '</button>' : '<span class="wb-zl">0</span>';
+      const bxZoo = key => { const Z = ZOO[key], f = st.fil[key] || {}, de = f.de || Z.per[0], ate = f.ate || Z.per[1], kp = (de !== Z.per[0] || ate !== Z.per[1]) ? .55 + .9 * semente(de + ate)(1) : 1, k = K() * kp;
+        const q = String(f.prod || '').trim().toLowerCase(), sF = f.sexo !== 'Macho', sM = f.sexo !== 'Fêmea', sc = (a, on, kk) => a.map(x => on ? Math.round(x * kk) : 0);
+        const P = Z.P.filter(p => !q || p[0].toLowerCase().includes(q)).map(p => [p[0], sM ? Math.round(p[1] * k) : 0, sF ? Math.round(p[2] * k) : 0, p[3]]);
+        const fr = q ? P.reduce((a, p) => a + p[1] + p[2], 0) / Math.max(1, Z.P.reduce((a, p) => a + p[1] + p[2], 0) * k) : 1;
+        const F = sc(Z.F, sF, k * fr), M = sc(Z.M, sM, k * fr), fF = sc(Z.fF, sF, K()), fM = sc(Z.fM, sM, K()), sum = a => a.reduce((x, y) => x + y, 0);
+        const faixa = (tit, aj, A, B, ctx) => '<table class="wb-tab wb-tab--zoo"><thead><tr><th colspan="7" class="wb-zt">' + tit.toUpperCase() + ' ' + I(key + ':' + aj) + '</th></tr><tr><th>Sexo</th>' + FX_ID.map(x => '<th>' + x + '</th>').join('') + '<th>Total</th></tr></thead><tbody>'
+          + [['Fêmea', A], ['Macho', B]].map(([s, a]) => '<tr><td>' + s + '</td>' + a.map((v, i) => '<td>' + zlk(v, ctx + ' | ' + s + ' | ' + FX_ID[i]) + '</td>').join('') + '<td>' + sum(a) + '</td></tr>').join('')
+          + '<tr class="wb-total"><td>Total</td>' + A.map((v, i) => '<td>' + (v + B[i]) + '</td>').join('') + '<td>' + (sum(A) + sum(B)) + '</td></tr></tbody></table>';
+        const prod = '<div class="wb-zrolar"><table class="wb-tab wb-tab--zoo wb-tab--zprod"><thead><tr><th>' + Z.col + ' ' + I(key + ':prod') + '</th><th>Macho</th><th>Fêmea</th><th>Total</th><th>Dosagem Média ' + I(key + ':dose') + '</th></tr></thead><tbody>'
+          + (P.length ? P.map(p => '<tr><td>' + p[0] + '</td><td>' + zlk(p[1], p[0] + ' | Machos') + '</td><td>' + zlk(p[2], p[0] + ' | Fêmeas') + '</td><td>' + (p[1] + p[2]) + '</td><td>' + p[3] + '</td></tr>').join('') : '<tr><td colspan="5" style="text-align:center;padding:1.2cqw">Sem dados para exibir</td></tr>')
+          + '<tr class="wb-total"><td>Total</td><td>' + sum(P.map(p => p[1])) + '</td><td>' + sum(P.map(p => p[2])) + '</td><td>' + sum(P.map(p => p[1] + p[2])) + '</td><td></td></tr></tbody></table></div>';
+        return box(key, 'wb-box--zoo', Z.tit, 'De ' + de + ' Até ' + ate, '226 d', ['ref', 'fil'], faixa('Resumo por faixa etária', 'faixa', F, M, Z.tit) + prod + faixa(Z.falta, 'falta', fF, fM, Z.falta.split(' - ')[0]), key + ':db'); };
+      const zooDash = () => '<div class="wb-duo">' + bxZoo('zvac') + bxZoo('ztra') + '</div>';
+      const abreListaZ = (n, tit) => { const total = Math.max(0, Math.min(n || 0, 400)), prod = tit.split(' | ')[0];
+        const linhas = [...Array(total)].map((_, i) => { const r = semente(tit)(i), fem = /Fêmea/.test(tit) || (!/Macho/.test(tit) && i % 2);
+          return ['BF ' + (15200 + Math.floor(r * 2400)), ['Nelore', 'Nelore', 'Angus', 'Brangus'][i % 4], fem ? 'Fêmea' : 'Macho', 5 + (i * 7) % 30, fem ? (i % 3 ? 'Novilha' : 'Vaca') : (i % 2 ? 'Garrote' : 'Boi'), PASTOS[i % PASTOS.length], /Faltam/.test(prod) ? '-' : prod, /Faltam/.test(prod) ? '-' : String(1 + (i * 3) % 27).padStart(2, '0') + '/11/2026', OPER[i % 3]]; });
+        const m = modal('', '<header>' + tit + '<button type="button" class="wb-exp" data-wb="toast" data-msg="Arquivo Excel gerado">' + IC.dl + ' Exportar</button><button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><div class="wb-busca"><input type="text" placeholder="Pesquisa rápida em: Identificação usual" data-wb-busca>' + IC.lupa + '</div><div data-wb-lista></div></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>');
+        m._dados = {cols: ['ID Usual', 'Raça', 'Sexo', 'Idade (meses)', 'Categoria', 'Localidade', 'Produto', 'Data aplicação', 'Responsável'], linhas, pag: 1, q: ''}; desenhaLista(m); };
+
       /* ---------------- render ---------------- */
       const ABAS_DASH = {reprodutivo: () => bxResumo() + bxAptas() + bxDias() + bxIA() + bxPartos() + bxEstoque() + bxDescarte() + bxDesmame() + bxMonit() + bxAtiv(),
                          confinamento: confDash,
-                         producao: prodDash};
+                         producao: prodDash, zoossanitario: zooDash};
       const MIG = {resumoEM: 'Resumo Estação de Monta', partos: 'Partos'};
       const render = () => {
         $$('[data-wb-aba]').forEach(b => b.classList.toggle('is-ativa', b.dataset.wbAba === st.aba));
@@ -4606,6 +4659,32 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       tela.addEventListener('mouseleave', () => { TIP.classList.remove('is-on'); TIP._el = null; });
       corpo.addEventListener('scroll', () => { TIP.classList.remove('is-on'); TIP._el = null; });
 
+      /* ---------------- filtros e ajuda do Zoossanitário ---------------- */
+      const zIn = (rot, nome, v, extra) => '<div' + (extra || '') + '><label>' + rot + '</label><input type="text" data-f="' + nome + '" value="' + (v || '') + '"></div>';
+      const zDis = rot => '<div><label>' + rot + ' ' + I('') + '</label><input type="text" disabled style="background:#e9ecef"></div>';
+      const zDat = (rot, nome, v) => '<div><label>' + rot + '</label><div style="display:flex;align-items:center;gap:.3cqw"><input type="text" data-f="' + nome + '" value="' + v + '" style="flex:1">' + IC.cal.replace('<svg', '<svg style="width:.9cqw;height:.9cqw"') + '</div></div>';
+      const zSexo = f => '<div><label>Sexo</label>' + sel('sexo', ['', 'Fêmea', 'Macho'], f.sexo || '') + '</div>';
+      const zIdade = '<div class="wb-fgrid2">' + '<div><label>Idade (De)</label><input type="text"></div><div><label>Idade (Até)</label><input type="text"></div></div>';
+      Object.assign(FILTROS, {
+        zvac: f => '<div class="wb-fgrid"><div class="wb-fgrid2">' + zDat('Período (De)', 'de', f.de || ZOO.zvac.per[0]) + zDat('Período (Até)', 'ate', f.ate || ZOO.zvac.per[1]) + '</div>' + zIn('Vacinas e Vermífugos', 'prod', f.prod)
+          + zIn('Categoria Reprodutiva', 'cat', f.cat) + zIn('Raça', 'raca', f.raca) + zSexo(f) + zDis('Estado Fêmea') + zIn('Localidade', 'loc', f.loc) + zDis('Situação Fêmea') + zIdade + zIn('Fornecedor', 'forn', f.forn)
+          + '<div><label>Situação atual</label><div class="wb-ztag"><span>Vivo ×</span></div></div></div>',
+        ztra: f => '<div class="wb-fgrid"><div class="wb-fgrid2">' + zDat('Período (De)', 'de', f.de || ZOO.ztra.per[0]) + zDat('Período (Até)', 'ate', f.ate || ZOO.ztra.per[1]) + '</div>' + zIn('Tratamento', 'prod', f.prod)
+          + zIn('Protocolo', 'prot', f.prot) + zIn('Raça', 'raca', f.raca) + zSexo(f) + zDis('Estado Fêmea') + zIn('Localidade', 'loc', f.loc) + zDis('Situação Fêmea') + zIn('Categoria Reprodutiva', 'cat', f.cat) + zIdade + zIn('Fornecedor', 'forn', f.forn)
+          + '<div></div><div><label>Situação atual</label><div class="wb-ztag"></div></div></div>'});
+      const zDose = '<h6>Dosagem Média</h6>Representa a dosagem média do tratamento aplicado nos animais no período filtrado.<br>É calculado somando o total de doses aplicadas nos animais e dividindo pela quantidade total de Machos e Fêmeas que receberam o tratamento.<br><b>Ex.: <u>Dosagem total:</u></b> 25 | <b><u>Fêmeas:</u></b> 8 | <b><u>Machos:</u></b> 2<br><i style="padding-left:1.2cqw;display:block">Dosagem Média = Total Aplicado / (Qtd Fêmeas + Qtd Machos)<br>Dosagem Média = 25 / (8 + 2)<br>Dosagem Média = 2,5</i>';
+      const zFiltros = '<h6 style="font-size:.9cqw">Filtros do DB</h6><b>Período:</b> datas de aplicação consideradas.<br><b>Produto:</b> restringe aos tratamentos informados.<br><b>Sexo, Raça, Categoria Reprodutiva, Localidade, Idade e Fornecedor:</b> restringem os animais considerados.<br><b>Estado / Situação Fêmea:</b> habilitados quando o sexo Fêmea é selecionado.<br><b>Situação atual:</b> por padrão somente animais vivos.';
+      const zComum = '<br>Somente animais presentes propriedade na data atual são considerados (ativos ou inativos).<br>Caso o animal receba o mesmo tratamento mais de uma vez no período ele será contabilizado apenas uma vez.<br>Obs: Animais com origem de parto, com a opção informar mas não constar em estoque não são considerados no DB.';
+      Object.assign(AJC, {
+        zvac: [['db', '<h6>DB Controle Zoossanitário</h6>Esse DashBoard exibe aplicações de tratamentos do subgrupo "Vacinas/Vermífugos".' + zComum],
+          ['faixa', '<h6>Resumo por faixa etária</h6>Quantidade de animais por faixa de idade que receberam tratamentos do subgrupo "Vacinas/Vermífugos" conforme filtros.'],
+          ['prod', '<h6>Vacinas e Vermífugos</h6>Tratamentos do subgrupo "Vacinas/Vermífugos" utilizados no período filtrado e quantidade Machos e Fêmeas que receberam o tratamento.'], ['dose', zDose],
+          ['falta', '<h6>Faltam Vacinar - Resumo por Faixa Etária</h6>Quantidade de animais por faixa de idade ativos na propriedade atual até a data do último dia filtrado e que ainda não receberam os tratamentos do subgrupo "Vacinas/Vermífugos" conforme filtro.<br>Importante: Caso o animal receber uma vacina entre as filtradas no período (se não informado vacina no filtro considerará todas cadastrada no sistema), ele não constará em "Faltam Vacinar".'], ['filtros', zFiltros]],
+        ztra: [['db', '<h6>DB Controle de Tratamentos</h6>Esse DashBoard exibe aplicações de tratamentos e protocolos, exceto do subgrupo "Vacinas/Vermífugos" e protocolos que sejam reprodutivos.' + zComum],
+          ['faixa', '<h6>Resumo por faixa etária</h6>Quantidade de animais por faixa de idade que receberam tratamentos exceto do subgrupo "Vacinas/Vermífugos" e tratamentos conforme filtros.'],
+          ['prod', '<h6>Tratamentos</h6>Tratamentos exceto do subgrupo "Vacinas/Vermífugos" e protocolos utilizados no período filtrado e quantidade Machos e Fêmeas que receberam o tratamento.'], ['dose', zDose],
+          ['falta', '<h6>Faltam Tratamento - Resumo por Faixa Etária</h6>Quantidade de animais por faixa de idade ativos na propriedade atual até a data do último dia filtrado e que ainda não receberam os tratamentos exceto do subgrupo "Vacinas/Vermífugos" e protocolos conforme filtro.<br>Importante: Caso o animal receber um tratamento entre os filtrados no período (se não informado tratamento no filtro considerará todos cadastrado no sistema), ele não constará em "Faltam Vacinar".'], ['filtros', zFiltros]]});
+
       /* ---------------- eventos ---------------- */
       tela.addEventListener('mouseover', e => { const b = e.target.closest('.wb-menu nav button'); if(b) desenhaSub(b.dataset.cat); });
       tela.addEventListener('input', e => {
@@ -4648,6 +4727,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         if(a === 'dl'){ toast('Arquivo Excel gerado'); return; }
         if(a === 'gear' || a === 'fim'){ const ab5 = $('.wb-pop--filtro'); if(ab5 && ab5.dataset.box === key){ fecharPops(); return; } abreFiltro(b, key); return; }
         if(a === 'plista'){ fecharPops(); abreListaP(b.dataset.t, +b.dataset.n, b.dataset.tit); return; }
+        if(a === 'zlista'){ abreListaZ(+b.dataset.n, b.dataset.tit); return; }
         if(a === 'pesados'){ abrePesados(); return; }
         if(a === 'projdias'){ const pop = b.closest('.wb-pop'); pop.querySelector('[data-f="dias"]').value = b.dataset.d; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('is-sel', x === b)); return; }
         if(a === 'subaba'){ carrega(() => { st.sub = b.dataset.sub; }); return; }

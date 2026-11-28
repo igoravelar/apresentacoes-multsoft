@@ -288,3 +288,26 @@
   .wb-menu nav input + button{border-top:1px solid #c4c4c4;margin-top:.1cqw;}
   .wb-menu section{background:#fff;box-shadow:.25cqw .3cqw .8cqw rgba(0,0,0,.25);max-height:100%;}
   .wb-menu section:empty{display:none;}
+  /* ---- Zoossanitário ---- */
+  .wb-box--zoo h4{text-transform:none;font-size:.95cqw;color:#3e6b35;}
+  .wb-box--zoo .wb-sub{font-weight:700;color:#2f5a26;margin-bottom:.35cqw;}
+  .wb-tab--zoo{margin-bottom:1.6cqw;}
+  .wb-tab--zoo thead th{background:#4a6b44;font-weight:400;font-size:.58cqw;border-left:1px solid #2f4f2a;padding:.38cqw .4cqw;}
+  .wb-tab--zoo thead th:first-child{border-left:0;text-align:center;}
+  .wb-tab--zoo thead tr:first-child th.wb-zt{border-left:0;text-align:center;padding:.3cqw;}
+  .wb-tab--zoo td{padding:.36cqw .45cqw;border-bottom:1px solid #e6e6e6;}
+  .wb-tab--zoo td + td{border-left:1px solid #4a6b44;}
+  .wb-tab--zoo tr.wb-total td{background:#e6e6e6;font-weight:700;}
+  .wb-tab--zprod th:first-child{width:46%;}
+  .wb-tab--zprod td:first-child{text-transform:none;}
+  .wb-zl{border:0;background:transparent;color:#3f7a35;font-size:inherit;padding:0;cursor:pointer;}
+  button.wb-zl:hover{text-decoration:underline;}
+  .wb-zrolar{max-height:11.5cqw;overflow-y:auto;scrollbar-width:thin;margin-bottom:1.6cqw;}
+  .wb-zrolar .wb-tab--zoo{margin-bottom:0;}
+  .wb-zrolar thead th{position:sticky;top:0;z-index:1;}
+  .wb-pop--filtro:has(.wb-fgrid){width:31cqw;}
+  .wb-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.1cqw 1.2cqw;}
+  .wb-fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:0 .8cqw;}
+  .wb-ztag{min-height:2.2cqw;border:1px solid #ccc;padding:.25cqw;background:#fff;}
+  .wb-ztag span{display:inline-block;border:1px solid #ccc;padding:.1cqw .35cqw;font-size:.6cqw;}
+  .wb-pop--filtro:has(.wb-fgrid) header{background:#4a6b44;}
