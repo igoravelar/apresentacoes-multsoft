@@ -902,11 +902,11 @@
   .wb-box h4{margin:0 0 0 .75cqw;font-size:.9cqw;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;gap:.4cqw;line-height:1.2;}
   .wb-box h4.wb-h4--normal{text-transform:none;font-size:1cqw;}
   .wb-sub{margin:.25cqw 0 .55cqw .75cqw;font-size:.6cqw;color:#555;min-height:.6cqw;display:flex;align-items:center;gap:.3cqw;}
-  .wb-ferr{position:absolute;right:.75cqw;top:.72cqw;display:flex;align-items:center;gap:.55cqw;color:#4aa152;}
-  .wb-ferr span{font-size:.65cqw;color:#c2c2c2;font-style:italic;}
+  .wb-ferr{position:absolute;right:.75cqw;top:.62cqw;display:flex;align-items:center;gap:.75cqw;color:#4aa152;}
+  .wb-ferr span{font-size:.8cqw;color:#c2c2c2;font-style:italic;}
   .wb-ferr button{border:0;background:transparent;padding:0;color:#4aa152;cursor:pointer;display:flex;}
   .wb-ferr button:hover{color:#2e7d32;}
-  .wb-ferr svg{width:.8cqw;height:.8cqw;}
+  .wb-ferr svg{width:1.1cqw;height:1.1cqw;}
   .wb-ferr button.is-girando svg{animation:wbgira .5s linear;}
   @keyframes wbgira{to{rotate:360deg;}}
   .wb-i{display:inline-flex;flex:0 0 auto;width:.72cqw;height:.72cqw;border-radius:50%;background:#4d7a43;color:#fff;font:italic 700 .5cqw/.72cqw Georgia,serif;justify-content:center;vertical-align:middle;cursor:pointer;border:0;padding:0;}
@@ -935,7 +935,7 @@
   .wb-pill{border:.08cqw solid #2e8b3e;border-radius:999px;background:#fff;color:#333;font-size:.72cqw;padding:.22cqw .6cqw;cursor:pointer;}
   .wb-pill:hover{background:#eef7ef;}
   /* aptas */
-  .wb-gauge{display:block;margin:.2cqw auto 0;width:46%;}
+  .wb-gauge{display:block;margin:.2cqw auto 0;width:56%;}
   .wb-aptas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3cqw;text-align:center;font-size:.72cqw;margin:.1cqw 4% 0;}
   .wb-aptas b{display:block;margin-top:.75cqw;background:#d2ebd6;padding:.3cqw;font-weight:400;}
   /* dias perdidos */
@@ -1105,7 +1105,7 @@
   .wb-tg:hover rect,rect.wb-tg:hover,.wb-fatia:hover{filter:brightness(1.35);}
   .wb-fatia{cursor:pointer;}
   /* ---- Produção ---- */
-  .wb-lotg{display:block;width:78%;margin:.2cqw auto 0;}
+  .wb-lotg{display:block;width:60%;margin:.2cqw auto 0;}
   .wb-lot{display:flex;align-items:center;justify-content:center;gap:.4cqw;font-size:.82cqw;margin:.4cqw 0 .9cqw;}
   .wb-lot b{background:#d2f1d0;padding:.3cqw .7cqw;border-radius:.2cqw;}
   .wb-lot em{font-style:normal;margin-left:1.2cqw;display:flex;align-items:center;gap:.25cqw;}
@@ -1154,6 +1154,25 @@
   .wb-ztag{min-height:2.2cqw;border:1px solid #ccc;padding:.25cqw;background:#fff;}
   .wb-ztag span{display:inline-block;border:1px solid #ccc;padding:.1cqw .35cqw;font-size:.7cqw;}
   .wb-pop--filtro:has(.wb-fgrid) header{background:#4a6b44;}
+  /* ---- página Aptas ---- */
+  .wb-aptpg .wb-box h4{text-transform:none;color:#4f7445;font-size:1.15cqw;}
+  .wb-aptpg .wb-sub{font-weight:700;color:#4f7445;}
+  .wb-tab--apt thead th,.wb-tab--aret thead th{background:#5a7a50;font-weight:400;}
+  .wb-tab--apt thead th:first-child{background:#5a7a50;}
+  .wb-tab--apt{table-layout:fixed;}
+  .wb-tab--apt th:first-child,.wb-tab--apt td:first-child{width:40%;}
+  .wb-tab--apt td{padding:.22cqw .2cqw;}
+  .wb-tab--apt td:first-child{text-align:left;white-space:nowrap;color:#4f7445;font-size:.78cqw;}
+  .wb-adot{display:inline-block;width:.45cqw;height:.45cqw;border-radius:50%;background:#3e8a35;margin-right:.35cqw;vertical-align:middle;}
+  .wb-adot.is-cinza{background:#4b4b4b;}
+  .wb-apil{display:block;width:100%;border:0;border-radius:999px;background:#2f6e2a;color:#fff;font-weight:700;font-size:.78cqw;padding:.32cqw 0;cursor:default;}
+  button.wb-apil[data-wb]{cursor:pointer;}
+  button.wb-apil[data-wb]:hover{filter:brightness(1.15);}
+  .wb-apil--escuro{background:#163d12;}
+  .wb-apil--cinza{background:#555;}
+  .wb-tab--aret td:first-child{color:#4f7445;}
+  .wb-tab--aret td:first-child .wb-lk{color:#4f7445;text-decoration:none;}
+
 /* WEB-MB:CSS:FIM */
 /* MSTASK:CSS:INICIO */
   /* ================= PROTÓTIPO APP MS TASK (slide 94) =================
@@ -4348,15 +4367,16 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         {n: 'FAZENDA TRÊS BARRAS', rs: '', doc: '- / - / -', dono: 'Rafael Moura', k: .47}];
       const EMS = {'EM 25/26': {per: 'De 01/10/2025 até 31/03/2026', dgf: '(De 01/10/2025 Até 31/03/2026)', f: 1}, 'EM 24/25': {per: 'De 01/10/2024 até 31/03/2025', dgf: '(De 01/10/2024 Até 31/03/2025)', f: .93},
                    'EM 23/24': {per: 'De 01/10/2023 até 31/03/2024', dgf: '(De 01/10/2023 Até 31/03/2024)', f: .88}};
-      const st = {faz: 0, escopo: 'esta', aba: 'reprodutivo', pag: 'dash', em: 'EM 25/26', fil: {}, carregando: false, boxCarregando: ''};
+      const st = {faz: 0, escopo: 'esta', aba: 'reprodutivo', pag: 'dash', em: 'EM 25/26', fil: {}, carregando: false, boxCarregando: '', atu: {}};
+      const RF = box => st.atu[box] || 1;   /* fator aplicado pelo botão Atualizar do box */
       const K = () => (st.escopo === 'todas' ? FAZ.reduce((a, f) => a + f.k, 0) : FAZ[st.faz].k) * (EMS[st.em].f);
-      const KF = box => { const f = st.fil[box] || {}; return (f.raca && f.raca !== 'Todas' ? .78 : 1) * (f.mult || 1); };
+      const KF = box => { const f = st.fil[box] || {}; return (f.raca && f.raca !== 'Todas' ? .78 : 1) * (f.mult || 1) * RF(box); };
       const TOUROS = ['SERRA ALTA 0870', 'VALE VERDE 1145', 'RIO CLARO 0932', 'BOA VISTA 1201', 'MONTE ALEGRE 0788'];
       const LOTES = ['LOTE EM 25/26 - 01', 'LOTE EM 25/26 - 02', 'LOTE EM 25/26 - 03', 'LOTE REPASSE 01'];
       const PASTOS = ['PASTO A', 'PASTO B', 'PASTO MORRO', 'RETIRO SÃO JOÃO', 'MÓDULO A1', 'BEIRA RIO'];
 
       /* ---------------- moldura dos boxes ---------------- */
-      const ferr = (box, dias, tools) => '<div class="wb-ferr">' + (dias ? '<span>' + dias + '</span>' : '') + tools.map(t => '<button type="button" data-wb="' + t + '" data-box="' + box + '" title="' + ({ref: 'Atualizar', fil: 'Filtro', men: 'Opções', zoom: 'Detalhar', dl: 'Exportar', gear: 'Configurar', fim: 'Avançar'})[t] + '">' + IC[t] + '</button>').join('') + '</div>';
+      const ferr = (box, dias, tools) => '<div class="wb-ferr">' + (dias ? '<span>' + (st.atu[box] ? dias.replace(/^[\d.,]+/, '0') : dias) + '</span>' : '') + tools.map(t => '<button type="button" data-wb="' + t + '" data-box="' + box + '" title="' + ({ref: 'Atualizar', fil: 'Filtro', men: 'Opções', zoom: 'Detalhar', dl: 'Exportar', gear: 'Configurar', fim: 'Avançar'})[t] + '">' + IC[t] + '</button>').join('') + '</div>';
       const box = (key, cls, titulo, sub, dias, tools, conteudo, aj) => '<div class="wb-box ' + cls + '" data-box="' + key + '">' + ferr(key, dias, tools)
         + '<h4>' + titulo + (aj === false ? '' : ' ' + I(aj || key)) + '</h4><p class="wb-sub">' + (sub || '&nbsp;') + '</p>'
         + (st.carregando || st.boxCarregando === key ? '<div class="wb-car"><i></i><i></i><i></i></div>' : conteudo) + '</div>';
@@ -4376,7 +4396,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:20%">Previsão</th><th style="width:20%">Realizado</th></tr></thead><tbody>'
           + L.map((l, i) => '<tr><td>' + it(l[0], l[1], l[2], l[1], l[4]) + '</td><td>' + (l[3] ? c(l[3], i === 6 ? 'a' : 'p') : '') + '</td><td>' + c(l[4], i === 6 ? 'A' : i >= 3 && i <= 4 ? 'v2' : '') + '</td></tr>').join('')
           + '</tbody></table><div class="wb-botoes"><button type="button" class="wb-pill" data-wb="prenhez60">Prenhez 60 Dias</button><button type="button" class="wb-pill" data-wb="pagina" data-pg="resumoEM">Resumo Estação de Monta</button></div>', false); };
-      const bxAptas = () => { const k = K() * KF('aptas'), ins = Math.round(5912 * k), ains = Math.round(214 * k), tot = Math.round(5730 * k), p = (ins + ains) / Math.max(1, tot);
+      const bxAptas = () => { const k = K() * KF('aptas'), ins = Math.round(5912 * k), ains = Math.round(214 * k), tot = Math.round(5730 * k / Math.pow(RF('aptas'), .6)), p = (ins + ains) / Math.max(1, tot);
         const ang = Math.PI * (1 - Math.min(p, 1)), cx = 100, cy = 104, px = cx + 74 * Math.cos(ang), py = cy - 74 * Math.sin(ang);
         const arc = (a1, a2, cor) => { const P = a => [cx + 80 * Math.cos(Math.PI * (1 - a)), cy - 80 * Math.sin(Math.PI * (1 - a))], Q = a => [cx + 40 * Math.cos(Math.PI * (1 - a)), cy - 40 * Math.sin(Math.PI * (1 - a))];
           const [x1, y1] = P(a1), [x2, y2] = P(a2), [x3, y3] = Q(a2), [x4, y4] = Q(a1); return '<path d="M' + x1 + ' ' + y1 + 'A80 80 0 0 1 ' + x2 + ' ' + y2 + 'L' + x3 + ' ' + y3 + 'A40 40 0 0 0 ' + x4 + ' ' + y4 + 'Z" fill="' + cor + '"/>'; };
@@ -4387,7 +4407,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           + '<polygon points="' + (cx + 3 * Math.sin(ang)) + ',' + (cy + 3 * Math.cos(ang)) + ' ' + (cx - 3 * Math.sin(ang)) + ',' + (cy - 3 * Math.cos(ang)) + ' ' + px + ',' + py + '" fill="#1f5f55"/><circle cx="' + cx + '" cy="' + cy + '" r="3.2" fill="#4bf9dd" stroke="#1f5f55" stroke-width="1.5"/>'
           + '<text x="100" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#222">' + p2(100 * p) + ' %</text></svg>';
         return box('aptas', '', 'Aptas', '', '1253 d', ['ref', 'fil', 'zoom'], g + '<div class="wb-aptas"><div>' + lk('Inseminadas', 'femeas', 0, ins) + '<b>' + nm(ins) + '</b></div><div>' + lk('A Inseminar', 'ainseminar', 0, ains) + '<b>' + nm(ains) + '</b></div><div>Total de Aptas<b>' + nm(tot) + '</b></div></div>'); };
-      const bxDias = () => { const k = K(); const G = [['Fêmeas Descanso', 'descanso', 37, 812, 'Nº de Fêmeas Descanso'], ['Descanso > 40 dias', 'descanso40', 8, 2604, 'Nº de Fêmeas Descanso > 40 dias'], ['Dg > 30 dias', 'dg30', 3, 1098, 'Nº de Diagnósticos > 30 dias']];
+      const bxDias = () => { const k = K() * RF('dias'); const G = [['Fêmeas Descanso', 'descanso', 37, 812, 'Nº de Fêmeas Descanso'], ['Descanso > 40 dias', 'descanso40', 8, 2604, 'Nº de Fêmeas Descanso > 40 dias'], ['Dg > 30 dias', 'dg30', 3, 1098, 'Nº de Diagnósticos > 30 dias']];
         return box('dias', '', 'Dias Perdidos', '', '1253 d', ['ref'], '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead></table><div class="wb-dias">'
           + G.map(g => '<div class="wb-g">' + lk(g[0], g[1], 0, Math.round(g[3] * k)) + '</div><div class="wb-s">Média de Dias Perdidos por Vacas</div>' + c(g[2]) + '<div class="wb-s">' + g[4] + '</div>' + c(Math.round(g[3] * k), 'v')).join('') + '</div>'); };
       const linhasIA = () => { const k = K() * KF('ia'); const B = [[412, 0, 61, 351, 301, 2, 3, 48, 364, 4, 297, 297, 4], [56, 0, 9, 47, 38, 0, 1, 7, 49, 1, 37, 37, 1], [11, 0, 2, 9, 7, 0, 0, 2, 9, 0, 7, 7, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]];
@@ -4417,7 +4437,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           '<table class="wb-tab wb-tab--linhas"><thead><tr><th rowspan="2" style="vertical-align:bottom">Total</th><th colspan="3">Prenha ' + I('prenha') + '</th><th colspan="3">Servida ' + I('servida') + '</th><th colspan="3">Vazia ' + I('vazia') + '</th><th colspan="3">Total</th></tr>'
           + '<tr class="wb-sub2"><th>Parida ' + I('parida') + '</th><th>Solteira ' + I('solteira') + '</th><th>Total</th><th>Parida ' + I('parida') + '</th><th>Solteira ' + I('solteira') + '</th><th>Total</th><th>Parida ' + I('parida') + '</th><th>Solteira ' + I('solteira') + '</th><th>Total</th><th>Parida</th><th>Solteira</th><th>Total geral</th></tr></thead><tbody>'
           + rows.map(r => linha(r[0], r[1])).join('') + linha('Total', T, 1) + '</tbody></table>'); };
-      const bxDescarte = () => { const k = K(), L = [['0 a 3 Meses', 4, 6, 431.5], ['4 a 6 Meses', 2, 3, 452.2], ['7 a 9 Meses', 0, 0, 0], ['10 a 12 Meses', 0, 1, 468], ['Acima de 12 Meses', 34, 39, 968.4]].map(l => [l[0], Math.round(l[1] * k), Math.round(l[2] * k), l[3]]);
+      const bxDescarte = () => { const k = K() * RF('descarte'), L = [['0 a 3 Meses', 4, 6, 431.5], ['4 a 6 Meses', 2, 3, 452.2], ['7 a 9 Meses', 0, 0, 0], ['10 a 12 Meses', 0, 1, 468], ['Acima de 12 Meses', 34, 39, 968.4]].map(l => [l[0], Math.round(l[1] * k), Math.round(l[2] * k), l[3]]);
         const tp = L.reduce((a, l) => a + l[1], 0), ts = L.reduce((a, l) => a + l[2], 0);
         return box('descarte', '', 'Estoque de Descartadas', 'Hoje', '752 d', ['ref'], '<table class="wb-tab wb-tab--linhas"><thead><tr><th>Tempo Pós Descarte</th><th>Paridas</th><th>Solteiras</th><th>Total</th><th>Peso médio (Kg) ' + I('pesomedio') + '</th></tr></thead><tbody>'
           + L.map(l => '<tr><td>' + lk(l[0], 'descarte', 0, l[1] + l[2]) + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td><td>' + (l[1] + l[2]) + '</td><td>' + pc(l[1] + l[2] ? l[3] : 0) + '</td></tr>').join('')
@@ -4427,10 +4447,10 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         return box('desmame', '', 'Desmame', 'De 02/2025 até 10/2025 (de 08/2024 até 01/2025) ' + I('desmameper'), '235 d', ['ref', 'fil', 'men', 'zoom'],
           '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:20%">Macho</th><th style="width:20%">Fêmea</th><th style="width:20%">Total</th></tr></thead><tbody>'
           + L.map(l => '<tr><td>' + (l[1] ? it(l[0], l[1], l[2], l[1], l[5]) : '<span class="wb-it">' + l[0] + ' ' + I('previsao') + '</span>') + '</td><td>' + c(l[3], l[6] === 'a' ? 'a' : 'b') + '</td><td>' + c(l[4], l[6] === 'a' ? 'a' : 'b') + '</td><td>' + c(l[5], l[6] === 'a' ? 'A' : '') + '</td></tr>').join('') + '</tbody></table>', false); };
-      const bxMonit = () => { const k = K(); const L = [['Coberturas sem Comunicação', 'cobpop', Math.round(31 * k)], ['Nascimentos Realizados sem Comunicação', 'nascpop', 0], ['Registros Pendentes', 'regpop', Math.round(2 * k)]];
+      const bxMonit = () => { const k = K() * RF('monit'); const L = [['Coberturas sem Comunicação', 'cobpop', Math.round(31 * k)], ['Nascimentos Realizados sem Comunicação', 'nascpop', 0], ['Registros Pendentes', 'regpop', Math.round(2 * k)]];
         return box('monit', '', 'Monitoramento de Registros de Animais', 'Hoje', '235 d', ['ref'], '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead><tbody>'
           + L.map(l => '<tr><td>' + it(l[0], l[1], 1, l[1], l[2]) + '</td><td>' + c(l[2]) + '</td></tr>').join('') + '</tbody></table>'); };
-      const bxAtiv = () => { const f = st.fil.ativ || {}, k = K() * (f.mult || 1), per = f.per || 'De 07/03/2025 até 28/11/2026';
+      const bxAtiv = () => { const f = st.fil.ativ || {}, k = K() * (f.mult || 1) * RF('ativ'), per = f.per || 'De 07/03/2025 até 28/11/2026';
         const L = [['Entrada de animais', 5102], ['Entrada em Lote EM', 44], ['Aplicação de Protocolo', 51], ['Score', 21], ['Inseminação Artificial', 412], ['Repasse', 6], ['Diagnóstico de gestação', 351]];
         return box('ativ', '', 'Resumo de Atividades', per, '235 d', ['ref', 'fil'], '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead><tbody>'
           + L.map(l => '<tr><td><span class="wb-it">' + l[0] + ' ' + I('ativ') + '</span></td><td>' + c(Math.round(l[1] * k)) + '</td></tr>').join('') + '</tbody></table>'); };
@@ -4665,7 +4685,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         const seg = (a, b, cor) => { const [x1, y1] = P(a, R1), [x2, y2] = P(b, R1), [x3, y3] = P(b, R0), [x4, y4] = P(a, R0); return '<path d="M' + x1 + ' ' + y1 + 'A' + R1 + ' ' + R1 + ' 0 0 1 ' + x2 + ' ' + y2 + 'L' + x3 + ' ' + y3 + 'A' + R0 + ' ' + R0 + ' 0 0 0 ' + x4 + ' ' + y4 + 'Z" fill="' + cor + '"/>'; };
         let s = '<svg class="wb-lotg" viewBox="0 -6 400 214">' + seg(0, .27, '#8af7e2') + seg(.27, .74, '#6be0c9') + seg(.74, 1, '#58c4ae');
         [0, .25, .5, .75, 1].forEach(fr => { const [a1, b1] = P(fr, R1 - 1), [a2, b2] = P(fr, R1 - 25), [lx, ly] = P(fr, R1 + 30), v = mx * fr;
-          s += '<line x1="' + a1 + '" y1="' + b1 + '" x2="' + a2 + '" y2="' + b2 + '" stroke="#2e7d6b" stroke-width="3.2" stroke-linecap="round"/><text x="' + lx + '" y="' + (ly + 5) + '" font-size="17" text-anchor="middle" fill="#333">' + (Number.isInteger(v) ? v : v.toFixed(1)) + '</text>'; });
+          s += '<line x1="' + a1 + '" y1="' + b1 + '" x2="' + a2 + '" y2="' + b2 + '" stroke="#2e7d6b" stroke-width="3.2" stroke-linecap="round"/><text x="' + lx + '" y="' + (ly + 5) + '" font-size="19" text-anchor="middle" fill="#333">' + (Number.isInteger(v) ? v : v.toFixed(1)) + '</text>'; });
         const p = Math.min(at / mx, 1), [tx, ty] = P(p, R1 - 6), ang = Math.PI * p, px = Math.sin(ang) * 7, py = Math.cos(ang) * 7, [bx, by] = P(p, -12);
         s += '<polygon points="' + tx + ',' + ty + ' ' + (bx - px) + ',' + (by + py) + ' ' + (bx + px) + ',' + (by - py) + '" fill="#2f7a68" stroke="#fff" stroke-width="1.5"' + tipA('Taxa de Lotação atual: ' + at.toFixed(2) + ' UA/ha', 'escuro') + '/><circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#8af7e2"/></svg>';
         return box('plot', '', 'Taxa de Lotação', (f.area || 'Pecuária') + ' (27/11/2026)', '', ['ref', 'gear'], s
@@ -4776,18 +4796,36 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         const m = modal('', '<header>' + tit + '<button type="button" class="wb-exp" data-wb="toast" data-msg="Arquivo Excel gerado">' + IC.dl + ' Exportar</button><button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><div class="wb-busca"><input type="text" placeholder="Pesquisa rápida em: Identificação usual" data-wb-busca>' + IC.lupa + '</div><div data-wb-lista></div></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>');
         m._dados = {cols: ['ID Usual', 'Raça', 'Sexo', 'Idade (meses)', 'Categoria', 'Localidade', 'Produto', 'Data aplicação', 'Responsável'], linhas, pag: 1, q: ''}; desenhaLista(m); };
 
+      /* página Aptas (lupa do box Aptas) */
+      const pgAptas = () => { const k = K() * RF('aptpg'), r = x => Math.round(x * k), base = r(794) || 1, pct = v => p2(100 * v / base) + '%';
+        const F = [['Novilhas', r(486), r(372)], ['Paridas', r(170), r(169)], ['Gestantes', r(8), 0], ['Solteiras', r(43), r(44)]];
+        const T = [F.reduce((a, l) => a + l[1], 0), F.reduce((a, l) => a + l[2], 0)], desc = [37, 1, 2, 4, 148, 20, 30, 54, 117, 143, 5, 16].reduce((s, x) => s + r(x), 0), fora = Math.max(1, r(1));
+        const pil = (v, cls, drill) => '<td><button type="button" class="wb-apil' + (cls ? ' wb-apil--' + cls : '') + '"' + (drill ? ' data-wb="lista" data-drill="' + drill + '" data-n="' + v + '"' : '') + '>' + v + '</button></td>';
+        const linha = (nome, a, b, c, cls, aj) => '<tr><td><span class="wb-adot' + (cls === 'cinza' ? ' is-cinza' : '') + '"></span>' + nome + ' ' + I('aptpg:' + aj) + '</td>' + pil(a, cls, 'femeas') + (b === null ? '<td></td>' : pil(b, cls, 'femeas')) + (c === null ? '<td></td>' : pil(c, cls)) + '</tr>';
+        const fem = '<table class="wb-tab wb-tab--apt"><thead><tr><th></th><th>Quantidade</th><th>Inseminadas.</th><th>%</th></tr></thead><tbody>'
+          + F.map(l => linha(l[0], l[1], l[2], p2(l[1] ? 100 * l[2] / l[1] : 0), '', l[0].toLowerCase())).join('')
+          + linha('Total', T[0], T[1], p2(100 * T[1] / Math.max(1, T[0])), 'escuro', 'total') + linha('Descart/Retiradas', desc, null, p2(100 * desc / base), 'cinza', 'retiradas') + linha('Fêmeas Fora da E.M.', fora, null, null, 'cinza', 'fora') + '</tbody></table>';
+        const ret = (cols, rows) => { const tot = cols.map((_, j) => rows.reduce((a, l) => a + l[1][j], 0)), soma = v => v.reduce((a, b) => a + b, 0);
+          return '<table class="wb-tab wb-tab--linhas wb-tab--aret"><thead><tr><th>Tipo Retirada</th>' + cols.map(c => '<th>' + c + '</th>').join('') + '<th>Total</th><th>% Part</th></tr></thead><tbody>'
+            + rows.map(l => '<tr><td>' + lk(l[0], 'descarte', 0, soma(l[1])) + '</td>' + l[1].map(v => '<td>' + v + '</td>').join('') + '<td>' + soma(l[1]) + '</td><td>' + pct(soma(l[1])) + '</td></tr>').join('')
+            + '<tr class="wb-total"><td>Total Retiradas</td>' + tot.map(v => '<td>' + v + '</td>').join('') + '<td>' + soma(tot) + '</td><td>' + pct(soma(tot)) + '</td></tr></tbody></table>'; };
+        const z = n => [0, 0, 0, 0].slice(0, n);
+        const antes = ret(['Novil', 'Gest', 'Solt', 'Parid'], [['Mortes', [r(37), r(1), r(2), r(4)]], ['Descarte (Estoque)', z(4)], ['Descarte/Venda', [r(148), r(20), r(30), r(54)]], ['Venda Matrizes', [r(117), r(143), r(5), r(16)]], ['Transf. Prop', z(4)], ['Outras Saídas', z(4)]]);
+        const apos = ret(['Novil', 'Solt', 'Parid'], [['Mortes', [r(4), 0, 0]], ['Descarte (Estoque)', z(3)], ['Descarte/Venda', [r(31), r(6), r(1)]], ['Venda Matrizes', [r(92), 0, 0]], ['Transf. Prop', z(3)], ['Outras Saídas', z(3)]]);
+        return '<div class="wb-grade wb-aptpg">' + box('aptpg', '', 'Fêmeas Aptas', 'Período de Partos: 01/2025 Até 12/2025 ' + I('aptpg:periodo'), '642 d', ['ref', 'fil'], fem, 'aptpg:db')
+          + box('aptant', '', 'Aptas Retiradas Antes da IA', '', '642 d', [], antes, 'aptpg:antes') + box('aptdep', '', 'Aptas Retiradas Após a IA', '', '642 d', [], apos, 'aptpg:apos') + '</div>'; };
       /* ---------------- render ---------------- */
       const ABAS_DASH = {reprodutivo: () => bxResumo() + bxAptas() + bxDias() + bxIA() + bxPartos() + bxEstoque() + bxDescarte() + bxDesmame() + bxMonit() + bxAtiv(),
                          confinamento: confDash,
                          producao: prodDash, zoossanitario: zooDash};
-      const MIG = {resumoEM: 'Resumo Estação de Monta', partos: 'Partos'};
+      const MIG = {resumoEM: 'Resumo Estação de Monta', partos: 'Partos', aptas: 'Aptas'};
       const render = () => {
         $$('[data-wb-aba]').forEach(b => b.classList.toggle('is-ativa', b.dataset.wbAba === st.aba));
         $$('[data-wb-escopo]').forEach(b => b.classList.toggle('is-ativa', b.dataset.wbEscopo === st.escopo));
         $('[data-wb-faz]').textContent = FAZ[st.faz].n;
         tela.classList.toggle('is-pagina', st.pag !== 'dash');
         if(st.pag !== 'dash'){ $('[data-wb-mig]').textContent = MIG[st.pag];
-          corpo.innerHTML = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : (st.pag === 'resumoEM' ? pgResumoEM() : pgPartos()); return; }
+          corpo.innerHTML = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : (st.pag === 'resumoEM' ? pgResumoEM() : st.pag === 'aptas' ? pgAptas() : pgPartos()); return; }
         const f = ABAS_DASH[st.aba];
         if(!f){ const nome = $('[data-wb-aba="' + st.aba + '"]').textContent;
           corpo.innerHTML = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : '<div class="wb-grade">' + ['Indicadores', 'Resumo', 'Movimentação'].map((t, i) => '<div class="wb-box' + (i === 2 ? ' wb-box--3' : '') + '"><div class="wb-ferr">' + IC.ref.replace('<svg', '<svg style="width:.8cqw;height:.8cqw"') + '</div><h4>' + nome + ' — ' + t + '</h4><p class="wb-sub">&nbsp;</p><div class="wb-vazio">Sem dados para exibir</div></div>').join('') + '</div>'; return; }
@@ -4970,6 +5008,14 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           ['prod', '<h6>Tratamentos</h6>Tratamentos exceto do subgrupo "Vacinas/Vermífugos" e protocolos utilizados no período filtrado e quantidade Machos e Fêmeas que receberam o tratamento.'], ['dose', zDose],
           ['falta', '<h6>Faltam Tratamento - Resumo por Faixa Etária</h6>Quantidade de animais por faixa de idade ativos na propriedade atual até a data do último dia filtrado e que ainda não receberam os tratamentos exceto do subgrupo "Vacinas/Vermífugos" e protocolos conforme filtro.<br>Importante: Caso o animal receber um tratamento entre os filtrados no período (se não informado tratamento no filtro considerará todos cadastrado no sistema), ele não constará em "Faltam Vacinar".'], ['filtros', zFiltros]]});
 
+      AJC.aptpg = [['db', '<h6>DB Fêmeas Aptas</h6>Fêmeas aptas à reprodução na estação de monta, por categoria, com a quantidade de inseminadas e o percentual de aproveitamento (Inseminadas / Quantidade).'],
+        ['periodo', '<h6>Período de Partos</h6>Fêmeas paridas neste período são consideradas aptas para a estação de monta, respeitado o descanso pós-parto configurado.'],
+        ['novilhas', '<h6>Novilhas</h6>Fêmeas nulíparas que atingiram a idade mínima de reprodução configurada.'], ['paridas', '<h6>Paridas</h6>Fêmeas paridas no período de partos, aptas após o descanso.'],
+        ['gestantes', '<h6>Gestantes</h6>Fêmeas que já estavam gestantes no início da estação.'], ['solteiras', '<h6>Solteiras</h6>Fêmeas vazias sem parto no período.'],
+        ['total', '<h6>Total</h6>Soma das categorias aptas.'], ['retiradas', '<h6>Descart/Retiradas</h6>Fêmeas aptas que saíram do rebanho (mortes, descartes, vendas e transferências) antes ou após a IA.'],
+        ['fora', '<h6>Fêmeas Fora da E.M.</h6>Fêmeas aptas que não foram incluídas em nenhum lote da estação de monta.'],
+        ['antes', '<h6>Aptas Retiradas Antes da IA</h6>Fêmeas aptas retiradas do rebanho antes de receberem a primeira inseminação, por tipo de saída e categoria.'],
+        ['apos', '<h6>Aptas Retiradas Após a IA</h6>Fêmeas aptas retiradas do rebanho depois de inseminadas, por tipo de saída e categoria.']];
       /* ---------------- eventos ---------------- */
       tela.addEventListener('mouseover', e => { const b = e.target.closest('.wb-menu nav button'); if(b) desenhaSub(b.dataset.cat); });
       tela.addEventListener('input', e => {
@@ -4988,9 +5034,10 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         if(!e.target.closest('.wb-drop') && !(b && ['user', 'sino'].includes(b.dataset.wb))) $$('.wb-drop').forEach(d => d.classList.remove('is-aberto'));
         if(e.target === $('[data-wb-modal]')){ fecharModal(); return; }
         if(!b) return; const a = b.dataset.wb, key = b.dataset.box;
-        if(a === 'ref'){ b.classList.remove('is-girando'); void b.offsetWidth; b.classList.add('is-girando'); carrega(null, key); return; }
+        if(a === 'ref'){ const ant = st.atu[key] || 1; let nv; do { nv = .86 + Math.random() * .28; } while(Math.abs(nv - ant) < .05); st.atu[key] = nv; b.classList.remove('is-girando'); void b.offsetWidth; b.classList.add('is-girando'); carrega(null, key); return; }
         if(a === 'fil'){ const ab2 = $('.wb-pop--filtro'); if(ab2 && ab2.dataset.box === key){ fecharPops(); return; } abreFiltro(b, key); return; }
         if(a === 'men'){ abreMenuBox(b, key); return; }
+        if(a === 'zoom' && key === 'aptas'){ carrega(() => { st.pag = 'aptas'; }); return; }
         if(a === 'zoom'){ abreLista({aptas: 'femeas', ia: 'insem', partos: 'nascidos', estoque: 'estoque', desmame: 'desmame', pest: 'estoque', pfaixa: 'estoque', ppes: 'pesagem', pvend: 'venda', pmor: 'morte', cest: 'estoque'}[key] || 'insem', 30); if(key === 'partos'){ fecharModal(); carrega(() => { st.pag = 'partos'; }); } return; }
         if(a === 'pop'){ abreDrillPop(b, b.dataset.drill); return; }
         if(a === 'lista'){ fecharPops(); abreLista(b.dataset.drill, b.dataset.n != null ? +b.dataset.n : 30); return; }

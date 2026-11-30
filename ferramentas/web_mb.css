@@ -60,11 +60,11 @@
   .wb-box h4{margin:0 0 0 .75cqw;font-size:.9cqw;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;gap:.4cqw;line-height:1.2;}
   .wb-box h4.wb-h4--normal{text-transform:none;font-size:1cqw;}
   .wb-sub{margin:.25cqw 0 .55cqw .75cqw;font-size:.6cqw;color:#555;min-height:.6cqw;display:flex;align-items:center;gap:.3cqw;}
-  .wb-ferr{position:absolute;right:.75cqw;top:.72cqw;display:flex;align-items:center;gap:.55cqw;color:#4aa152;}
-  .wb-ferr span{font-size:.65cqw;color:#c2c2c2;font-style:italic;}
+  .wb-ferr{position:absolute;right:.75cqw;top:.62cqw;display:flex;align-items:center;gap:.75cqw;color:#4aa152;}
+  .wb-ferr span{font-size:.8cqw;color:#c2c2c2;font-style:italic;}
   .wb-ferr button{border:0;background:transparent;padding:0;color:#4aa152;cursor:pointer;display:flex;}
   .wb-ferr button:hover{color:#2e7d32;}
-  .wb-ferr svg{width:.8cqw;height:.8cqw;}
+  .wb-ferr svg{width:1.1cqw;height:1.1cqw;}
   .wb-ferr button.is-girando svg{animation:wbgira .5s linear;}
   @keyframes wbgira{to{rotate:360deg;}}
   .wb-i{display:inline-flex;flex:0 0 auto;width:.72cqw;height:.72cqw;border-radius:50%;background:#4d7a43;color:#fff;font:italic 700 .5cqw/.72cqw Georgia,serif;justify-content:center;vertical-align:middle;cursor:pointer;border:0;padding:0;}
@@ -93,7 +93,7 @@
   .wb-pill{border:.08cqw solid #2e8b3e;border-radius:999px;background:#fff;color:#333;font-size:.72cqw;padding:.22cqw .6cqw;cursor:pointer;}
   .wb-pill:hover{background:#eef7ef;}
   /* aptas */
-  .wb-gauge{display:block;margin:.2cqw auto 0;width:46%;}
+  .wb-gauge{display:block;margin:.2cqw auto 0;width:56%;}
   .wb-aptas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3cqw;text-align:center;font-size:.72cqw;margin:.1cqw 4% 0;}
   .wb-aptas b{display:block;margin-top:.75cqw;background:#d2ebd6;padding:.3cqw;font-weight:400;}
   /* dias perdidos */
@@ -263,7 +263,7 @@
   .wb-tg:hover rect,rect.wb-tg:hover,.wb-fatia:hover{filter:brightness(1.35);}
   .wb-fatia{cursor:pointer;}
   /* ---- Produção ---- */
-  .wb-lotg{display:block;width:78%;margin:.2cqw auto 0;}
+  .wb-lotg{display:block;width:60%;margin:.2cqw auto 0;}
   .wb-lot{display:flex;align-items:center;justify-content:center;gap:.4cqw;font-size:.82cqw;margin:.4cqw 0 .9cqw;}
   .wb-lot b{background:#d2f1d0;padding:.3cqw .7cqw;border-radius:.2cqw;}
   .wb-lot em{font-style:normal;margin-left:1.2cqw;display:flex;align-items:center;gap:.25cqw;}
@@ -312,3 +312,22 @@
   .wb-ztag{min-height:2.2cqw;border:1px solid #ccc;padding:.25cqw;background:#fff;}
   .wb-ztag span{display:inline-block;border:1px solid #ccc;padding:.1cqw .35cqw;font-size:.7cqw;}
   .wb-pop--filtro:has(.wb-fgrid) header{background:#4a6b44;}
+  /* ---- página Aptas ---- */
+  .wb-aptpg .wb-box h4{text-transform:none;color:#4f7445;font-size:1.15cqw;}
+  .wb-aptpg .wb-sub{font-weight:700;color:#4f7445;}
+  .wb-tab--apt thead th,.wb-tab--aret thead th{background:#5a7a50;font-weight:400;}
+  .wb-tab--apt thead th:first-child{background:#5a7a50;}
+  .wb-tab--apt{table-layout:fixed;}
+  .wb-tab--apt th:first-child,.wb-tab--apt td:first-child{width:40%;}
+  .wb-tab--apt td{padding:.22cqw .2cqw;}
+  .wb-tab--apt td:first-child{text-align:left;white-space:nowrap;color:#4f7445;font-size:.78cqw;}
+  .wb-adot{display:inline-block;width:.45cqw;height:.45cqw;border-radius:50%;background:#3e8a35;margin-right:.35cqw;vertical-align:middle;}
+  .wb-adot.is-cinza{background:#4b4b4b;}
+  .wb-apil{display:block;width:100%;border:0;border-radius:999px;background:#2f6e2a;color:#fff;font-weight:700;font-size:.78cqw;padding:.32cqw 0;cursor:default;}
+  button.wb-apil[data-wb]{cursor:pointer;}
+  button.wb-apil[data-wb]:hover{filter:brightness(1.15);}
+  .wb-apil--escuro{background:#163d12;}
+  .wb-apil--cinza{background:#555;}
+  .wb-tab--aret td:first-child{color:#4f7445;}
+  .wb-tab--aret td:first-child .wb-lk{color:#4f7445;text-decoration:none;}
+
