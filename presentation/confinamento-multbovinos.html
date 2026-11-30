@@ -1154,6 +1154,256 @@
   .wb-ztag span{display:inline-block;border:1px solid #ccc;padding:.1cqw .35cqw;font-size:.6cqw;}
   .wb-pop--filtro:has(.wb-fgrid) header{background:#4a6b44;}
 /* WEB-MB:CSS:FIM */
+/* MSTASK:CSS:INICIO */
+  /* ================= PROTÓTIPO APP MS TASK (slide 94) =================
+     Reaproveita a moldura do tablet 3D (classes tb-*) e desenha o app MS Task na tela (classes mt-*).
+     Unidades cqw/cqh = largura/altura da tela do tablet. Gerado por ferramentas/aplica_mstask.py — não editar à mão. */
+  .mt-app{position:absolute;inset:0;overflow:hidden;background:#0f4b5e;font-family:"Roboto","Segoe UI",Helvetica,Arial,sans-serif;color:#333;}
+  .mt .mt-app,.mt .mt-app *{font-family:"Roboto","Segoe UI",Helvetica,Arial,sans-serif;box-sizing:border-box;}
+  .mt-app button{line-height:1.15;}
+  .mt-vista{position:absolute;inset:0;background:#f5f6f6;transform-origin:0 50%;transition:transform .38s cubic-bezier(.22,.78,.28,1),border-radius .38s;overflow:hidden;}
+  .mt-app.is-gaveta .mt-vista{transform:translate(-30%,0) scale(.58);border-radius:1.4cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.45);}
+  .mt-app.is-gaveta .mt-vista > *{pointer-events:none;}
+  .mt-fecha-gaveta{position:absolute;inset:0;z-index:50;display:none;border:0;background:transparent;cursor:pointer;}
+  .mt-app.is-gaveta .mt-fecha-gaveta{display:block;pointer-events:auto;}
+  /* barra do app */
+  .mt-bar{position:absolute;left:0;top:0;width:100%;height:9.2cqw;background:#217998;display:flex;align-items:center;padding:0 2.4cqw;gap:2cqw;color:#fff;z-index:5;}
+  .mt-bar svg.mt-logo{width:5.6cqw;height:5.6cqw;flex:0 0 auto;}
+  .mt-bar b{font-size:2.35cqw;font-weight:700;letter-spacing:.01em;white-space:nowrap;}
+  .mt-bar-ic{margin-left:auto;display:flex;align-items:center;gap:3.2cqw;}
+  .mt-bar-ic button{border:0;background:transparent;color:#fff;padding:0;cursor:pointer;display:flex;position:relative;}
+  .mt-bar-ic svg{width:4.4cqw;height:4.4cqw;}
+  .mt-sino em{position:absolute;right:-1.1cqw;top:-.9cqw;min-width:2.6cqw;height:2.6cqw;border-radius:999px;background:#9fd3e4;color:#145a73;font-style:normal;font-size:1.6cqw;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 .5cqw;}
+  .mt-sino em:empty{display:none;}
+  /* páginas */
+  .mt-pag{position:absolute;left:0;top:9.2cqw;width:100%;bottom:0;background:#f5f6f6;display:none;flex-direction:column;}
+  .mt-pag.is-ativa{display:flex;}
+  .mt-pag.is-entra-dir{animation:mtEntraDir .32s cubic-bezier(.22,.78,.28,1);}
+  .mt-pag.is-entra-esq{animation:mtEntraEsq .32s cubic-bezier(.22,.78,.28,1);}
+  @keyframes mtEntraDir{from{transform:translateX(35%);opacity:.3;}to{transform:none;opacity:1;}}
+  @keyframes mtEntraEsq{from{transform:translateX(-35%);opacity:.3;}to{transform:none;opacity:1;}}
+  .mt-sub{flex:0 0 auto;height:7.6cqw;display:flex;align-items:center;border-bottom:1px solid #dde2e4;background:#f5f6f6;}
+  .mt-sub > button.mt-volta{width:8.5cqw;height:100%;border:0;border-right:1px solid #dde2e4;background:transparent;color:#217998;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;}
+  .mt-sub > button.mt-volta svg{width:4.2cqw;height:4.2cqw;}
+  .mt-sub h5{flex:1;margin:0;text-align:center;color:#217998;font-size:2.15cqw;font-weight:500;letter-spacing:.02em;text-transform:uppercase;padding-right:8.5cqw;}
+  .mt-sub h5.mt-grande{font-size:3.3cqw;text-transform:none;}
+  .mt-sub .mt-info{position:absolute;right:2.2cqw;border:0;background:#217998;color:#fff;width:3.9cqw;height:3.9cqw;border-radius:50%;font:italic 700 2.4cqw/3.9cqw Georgia,serif;cursor:pointer;padding:0;}
+  .mt-abas{flex:0 0 auto;display:flex;height:6.6cqw;border-bottom:1px solid #dde2e4;}
+  .mt-abas button{flex:1;border:0;background:transparent;color:#217998;font-size:1.85cqw;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;border-bottom:.45cqw solid transparent;}
+  .mt-abas button.is-sel{border-bottom-color:#217998;font-weight:500;}
+  .mt-rolar{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:3cqw 3.2cqw 6cqw;}
+  .mt-rolar::-webkit-scrollbar{display:none;}
+  .mt-aba{display:none;}
+  .mt-aba.is-sel{display:block;}
+  /* formulário */
+  .mt-lb{display:flex;align-items:center;justify-content:space-between;color:#1f6f8c;font-size:2.45cqw;font-weight:700;margin:2.6cqw 0 1.1cqw;}
+  .mt-rolar > .mt-lb:first-child,.mt-aba > .mt-lb:first-child{margin-top:0;}
+  .mt-lb i{color:#d33;font-style:normal;margin-left:.3cqw;}
+  .mt-lb span{display:flex;align-items:center;}
+  .mt-linha{display:flex;gap:1.6cqw;align-items:stretch;}
+  .mt-linha > div{flex:1;min-width:0;}
+  .mt-cp{display:flex;height:6cqw;}
+  .mt-in{flex:1;min-width:0;height:100%;border:1px solid #dcdfe1;background:#fff;padding:0 1.6cqw;font-size:2.85cqw;color:#333;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none;}
+  input.mt-in{display:block;}
+  .mt-in::placeholder,.mt-in.is-vazio{color:#b3b8bb;}
+  .mt-in.is-ro{background:#fafafa;color:#9aa1a4;}
+  .mt-in.is-forte{font-weight:700;color:#222;}
+  .mt-cp > button{flex:0 0 auto;width:8.6cqw;border:0;background:#217998;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:2.4cqw;font-weight:700;margin-left:.4cqw;border-radius:.4cqw;}
+  .mt-cp > button:disabled{background:#a8d0dd;cursor:default;}
+  .mt-cp > button svg{width:3cqw;height:3cqw;}
+  .mt-cp > button.mt-txtbt{width:auto;padding:0 2cqw;font-size:2cqw;}
+  textarea.mt-in{height:9.4cqw;padding:1.4cqw 1.6cqw;resize:none;white-space:normal;display:block;width:100%;}
+  .mt-bt{border:0;background:#217998;color:#fff;font-size:2.1cqw;font-weight:700;letter-spacing:.03em;height:6cqw;border-radius:.5cqw;cursor:pointer;text-transform:uppercase;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.18);}
+  .mt-bt:hover{background:#1b6a86;}
+  .mt-bt--mini{height:4.2cqw;font-size:1.95cqw;padding:0 1.8cqw;border-radius:.4cqw;}
+  .mt-bt--largo{width:100%;margin-top:5.5cqw;}
+  .mt-duas{display:flex;gap:3.6cqw;margin-top:6cqw;}
+  .mt-duas .mt-bt{flex:1;}
+  .mt-lista{background:#e8eaeb;min-height:6.6cqw;border-radius:.3cqw;}
+  .mt-lista p{margin:0;padding:2.1cqw 1.8cqw;color:#8a9296;font-size:2.15cqw;}
+  .mt-lista div{display:flex;align-items:center;justify-content:space-between;padding:0 1.8cqw;height:7.6cqw;color:#1f6f8c;font-size:2.2cqw;font-weight:500;border-bottom:1px solid #f5f6f6;}
+  .mt-lista div button{border:0;width:3.4cqw;height:3.4cqw;border-radius:50%;background:#217998;color:#fff;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+  .mt-lista div button::before{content:"";width:1.6cqw;height:.35cqw;background:#fff;border-radius:1px;}
+  .mt-ck{display:flex;align-items:center;gap:1cqw;font-size:2.2cqw;color:#333;margin-top:4cqw;cursor:pointer;user-select:none;}
+  .mt-ck input{width:2.8cqw;height:2.8cqw;accent-color:#217998;margin:0;}
+  .mt-info2{display:flex;align-items:center;gap:.6cqw;font-size:2.15cqw;color:#333;margin-top:3.4cqw;}
+  .mt-info2 button{border:0;width:3.2cqw;height:3.2cqw;border-radius:50%;background:#217998;color:#fff;font-size:2.4cqw;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+  .mt-info2 button + button{font:italic 700 2cqw/3.2cqw Georgia,serif;}
+  .mt-extra{display:none;margin-top:1.6cqw;}
+  .mt-extra.is-aberto{display:block;}
+  .mt-rep{border:1px solid #c4dbe4;border-radius:.4cqw;padding:2.2cqw 2cqw;margin-top:3cqw;background:#fff;}
+  .mt-rep .mt-tg{display:flex;align-items:center;justify-content:flex-end;gap:1.6cqw;color:#1f6f8c;font-size:2.3cqw;font-weight:700;cursor:pointer;user-select:none;}
+  .mt-sw{width:7cqw;height:3.6cqw;border-radius:999px;background:#d7dcde;position:relative;transition:background .2s;flex:0 0 auto;}
+  .mt-sw::after{content:"";position:absolute;left:.3cqw;top:.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:#fff;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.3);transition:left .2s;}
+  .mt-rep.is-on .mt-sw{background:#217998;}
+  .mt-rep.is-on .mt-sw::after{left:3.7cqw;}
+  .mt-rep .mt-dias{display:none;margin-top:1.4cqw;}
+  .mt-rep.is-on .mt-dias{display:block;}
+  .mt-hint{color:#d33;font-size:1.9cqw;margin:.8cqw 0 0;display:none;}
+  .mt-hint.is-on{display:block;}
+  /* calendário */
+  .mt-calcab{flex:0 0 auto;display:flex;align-items:center;height:7.6cqw;border-bottom:1px solid #dde2e4;padding-left:2.2cqw;}
+  .mt-calcab h4{margin:0;color:#217998;font-size:3.35cqw;font-weight:500;display:flex;align-items:center;gap:1cqw;user-select:none;}
+  .mt-calcab h4 button{border:0;background:#217998;color:#fff;width:3.6cqw;height:3.6cqw;border-radius:50%;font:italic 700 2.2cqw/3.6cqw Georgia,serif;cursor:pointer;padding:0;}
+  .mt-calcab nav{margin-left:auto;display:flex;height:100%;}
+  .mt-calcab nav button{border:0;border-left:1px solid #dde2e4;background:transparent;color:#217998;font-size:2.4cqw;font-weight:700;padding:0 2.4cqw;cursor:pointer;display:flex;align-items:center;}
+  .mt-calcab nav button.is-hoje{color:#b8c3c7;}
+  .mt-calcab nav button svg{width:3.2cqw;height:3.2cqw;}
+  .mt-calcab nav button.is-sel{background:#e2eff4;}
+  .mt-grade{flex:0 0 auto;margin:1.8cqw 1.8cqw 0;border:1px solid #e1e4e5;touch-action:pan-y;user-select:none;}
+  .mt-grade table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  .mt-grade th{height:5.8cqw;color:#1f6f8c;font-size:2cqw;font-weight:700;border-bottom:1px solid #e1e4e5;}
+  .mt-grade td{height:6.1cqw;text-align:center;font-size:2.95cqw;color:#222;border-right:1px solid #eef0f1;cursor:pointer;position:relative;}
+  .mt-grade td:last-child{border-right:0;}
+  .mt-grade td.is-fora{color:#a9b0b3;}
+  .mt-grade td.is-hoje{color:#217998;font-weight:700;}
+  .mt-grade td.is-sel{background:#139413;color:#fff;font-weight:400;}
+  .mt-grade td.is-ev::after{content:"";position:absolute;right:20%;bottom:16%;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#1a2fd1;}
+  .mt-grade td.is-sel.is-ev::after{background:#fff;}
+  .mt-grade.is-semana tr.is-oculta{display:none;}
+  .mt-atit{display:flex;align-items:center;justify-content:space-between;margin:3.2cqw 1.8cqw 1.2cqw;color:#217998;font-size:2.9cqw;}
+  .mt-atit span{display:flex;align-items:center;gap:1cqw;}
+  .mt-atit span button{border:0;background:#217998;color:#fff;width:3.3cqw;height:3.3cqw;border-radius:50%;font:italic 700 2cqw/3.3cqw Georgia,serif;cursor:pointer;padding:0;}
+  .mt-cards{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 1.8cqw 16cqw;}
+  .mt-cards > p{margin:2cqw 3.4cqw;font-size:2.6cqw;color:#222;}
+  .mt-card{background:#fff;border:1px solid #e3e6e7;box-shadow:0 .3cqw .9cqw rgba(0,0,0,.08);margin-bottom:2cqw;padding:2cqw 2cqw 2.2cqw 7cqw;position:relative;cursor:pointer;}
+  .mt-card:hover{background:#fafdfe;}
+  .mt-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.4cqw 1cqw;font-size:1.9cqw;}
+  .mt-card dt{color:#555;text-align:right;}
+  .mt-card dd{margin:0;color:#1f6f8c;font-weight:700;}
+  .mt-card .mt-cx{position:absolute;right:2cqw;top:1.8cqw;width:3cqw;height:3cqw;accent-color:#217998;margin:0;cursor:pointer;}
+  .mt-card .mt-lapis{position:absolute;right:1.6cqw;bottom:1.4cqw;border:0;background:transparent;color:#555;cursor:pointer;padding:0;width:3.4cqw;height:3.4cqw;}
+  .mt-card .mt-lapis svg{width:100%;height:100%;}
+  .mt-card.is-feita{background:#f3faf3;}
+  .mt-card.is-feita::before{content:"Concluída";position:absolute;left:1.6cqw;bottom:1.6cqw;font-size:1.55cqw;color:#139413;font-weight:700;}
+  .mt-fabs{position:absolute;left:0;right:0;bottom:3cqw;display:flex;justify-content:space-between;padding:0 3.2cqw;pointer-events:none;}
+  .mt-fab{pointer-events:auto;width:10cqw;height:10cqw;border-radius:50%;border:0;background:#217998;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 .7cqw 1.6cqw rgba(0,0,0,.3);transition:transform .15s;}
+  .mt-fab:hover{transform:scale(1.07);}
+  .mt-fab svg{width:5.4cqw;height:5.4cqw;}
+  /* trato e movimentação: setores e cartões de localidade */
+  .mt-loccab{display:flex;justify-content:space-around;align-items:center;margin:2.4cqw 0 2cqw;color:#217998;font-size:2.65cqw;font-weight:500;}
+  .mt-loccab button{border:0;background:transparent;color:#217998;font-size:2.65cqw;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:.8cqw;padding:0;}
+  .mt-loccab button i{width:2.9cqw;height:2.9cqw;border-radius:50%;background:#217998;color:#fff;font-style:normal;font-size:2.4cqw;line-height:2.9cqw;display:inline-block;text-align:center;}
+  .mt-chips{display:flex;flex-direction:column;gap:1cqw;padding-bottom:2.2cqw;border-bottom:1px solid #217998;min-height:4cqw;}
+  .mt-chips > p{margin:0;text-align:center;font-size:1.95cqw;color:#555;}
+  .mt-chip{display:flex;align-items:center;gap:1.2cqw;}
+  .mt-chip button{border:0;background:transparent;color:#666;cursor:pointer;padding:0;width:2.6cqw;height:2.6cqw;}
+  .mt-chip button svg{width:100%;height:100%;}
+  .mt-chip span{width:44%;border:1px solid #d6d9db;background:#f0f1f2;border-radius:.4cqw;text-align:center;font-size:2cqw;padding:.5cqw 0;color:#222;}
+  .mt-chip a{font-size:1.9cqw;color:#2342d8;text-decoration:underline;cursor:pointer;margin-left:-32%;margin-top:4.4cqw;}
+  .mt-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;margin-top:2.6cqw;}
+  .mt-tile{border:0;padding:0;background:#ececec;cursor:pointer;text-align:center;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.12);border:1px solid transparent;}
+  .mt-tile b{display:block;font-weight:400;font-size:1.95cqw;color:#222;padding:.6cqw 0 .4cqw;background:#ececec;}
+  .mt-tile div{display:flex;justify-content:space-around;background:#7cc77c;padding:.5cqw 0 .3cqw;}
+  .mt-tile.is-zero div{background:#8f9396;}
+  .mt-tile div span{display:flex;flex-direction:column;font-size:2.4cqw;color:#222;line-height:1.05;}
+  .mt-tile div small{font-size:1.15cqw;}
+  .mt-tile em{display:block;font-style:normal;font-size:1.6cqw;font-weight:700;color:#fff;background:#217998;padding:.35cqw 0;}
+  .mt-tile.is-feito{border-color:#217998;}
+  .mt-tile.is-sel{border-color:#217998;}
+  .mt-tile.is-sel b{background:#217998;color:#fff;}
+  .mt-tile.is-ori{border-color:#e3a21a;}
+  .mt-tile.is-ori b{background:#f2c55c;}
+  .mt-graf{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;}
+  .mt-graf h6{margin:0 0 1.6cqw;text-align:center;color:#217998;font-size:2.65cqw;font-weight:500;}
+  .mt-graf .mt-tiles{grid-template-columns:1fr;margin-top:1.6cqw;}
+  /* balança */
+  .mt-bal{display:none;grid-template-columns:auto 1fr auto;align-items:center;margin:2.4cqw 0 1cqw;gap:1.6cqw;}
+  .mt-bal.is-on{display:grid;}
+  .mt-bal-col{display:flex;flex-direction:column;gap:2.2cqw;}
+  .mt-bal-col button{width:8.4cqw;height:8.4cqw;border-radius:50%;border:0;background:#217998;color:#fff;font-size:2.4cqw;font-weight:700;cursor:pointer;box-shadow:0 .3cqw .7cqw rgba(0,0,0,.25);}
+  .mt-bal-col button:active{transform:scale(.94);}
+  .mt-bal-c{position:relative;height:33cqw;display:flex;justify-content:center;}
+  .mt-bal-balde{position:absolute;top:0;left:50%;translate:-50% 0;width:17cqw;height:21.5cqw;background:#155d78;border-radius:.8cqw .8cqw 1.6cqw 1.6cqw;overflow:hidden;box-shadow:inset 0 0 0 .5cqw #1b6f8d;}
+  .mt-bal-balde::before{content:"";position:absolute;left:-.6cqw;right:-.6cqw;top:0;height:2cqw;background:#2386a8;border-radius:.6cqw;}
+  .mt-bal-nivel{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#3aa6c8,#217998);transition:height .35s ease;}
+  .mt-bal-v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:4cqw;line-height:1;}
+  .mt-bal-v small{font-size:1.9cqw;margin-top:.6cqw;}
+  .mt-bal-prato{position:absolute;top:21cqw;left:50%;translate:-50% 0;width:23cqw;height:4cqw;background:linear-gradient(#b8bec1,#8f979b);border-radius:40% 40% .6cqw .6cqw;}
+  .mt-bal-base{position:absolute;top:24.6cqw;left:50%;translate:-50% 0;width:30cqw;height:2cqw;background:radial-gradient(ellipse at 50% 0,rgba(0,0,0,.22),transparent 70%);}
+  .mt-bal-rec{position:absolute;top:25.5cqw;left:50%;translate:-50% 0;width:24cqw;height:5.6cqw;border-radius:999px;background:#fff;border:1px solid #d3d8da;box-shadow:0 .3cqw .6cqw rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1f6f8c;font-size:2.2cqw;line-height:1.1;}
+  .mt-bal-rec small{font-size:1.25cqw;color:#2b9ac0;}
+  .mt-bal-feito{margin:0 0 1cqw;text-align:center;font-size:2.1cqw;color:#1f6f8c;min-height:2.6cqw;}
+  .mt-bal-feito b{color:#139413;}
+  /* seletor (lista em tela cheia) */
+  .mt-sel{position:absolute;inset:0;background:#f5f6f6;z-index:30;display:none;flex-direction:column;}
+  .mt-sel.is-aberto{display:flex;animation:mtSobe .25s ease;}
+  @keyframes mtSobe{from{transform:translateY(8%);opacity:.4;}to{transform:none;opacity:1;}}
+  .mt-sel-busca{flex:0 0 auto;margin:1.6cqw 1.4cqw;height:7cqw;background:#fff;border:1px solid #dfe2e3;display:flex;align-items:center;padding:0 2.4cqw;gap:2cqw;}
+  .mt-sel-busca svg{width:3.2cqw;height:3.2cqw;color:#666;}
+  .mt-sel-busca input{flex:1;border:0;outline:none;font-size:2.85cqw;background:transparent;}
+  .mt-sel-busca input::placeholder{color:#b3b8bb;}
+  .mt-sel-lista{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;}
+  .mt-sel-lista button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e4e7e8;background:transparent;padding:1.7cqw 1.8cqw;font-size:2.75cqw;color:#222;cursor:pointer;line-height:1.25;}
+  .mt-sel-lista button:hover{background:#e7f2f6;}
+  .mt-sel-lista button small{display:block;font-size:2.6cqw;color:#333;}
+  .mt-sel-lista button b{font-weight:700;}
+  .mt-sel-lista p{margin:3cqw;color:#888;font-size:2.4cqw;text-align:center;}
+  .mt-sel footer{flex:0 0 auto;padding:1.4cqw;}
+  .mt-sel footer .mt-bt{width:100%;}
+  /* seleção de dias */
+  .mt-dias-pag{position:absolute;inset:0;background:#f5f6f6;z-index:31;display:none;flex-direction:column;}
+  .mt-dias-pag.is-aberto{display:flex;animation:mtSobe .25s ease;}
+  .mt-dias-cab{flex:0 0 auto;height:9.2cqw;background:#217998;color:#fff;display:flex;align-items:center;padding:0 2.4cqw;font-size:2.5cqw;font-weight:700;}
+  .mt-dias-cab em{margin-left:auto;font-style:normal;background:#b8dce8;color:#1f6f8c;border-radius:999px;padding:.3cqw 2.6cqw;font-size:2.3cqw;}
+  .mt-dias-meses{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:2.4cqw 1.6cqw 14cqw;}
+  .mt-mes{margin-bottom:3cqw;}
+  .mt-mes h6{margin:0;background:#217998;color:#fff;text-align:center;font-size:3cqw;font-weight:500;height:5.4cqw;line-height:5.4cqw;position:relative;}
+  .mt-mes h6 i{position:absolute;right:1.6cqw;top:1.1cqw;width:3.2cqw;height:3.2cqw;border-radius:50%;background:#fff;color:#217998;font:italic 700 2cqw/3.2cqw Georgia,serif;}
+  .mt-mes-sem{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:1.95cqw;font-weight:700;color:#1f6f8c;padding:.8cqw 0;}
+  .mt-mes-g{display:grid;grid-template-columns:repeat(7,1fr);gap:1.3cqw 1.6cqw;padding:0 .6cqw;}
+  .mt-mes-g button{height:6cqw;border:1px solid #e1e4e5;background:#fff;border-radius:.4cqw;font-size:2.05cqw;font-weight:700;color:#1f6f8c;cursor:pointer;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.06);}
+  .mt-mes-g button.is-sel{background:#217998;color:#fff;border-color:#217998;}
+  .mt-mes-g button:disabled{opacity:.35;cursor:default;}
+  .mt-mes-g span{height:6cqw;}
+  .mt-dias-mais{position:absolute;right:3.2cqw;bottom:13cqw;width:9.4cqw;height:9.4cqw;border-radius:50%;border:0;background:#217998;color:#fff;font-size:5.6cqw;line-height:1;cursor:pointer;box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.3);}
+  .mt-dias-pag footer{position:absolute;left:0;right:0;bottom:2.2cqw;display:flex;gap:1.6cqw;padding:0 1.4cqw;}
+  .mt-dias-pag footer .mt-bt{flex:1;}
+  /* detalhe da atividade */
+  .mt-det-h{background:#217998;color:#fff;font-size:2.4cqw;font-weight:500;padding:1.6cqw 2cqw;display:flex;align-items:center;justify-content:space-between;}
+  .mt-det-h button{border:0;background:transparent;color:#fff;font-size:1.95cqw;cursor:pointer;}
+  .mt-det-c{background:#fff;border:1px solid #e3e6e7;padding:2cqw 2cqw 2cqw 22%;margin-bottom:3.6cqw;position:relative;}
+  .mt-det-c dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.6cqw 1.2cqw;font-size:1.95cqw;}
+  .mt-det-c dt{color:#555;text-align:right;}
+  .mt-det-c dd{margin:0;color:#1f6f8c;font-weight:700;}
+  .mt-det-c > input{position:absolute;right:2cqw;top:2cqw;width:3cqw;height:3cqw;accent-color:#217998;margin:0;}
+  .mt-det-vazio{margin:0 0 3cqw;color:#888;font-size:2.2cqw;}
+  .mt-pag-rodape{flex:0 0 auto;padding:1.6cqw 1.4cqw;}
+  .mt-pag-rodape .mt-bt{width:100%;}
+  /* pendências */
+  .mt-pend{background:#fff;border:1px solid #e3e6e7;border-left:.8cqw solid #e3a21a;padding:1.8cqw 2cqw;margin-bottom:1.8cqw;font-size:2.2cqw;}
+  .mt-pend b{display:block;color:#1f6f8c;font-size:2.4cqw;}
+  .mt-pend.is-env{border-left-color:#217998;}
+  /* gaveta (menu lateral) */
+  .mt-gaveta{position:absolute;right:0;top:0;bottom:0;width:44%;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;padding:0 3cqw;opacity:0;transition:opacity .3s ease .08s;z-index:51;pointer-events:none;}
+  .mt-app.is-gaveta .mt-gaveta{opacity:1;pointer-events:auto;}
+  .mt-gaveta button{border:0;border-bottom:1px solid rgba(255,255,255,.08);background:transparent;color:#cfe6ee;font-size:2.5cqw;font-weight:700;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:1.8cqw;padding:2.4cqw 0;cursor:pointer;text-align:left;}
+  .mt-gaveta button:hover{color:#fff;}
+  .mt-gaveta button svg{width:4cqw;height:4cqw;flex:0 0 auto;}
+  /* modais, carregando e aviso */
+  .mt-modal{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;}
+  .mt-modal.is-aberto{display:flex;}
+  .mt-dlg{width:62%;background:#fff;border-radius:.4cqw;padding:3cqw 3.4cqw 2cqw;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.4);}
+  .mt-dlg h6{margin:0 0 1.6cqw;font-size:3cqw;font-weight:500;color:#222;}
+  .mt-dlg p{margin:0;font-size:2.3cqw;color:#555;line-height:1.35;}
+  .mt-dlg footer{display:flex;justify-content:flex-end;gap:3.4cqw;margin-top:3cqw;}
+  .mt-dlg footer button{border:0;background:transparent;color:#217998;font-size:2.2cqw;font-weight:700;cursor:pointer;padding:.6cqw .4cqw;text-transform:uppercase;}
+  .mt-car{width:58%;background:#fff;padding:3.6cqw 3.4cqw;display:flex;align-items:center;gap:3cqw;font-size:2.4cqw;color:#555;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.4);}
+  .mt-car i{width:4.4cqw;height:4.4cqw;border-radius:50%;border:.5cqw solid #d9eaf0;border-top-color:#217998;animation:mtGira .8s linear infinite;flex:0 0 auto;}
+  @keyframes mtGira{to{transform:rotate(360deg);}}
+  .mt-toast{position:absolute;left:0;right:0;bottom:0;z-index:70;background:#323232;color:#fff;font-size:2.5cqw;padding:3cqw 3cqw;transform:translateY(100%);transition:transform .3s ease;}
+  .mt-toast.is-on{transform:none;}
+  .mt-pop{position:absolute;z-index:40;right:2cqw;top:17cqw;background:#fff;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);border-radius:.4cqw;padding:1cqw 0;min-width:34cqw;display:none;}
+  .mt-pop.is-aberto{display:block;}
+  .mt-pop h6{margin:0;padding:1.2cqw 2.4cqw;font-size:2.2cqw;color:#1f6f8c;}
+  .mt-pop button{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:1.6cqw 2.4cqw;font-size:2.4cqw;color:#333;cursor:pointer;gap:1.4cqw;align-items:center;}
+  .mt-pop button:hover{background:#eef6f9;}
+  .mt-pop button.is-sel{color:#217998;font-weight:700;}
+  .mt-pop p{margin:0;padding:1.4cqw 2.4cqw;font-size:2.1cqw;color:#444;border-top:1px solid #eee;}
+  .mt-pop p b{display:block;color:#1f6f8c;}
+  /* texto à esquerda do tablet */
+  .mt .tb-ptexto{width:44%;}
+/* MSTASK:CSS:FIM */
   /* TABLET-EVENTOS:CSS:INICIO */
   /* ================= EVENTOS COM TABLET 3D (App MB Curral) =================
      Texto à esquerda (medidas do slide de referência 1920x1080), faixa de foto à direita e tablet em
@@ -2762,6 +3012,39 @@
       </section>
 
 <!-- WEB-MB:HTML:FIM -->
+<!-- MSTASK:HTML:INICIO -->
+      <!-- ===================== SLIDE 94 — Protótipo App MS Task (tablet 3D navegável) ===================== -->
+      <section class="slide tb tb--proto mt" data-slide="94" data-screen-label="94" aria-label="Slide 94 — Protótipo App MS Task: gestão de tarefas no campo">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <img class="tb-faixa" src="assets/erp-senior/faixa-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="tb-topo" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true">Protótipo App MS Task</h2>
+        <div class="tb-pbloco is-ativo" data-texto="padrao">
+          <h3 class="tb-ptit" style="--d:.12s">Gestão de Tarefas<br>no Campo</h3>
+          <div class="tb-ppil" style="--d:.24s"></div>
+          <p class="tb-ptexto" style="--d:.28s">Agenda de atividades e<br>apontamentos de trato,<br>movimentação de animais<br>e manutenção, mesmo<br>sem internet.</p>
+        </div>
+
+        <div class="tb-palco" style="--d:.18s">
+          <div class="tb-giro">
+          <div class="tb-tablet">
+            <div class="tb-camada" style="transform:translateZ(-0.14cqw)"></div><div class="tb-camada" style="transform:translateZ(-0.28cqw)"></div><div class="tb-camada" style="transform:translateZ(-0.42cqw)"></div><div class="tb-camada" style="transform:translateZ(-0.56cqw)"></div><div class="tb-camada" style="transform:translateZ(-0.70cqw)"></div><div class="tb-camada" style="transform:translateZ(-0.84cqw)"></div><div class="tb-camada" style="transform:translateZ(-0.98cqw)"></div><div class="tb-camada" style="transform:translateZ(-1.12cqw)"></div><div class="tb-camada" style="transform:translateZ(-1.26cqw)"></div><div class="tb-camada" style="transform:translateZ(-1.40cqw)"></div>
+            <img class="tb-moldura" src="assets/confinamento/tablet-moldura.webp?v=1" alt="" aria-hidden="true">
+            <div class="tb-tela">
+              <div class="mt-app" data-mt-app><script type="application/json" data-mt-dados>{"hoje": [2026, 10, 30], "resp": "CARLOS BRANDÃO", "pessoas": ["ANDERSON LIMA", "BRUNO FARIAS", "CARLOS BRANDÃO", "DANIEL ROCHA", "EDSON PEREIRA", "FÁBIO MENDES", "GILSON ALVES", "HÉLIO SANTOS", "JOSÉ RIBEIRO", "LUCAS MOTA", "MÁRCIO TEIXEIRA", "NILTON CAMPOS", "RAFAEL MOURA", "SÉRGIO NUNES", "VALDIR COSTA"], "setores": {"CONFINAMENTO": [["CURRAL 01", 1.85, 210], ["CURRAL 02", 1.62, 184], ["CURRAL 03", 1.12, 128]], "RETIRO SANTA CLARA": [["PASTO SC 01", 0.92, 150], ["PASTO SC 02", 0.44, 70]], "RETIRO BEIRA RIO": [["PIQUETE 01", 0.23, 203], ["PIQUETE 02", 0.18, 79], ["PIQUETE 03", 0, 0], ["SANIDADE 01", 0, 0]]}, "atividades": [["*TRATOS NUTRICIONAIS", "Tratos nutricionais"], ["ABASTECIMENTO", "Manutenção de Maquinários"], ["DIETA ADAPTAÇÃO SP-1", "Tratos nutricionais"], ["DIETA TERMINAÇÃO SP-1A", "Tratos nutricionais"], ["MANUTENÇÃO DE MAQUINÁRIO", "Manutenção de Maquinários"], ["MANUTENÇÕES GERAIS", "Manutenção de Maquinários"], ["MOVIMENTAÇÃO DE PASTO", "Movimentação Pasto"], ["MOVIMENTAR ANIMAIS", "Movimentação Pasto"], ["MOVIMENTAÇÃO DE ANIMAIS", "Genérica"], ["PROTEINADO SECA", "Tratos nutricionais"], ["SALGA DE COCHO", "Tratos nutricionais"], ["TRATO ANIMAIS A PASTO", "Tratos nutricionais"], ["TRATO TERMINAÇÃO", "Tratos nutricionais"]], "produtos": ["CAROÇO DE ALGODÃO", "FARELO DE SOJA", "MILHO MOÍDO", "NÚCLEO MINERAL 60", "NÚCLEO CRESCIMENTO", "NÚCLEO TERMINAÇÃO", "PRÉ-MISTURA 2026", "RAÇÃO ADAPTAÇÃO", "RAÇÃO ENGORDA 2026", "RAÇÃO TERMINAÇÃO", "SAL PROTEINADO", "SILAGEM DE MILHO", "UREIA PECUÁRIA"], "maquinas": ["CAMINHÃO VW 24.280 CRM 6X2", "CAMINHONETE HILUX 4X4 - SEDE", "FURADEIRA STIHL BT 45", "GERADOR DE ENERGIA 150 KVA", "MOTO HONDA BROS 160", "MOTOSSERRA STIHL MS 250", "PÁ CARREGADEIRA JCB 426", "RETROESCAVADEIRA JCB 4CX", "ROÇADEIRA STIHL FS 220", "TRATOR DE ESTEIRA D6 - SEDE", "TRATOR JOHN DEERE 5075E 4X4", "TRATOR MASSEY FERGUSON 283", "TRATOR VALTRA A950", "VAGÃO MISTURADOR 15 M³"], "pecas": [["ABRAÇADEIRA 9MM 100PC", "UN"], ["ABRAÇADEIRA NYLON 300MM", "UN"], ["ADAPTADOR MJ 5 - MO 5", "UN"], ["ADESIVO INSTANTÂNEO 20G", "UN"], ["CORREIA EM V A-42", "UN"], ["FILTRO DE AR", "UN"], ["FILTRO DE ÓLEO", "UN"], ["GRAXA DE LÍTIO 1KG", "UN"], ["LÂMPADA H4 12V", "UN"], ["ÓLEO HIDRÁULICO 20L", "LT"], ["ÓLEO MOTOR 15W40", "LT"]], "agenda": [{"d": "2026-11-30", "resp": "CARLOS BRANDÃO", "ativ": "TRATO ANIMAIS A PASTO", "tipo": "Tratos nutricionais", "prod": "NÚCLEO MINERAL 60", "setor": "RETIRO BEIRA RIO", "ini": "08:00", "dur": 1, "feita": false, "apont": []}, {"d": "2026-11-28", "resp": "CARLOS BRANDÃO", "ativ": "*TRATOS NUTRICIONAIS", "tipo": "Tratos nutricionais", "prod": "NÚCLEO MINERAL 60", "setor": "RETIRO BEIRA RIO", "ini": "08:00", "dur": 1, "feita": true, "apont": [{"ini": "28/11/2026 08:39", "loc": "PIQUETE 02", "prod": "NÚCLEO MINERAL 60", "qtd": "127 KG"}]}, {"d": "2026-11-26", "resp": "RAFAEL MOURA", "ativ": "MANUTENÇÃO DE MAQUINÁRIO", "tipo": "Manutenção de Maquinários", "prod": "FILTRO DE ÓLEO", "setor": "", "ini": "13:00", "dur": 2, "feita": true, "apont": [{"ini": "26/11/2026 13:52", "loc": "TRATOR JOHN DEERE 5075E 4X4", "prod": "FILTRO DE ÓLEO", "qtd": "1 UN"}]}]}</script><div class="mt-vista"><div class="mt-bar"><svg class="mt-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 9.5A9 9 0 1 1 15 3.6"/><path d="m7.5 11 4 4L22 4.5"/></svg><b>FAZENDA TAVARES</b><div class="mt-bar-ic"><button type="button" class="mt-sino" data-mt="sino" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22zm7.2-6V11a7.2 7.2 0 0 0-5.4-7V3.2a1.8 1.8 0 0 0-3.6 0V4a7.2 7.2 0 0 0-5.4 7v5L3 17.8v1h18v-1z"/></svg><em data-mt-badge></em></button><button type="button" data-mt="gaveta" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button></div></div><div class="mt-pag is-ativa" data-mt-pag="cal"><div class="mt-calcab"><h4><span data-mt-mes>NOVEMBRO 2026</span><button type="button" data-mt="toast" data-msg="Toque em um dia para ver as atividades. Arraste o calendário para os lados para trocar de mês." aria-label="Ajuda">i</button></h4><nav><button type="button" class="is-hoje" data-mt="hoje">HOJE</button><button type="button" data-mt="filtro" aria-label="Filtrar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18l-7 8.5V20l-4-2v-5.5z"/></svg></button><button type="button" data-mt="semana" aria-label="Visualização semanal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></nav></div><div class="mt-grade" data-mt-grade><table><thead><tr><th>dom.</th><th>seg.</th><th>ter.</th><th>qua.</th><th>qui.</th><th>sex.</th><th>sáb.</th></tr></thead><tbody></tbody></table></div><div class="mt-atit"><span>ATIVIDADES <button type="button" data-mt="toast" data-msg="Atividades agendadas para o dia selecionado. Marque a caixa para concluir." aria-label="Ajuda">i</button></span><button class="mt-bt mt-bt--mini" type="button" data-mt="nova">Adicionar</button></div><div class="mt-cards" data-mt-cards></div><div class="mt-fabs"><button class="mt-fab" type="button" data-mt="ir:manut" aria-label="Manutenção"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19 13.6 9.9c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></button><button class="mt-fab" type="button" data-mt="ir:mov" aria-label="Movimentar animais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3.5 3.5L17 10"/><path d="M3.5 12V10a3.5 3.5 0 0 1 3.5-3.5h13.5M7 21l-3.5-3.5L7 14"/><path d="M20.5 12v2a3.5 3.5 0 0 1-3.5 3.5H3.5"/></svg></button><button class="mt-fab" type="button" data-mt="ir:trato" aria-label="Tratos nutricionais"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8.1 13.34 2.83-2.83L3.91 3.5a4 4 0 0 0 0 5.66zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13z"/></svg></button></div></div><div class="mt-pag" data-mt-pag="trato"><div class="mt-sub"><button class="mt-volta" type="button" data-mt="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h5>Tratos Nutricionais - <span data-mt-data></span></h5></div><div class="mt-abas" data-mt-abas><button type="button" class="is-sel" data-mt="aba" data-aba="loc">Localidade</button><button type="button" data-mt="aba" data-aba="trato">Trato</button></div><div class="mt-rolar"><div class="mt-aba is-sel" data-aba="loc"><div class="mt-loccab"><button type="button" data-mt="sel" data-alvo="setor-trato"><i>+</i>Setores</button><span>Localidade</span></div><div data-mt-locs></div></div><div class="mt-aba" data-aba="trato"><div class="mt-lb"><span>Localidade<i>*</i></span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="loc-trato" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="loc-trato" aria-label="Selecionar">...</button></div><div class="mt-lb"><span>Produto<i>*</i></span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="prod-trato" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="prod-trato" disabled aria-label="Selecionar">...</button></div><div class="mt-bal" data-mt-bal><div class="mt-bal-col"><button type="button" data-mt="peso" data-v="0">Zerar</button><button type="button" data-mt="peso" data-v="0.1">+0.1</button><button type="button" data-mt="peso" data-v="0.25">+0.25</button></div><div class="mt-bal-c"><div class="mt-bal-base"></div><div class="mt-bal-prato"></div><div class="mt-bal-balde"><div class="mt-bal-nivel" data-mt-nivel></div><div class="mt-bal-v"><span data-mt-peso>0</span><small>KG</small></div></div><div class="mt-bal-rec"><small>Recomendado</small><span data-mt-rec>0KG</span></div></div><div class="mt-bal-col"><button type="button" data-mt="peso" data-v="1">+1</button><button type="button" data-mt="peso" data-v="10">+10</button><button type="button" data-mt="peso" data-v="100">+100</button></div></div><p class="mt-bal-feito" data-mt-feito></p><div class="mt-lb"><span>Responsáveis<i>*</i></span><button class="mt-bt mt-bt--mini" type="button" data-mt="sel" data-alvo="resp-trato">Adicionar</button></div><div class="mt-lista" data-mt-lista="resp-trato" data-padrao></div><div class="mt-lb"><span>Observação</span></div><textarea class="mt-in" placeholder="Digite" data-mt-obs></textarea><div class="mt-info2">Informações Adicionais <button type="button" data-mt="extra" aria-label="Adicionar informação">+</button><button type="button" data-mt="toast" data-msg="Informações complementares do apontamento (campos configurados no MS Task Web)." aria-label="Ajuda">i</button></div><div class="mt-extra"><div class="mt-linha"><div><div class="mt-lb"><span>Ocorrência</span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="oc" placeholder="Ex.: cocho com sobra" value="" autocomplete="off"></div></div><div><div class="mt-lb"><span>Temperatura (°C)</span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="temp" placeholder="Digite" value="" inputmode="decimal" autocomplete="off"></div></div></div></div><label class="mt-ck"><input type="checkbox" checked data-mt-hora> Usar hora atual</label><button class="mt-bt mt-bt--largo" type="button" data-mt="salvar-trato">Salvar</button></div></div></div><div class="mt-pag" data-mt-pag="mov"><div class="mt-sub"><button class="mt-volta" type="button" data-mt="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h5>Movimentar Animais - <span data-mt-data></span></h5><button class="mt-info" type="button" data-mt="info-mov" aria-label="Informações">i</button></div><div class="mt-abas" data-mt-abas><button type="button" class="is-sel" data-mt="aba" data-aba="comum">Comum</button><button type="button" data-mt="aba" data-aba="graf">Gráfico</button></div><div class="mt-rolar"><div class="mt-aba is-sel" data-aba="comum"><div class="mt-lb"><span>Setores<i>*</i></span><button class="mt-bt mt-bt--mini" type="button" data-mt="sel" data-alvo="setor-mov">Adicionar</button></div><div class="mt-lista" data-mt-lista="setor-mov"></div><div class="mt-lb"><span>Tipo Movimentação</span></div><div class="mt-cp"><div class="mt-in" data-mt-campo="tipo-mov" data-ph="Selecione">Total</div><button type="button" data-mt="sel" data-alvo="tipo-mov" aria-label="Selecionar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 1.5h4V7H4V4.5h4zM5.5 8.5h13l-1 12.5h-11z"/></svg></button></div><div class="mt-lb"><span>Origem<i>*</i></span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="ori" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="ori" aria-label="Selecionar">...</button></div><div class="mt-lb"><span>Quantidade de Animais</span></div><div class="mt-cp"><input class="mt-in is-ro" type="text" data-mt-in="qtd-ani" placeholder="Digite" value="" readonly tabindex="-1" autocomplete="off"></div><div class="mt-lb"><span>Qtd Movimentar<i>*</i></span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="qtd-mov" placeholder="Digite" value="" inputmode="decimal" autocomplete="off"></div><div class="mt-lb"><span>Destino<i>*</i></span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="dest" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="dest" aria-label="Selecionar">...</button></div><div class="mt-lb"><span>Tx Lotação</span></div><div class="mt-cp"><input class="mt-in is-ro" type="text" data-mt-in="tx" placeholder="" value="" readonly tabindex="-1" autocomplete="off"></div><div class="mt-lb"><span>Qtd Após Movimentação</span></div><div class="mt-cp"><input class="mt-in is-ro" type="text" data-mt-in="qtd-apos" placeholder="" value="" readonly tabindex="-1" autocomplete="off"></div><div class="mt-lb"><span>Tx Lotação Após Movimentação</span></div><div class="mt-cp"><input class="mt-in is-ro" type="text" data-mt-in="tx-apos" placeholder="" value="" readonly tabindex="-1" autocomplete="off"></div><div class="mt-lb"><span>Responsáveis<i>*</i></span><button class="mt-bt mt-bt--mini" type="button" data-mt="sel" data-alvo="resp-mov">Adicionar</button></div><div class="mt-lista" data-mt-lista="resp-mov" data-padrao></div><div class="mt-lb"><span>Observação</span></div><textarea class="mt-in" placeholder="Digite" data-mt-obs></textarea><div class="mt-info2">Informações Adicionais <button type="button" data-mt="extra" aria-label="Adicionar informação">+</button><button type="button" data-mt="toast" data-msg="Informações complementares do apontamento (campos configurados no MS Task Web)." aria-label="Ajuda">i</button></div><div class="mt-extra"><div class="mt-linha"><div><div class="mt-lb"><span>Ocorrência</span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="oc" placeholder="Ex.: cocho com sobra" value="" autocomplete="off"></div></div><div><div class="mt-lb"><span>Temperatura (°C)</span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="temp" placeholder="Digite" value="" inputmode="decimal" autocomplete="off"></div></div></div></div><label class="mt-ck"><input type="checkbox" checked data-mt-hora> Usar hora atual</label><button class="mt-bt mt-bt--largo" type="button" data-mt="salvar-mov">Salvar</button></div><div class="mt-aba" data-aba="graf"><div data-mt-graf></div></div></div></div><div class="mt-pag" data-mt-pag="manut"><div class="mt-sub"><button class="mt-volta" type="button" data-mt="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h5>Manutenção - <span data-mt-data></span></h5></div><div class="mt-rolar"><div class="mt-lb"><span>Maquinário<i>*</i></span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="maq" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="maq" aria-label="Selecionar">...</button></div><div class="mt-lb" style="margin-bottom:0">Horímetro/Hodômetro:</div><div class="mt-linha"><div><div class="mt-lb"><span>Inicial<i>*</i></span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="h-ini" placeholder="Digite" value="" inputmode="decimal" autocomplete="off"></div></div><div><div class="mt-lb"><span>Final<i>*</i></span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="h-fim" placeholder="Digite" value="" inputmode="decimal" autocomplete="off"></div></div></div><div class="mt-lb"><span>Produto<i>*</i></span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="peca" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="peca" aria-label="Selecionar">...</button></div><div class="mt-lb"><span>Quantidade<span data-mt-un></span><i>*</i></span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="qtd-peca" placeholder="Digite" value="" inputmode="decimal" autocomplete="off"></div><div class="mt-lb"><span>Responsáveis<i>*</i></span><button class="mt-bt mt-bt--mini" type="button" data-mt="sel" data-alvo="resp-manut">Adicionar</button></div><div class="mt-lista" data-mt-lista="resp-manut" data-padrao></div><div class="mt-lb"><span>Observação</span></div><textarea class="mt-in" placeholder="Digite" data-mt-obs></textarea><label class="mt-ck"><input type="checkbox" checked data-mt-hora> Usar hora atual</label><button class="mt-bt mt-bt--largo" type="button" data-mt="salvar-manut">Salvar</button></div></div><div class="mt-pag" data-mt-pag="ativ"><div class="mt-sub"><button class="mt-volta" type="button" data-mt="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h5 class="mt-grande">Atividade - <span data-mt-data></span></h5></div><div class="mt-rolar"><div class="mt-lb"><span>Propriedade<i>*</i></span></div><div class="mt-cp"><div class="mt-in" data-mt-campo="prop" data-ph="Selecione">FAZENDA TAVARES</div><button type="button" data-mt="sel" data-alvo="prop" aria-label="Selecionar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 1.5h4V7H4V4.5h4zM5.5 8.5h13l-1 12.5h-11z"/></svg></button></div><div class="mt-lb"><span>Atividade<i>*</i></span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="ativ" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="ativ" aria-label="Selecionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div><div data-mt-se="setor"><div class="mt-lb"><span>Setor</span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="setor-ativ" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="setor-ativ" aria-label="Selecionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div></div><div data-mt-se="prod"><div class="mt-lb"><span>Produto</span></div><div class="mt-cp"><div class="mt-in is-vazio" data-mt-campo="prod-ativ" data-ph="Selecione">Selecione</div><button type="button" data-mt="sel" data-alvo="prod-ativ" aria-label="Selecionar">...</button></div></div><div class="mt-linha"><div><div class="mt-lb"><span>Início Previsto<i>*</i></span></div><div class="mt-cp"><input class="mt-in is-forte" type="text" data-mt-in="ini" placeholder="08:00" value="08:00" autocomplete="off"></div></div><div><div class="mt-lb"><span>Duração Prevista<i>*</i></span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="dur" placeholder="Horas" inputmode="numeric" autocomplete="off"><button type="button" class="mt-txtbt" data-mt="unid">HORAS</button></div></div></div><div class="mt-rep" data-mt-rep><div class="mt-tg" data-mt="repetir">Repetir p/ os próximos dias? <span class="mt-sw"></span></div><div class="mt-dias"><div class="mt-lb"><span>Quantidade de dias<i>*</i></span></div><div class="mt-cp"><input class="mt-in" type="text" data-mt-in="qtd-dias" placeholder="Digite" inputmode="numeric" autocomplete="off"><button type="button" data-mt="dias" aria-label="Selecionar dias"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h2v2h6V2h2v2h2.5A1.5 1.5 0 0 1 21 5.5v14a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-14A1.5 1.5 0 0 1 4.5 4H7zm-2 7v10h14V9z"/></svg></button></div><p class="mt-hint" data-mt-dias-txt></p></div></div><div class="mt-lb"><span>Responsáveis<i>*</i></span><button class="mt-bt mt-bt--mini" type="button" data-mt="sel" data-alvo="resp-ativ">Adicionar</button></div><div class="mt-lista" data-mt-lista="resp-ativ"></div><div class="mt-lb"><span>Observação</span></div><textarea class="mt-in" placeholder="Digite" data-mt-obs></textarea><div class="mt-duas"><button class="mt-bt" type="button" data-mt="limpar">Limpar</button><button class="mt-bt" type="button" data-mt="salvar-ativ">Salvar</button></div></div></div><div class="mt-pag" data-mt-pag="det"><div class="mt-sub"><button class="mt-volta" type="button" data-mt="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h5>Detalhes da Atividade</h5></div><div class="mt-rolar" data-mt-det></div><div class="mt-pag-rodape"><button class="mt-bt" type="button" data-mt="reabrir">Reabrir</button></div></div><div class="mt-pag" data-mt-pag="pend"><div class="mt-sub"><button class="mt-volta" type="button" data-mt="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h5>Pendências</h5></div><div class="mt-rolar" data-mt-pend></div></div><div class="mt-sel" data-mt-sel><div class="mt-sel-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="text" placeholder="Digite para filtrar" data-mt-filtro autocomplete="off"></div><div class="mt-sel-lista" data-mt-sel-lista></div><footer><button class="mt-bt" type="button" data-mt="sel-fechar">Fechar</button></footer></div><div class="mt-dias-pag" data-mt-dias><div class="mt-dias-cab">Selecione os dias<em data-mt-dias-n>0</em></div><div class="mt-dias-meses" data-mt-meses></div><button class="mt-dias-mais" type="button" data-mt="mais-mes" aria-label="Adicionar mês">+</button><footer><button class="mt-bt" type="button" data-mt="dias-fechar">Fechar</button><button class="mt-bt" type="button" data-mt="dias-aplicar">Aplicar</button></footer></div><div class="mt-pop" data-mt-pop></div><div class="mt-modal" data-mt-modal></div><div class="mt-toast" data-mt-toast></div></div><button class="mt-fecha-gaveta" type="button" data-mt="gaveta-fechar" aria-label="Fechar menu"></button><nav class="mt-gaveta"><button type="button" data-mt="g:cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendário</button><button type="button" data-mt="g:pend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pendências</button><button type="button" data-mt="g:config"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>Configurações</button><button type="button" data-mt="g:enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 10A7.5 7.5 0 0 0 5.1 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM14 13v4h-4v-4H7l5-5 5 5z"/></svg>Enviar Dados</button><button type="button" data-mt="g:receber"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 10A7.5 7.5 0 0 0 5.1 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM17 13l-5 5-5-5h3V9h4v4z"/></svg>Receber Dados</button><button type="button" data-mt="g:limpar-dados"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 1.5h4V7H4V4.5h4zM5.5 8.5h13l-1 12.5h-11z"/></svg>Limpar Dados</button><button type="button" data-mt="g:sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 4H4v16h6M14 8l4 4-4 4M8 12h10"/></svg>Sair</button></nav></div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <button class="ms-nav" type="button" style="top:2%;width:5.2%;height:6.2%;left:50.6%;--d:.23s" onclick="goToSlide(2)" aria-label="Voltar" title="Voltar">
+          <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 3 7l4 4M3 7h12.5a4.5 4.5 0 0 1 0 9H12"/></svg>
+        </button>
+        <button class="ms-nav" type="button" style="top:2%;width:5.2%;height:6.2%;left:56.9%;--d:.26s" onclick="goToSlide(2)" aria-label="Menu" title="Menu">
+          <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="8.2"/><path d="M8.8 6.9h6.4M8.8 10h6.4M8.8 13.1h6.4"/></svg>
+        </button>
+      </section>
+
+<!-- MSTASK:HTML:FIM -->
       <!-- TABLET-EVENTOS:HTML:INICIO -->
       <!-- ===================== SLIDE 15 — Entrada de Animais (tablet 3D navegável) ===================== -->
       <section class="slide tb" data-slide="15" data-screen-label="15" aria-label="Slide 15 — Rotinas de Manejo Salvas: Entrada de Animais">
@@ -3387,7 +3670,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
 
   <script>
     const TOTAL = 125;                      // 103 páginas do PDF + o slide 8 (mandala): slides 1 a 7 = páginas 1 a 7; do 9 em diante, slide N = página N-1
-    const BUILT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 23, 24, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125];   // slides já construídos (os demais são placeholders)
+    const BUILT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 23, 24, 94, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125];   // slides já construídos (os demais são placeholders)
 
     const STORE = 'multsoft_confinamento_slide';
     const deck = document.getElementById('deck');
@@ -3523,7 +3806,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       });
     }
     deck.addEventListener('click', (e)=>{
-      if(e.target.closest('.hotspot, button, a, [data-acao]')) return;  // deixa o botão agir
+      if(e.target.closest('.hotspot, button, a, [data-acao], [data-mt], [data-mt-campo], .mt-in, .mt-ck')) return;  // deixa o botão agir
       flashHints();
     });
 
@@ -4745,6 +5028,294 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       montaMenu(); render();
     })();
 /* WEB-MB:JS:FIM */
+/* MSTASK:JS:INICIO */
+    /* ---- Protótipo App MS Task (slide 94): agenda, trato, movimentação, manutenção, sincronização (dados fictícios)
+       Gerado por ferramentas/aplica_mstask.py — não editar à mão. */
+    (function(){
+      const app = document.querySelector('[data-mt-app]'); if(!app) return;
+      const D = JSON.parse(app.querySelector('[data-mt-dados]').textContent);
+      const $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
+      const MESES = ['JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO'];
+      const p2 = n => String(n).padStart(2, '0');
+      const chave = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+      const br = d => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+      const daChave = k => { const [a, m, d] = k.split('-').map(Number); return new Date(a, m - 1, d); };
+      const HOJE = new Date(D.hoje[0], D.hoje[1], D.hoje[2]);
+      const num = v => parseFloat(String(v || '').replace(/\./g, '').replace(',', '.')) || 0;
+      const fmt = (v, c) => v.toLocaleString('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c});
+      const agoraHora = () => { const h = new Date(); return p2(h.getHours()) + ':' + p2(h.getMinutes()); };
+      const st = {sel: new Date(HOJE), mes: new Date(HOJE.getFullYear(), HOJE.getMonth(), 1), semana: false, filtro: 'todas', badge: 2, hist: [], pag: 'cal',
+                  setTrato: [], setMov: [], feito: {}, ori: null, dest: null, peso: 0, dias: [], mesesDias: 1, unid: 'HORAS', det: null};
+      const L = {}; Object.entries(D.setores).forEach(([s, ls]) => ls.forEach(([n, ua, an]) => L[n] = {n, s, ua, an}));
+
+      /* ---------- utilidades de tela ---------- */
+      const toast = msg => { const t = $('[data-mt-toast]'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('is-on'), 2300); };
+      const modal = (tit, txt, bts) => { const m = $('[data-mt-modal]');
+        m.innerHTML = '<div class="mt-dlg"><h6>' + tit + '</h6><p>' + txt + '</p><footer>' + bts.map((b, i) => '<button type="button" data-i="' + i + '">' + b.t + '</button>').join('') + '</footer></div>';
+        m._bts = bts; m.classList.add('is-aberto'); };
+      const alerta = txt => modal('Alerta', txt, [{t: 'OK'}]);
+      const confirma = (txt, sim) => modal('Confirmação', txt, [{t: 'Não'}, {t: 'Sim', fn: sim}]);
+      const carregando = (msg, ms, fim) => { const m = $('[data-mt-modal]'); m.innerHTML = '<div class="mt-car"><i></i>' + msg + '</div>'; m._bts = null; m.classList.add('is-aberto');
+        setTimeout(() => { m.classList.remove('is-aberto'); fim && fim(); }, ms); };
+      const badge = () => { $('[data-mt-badge]').textContent = st.badge ? st.badge : ''; };
+      const datas = () => $$('[data-mt-data]').forEach(x => x.textContent = br(st.sel));
+      const irPag = (nome, volta) => { if(nome === st.pag) return;
+        const a = $('[data-mt-pag="' + st.pag + '"]'), b = $('[data-mt-pag="' + nome + '"]'); if(!b) return;
+        if(!volta) st.hist.push(st.pag);
+        a.classList.remove('is-ativa', 'is-entra-dir', 'is-entra-esq'); b.classList.remove('is-entra-dir', 'is-entra-esq'); void b.offsetWidth;
+        b.classList.add('is-ativa', volta ? 'is-entra-esq' : 'is-entra-dir'); st.pag = nome; datas(); fechaPop();
+        const r = b.querySelector('.mt-rolar'); if(r && !volta) r.scrollTop = 0;
+        if(nome === 'cal') desenhaCal(); if(nome === 'pend') desenhaPend(); };
+      const voltar = () => irPag(st.hist.pop() || 'cal', true);
+      const fechaPop = () => $('[data-mt-pop]').classList.remove('is-aberto');
+      const pop = html => { const p = $('[data-mt-pop]'); p.innerHTML = html; p.classList.add('is-aberto'); };
+
+      /* ---------- campos ---------- */
+      const campo = n => $('[data-mt-campo="' + n + '"]');
+      const setCampo = (n, v) => { const c = campo(n); if(!c) return; c.textContent = v || c.dataset.ph; c.classList.toggle('is-vazio', !v); c.dataset.v = v || ''; };
+      const val = n => { const c = campo(n); if(c) return c.dataset.v || ''; const i = $('[data-mt-in="' + n + '"]'); return i ? i.value.trim() : ''; };
+      const setIn = (n, v) => { const i = $('[data-mt-in="' + n + '"]'); if(i) i.value = v; };
+      const listaResp = n => $('[data-mt-lista="' + n + '"]');
+      const resps = n => [...listaResp(n).querySelectorAll('div')].map(d => d.dataset.v);
+      const desenhaLista = (n, itens) => { const l = listaResp(n); l.innerHTML = itens.length ? itens.map(v => '<div data-v="' + v + '">' + v + '<button type="button" data-mt="tira" aria-label="Remover"></button></div>').join('') : '<p>Sem registros.</p>'; };
+      const addLista = (n, v) => { const it = resps(n); if(!it.includes(v)) it.push(v); desenhaLista(n, it); };
+      $$('[data-mt-lista]').forEach(l => desenhaLista(l.dataset.mtLista, l.hasAttribute('data-padrao') ? [D.resp] : []));
+
+      /* ---------- calendário ---------- */
+      const doDia = k => D.agenda.filter(a => a.d === k && (st.filtro === 'todas' || (st.filtro === 'pend' ? !a.feita : a.feita)));
+      const desenhaCal = () => {
+        $('[data-mt-mes]').textContent = MESES[st.mes.getMonth()] + ' ' + st.mes.getFullYear();
+        const ini = new Date(st.mes); ini.setDate(1 - ini.getDay()); let h = '';
+        const comEv = new Set(D.agenda.map(a => a.d));
+        for(let s = 0; s < 6; s++){ let tem = false, r = '';
+          for(let d = 0; d < 7; d++){ const x = new Date(ini); x.setDate(ini.getDate() + s * 7 + d); const k = chave(x);
+            const cls = [x.getMonth() !== st.mes.getMonth() ? 'is-fora' : '', k === chave(HOJE) ? 'is-hoje' : '', k === chave(st.sel) ? 'is-sel' : '', comEv.has(k) ? 'is-ev' : ''].join(' ');
+            if(k === chave(st.sel)) tem = true; r += '<td class="' + cls + '" data-mt="dia" data-k="' + k + '">' + x.getDate() + '</td>'; }
+          h += '<tr' + (tem ? '' : ' class="is-oculta"') + '>' + r + '</tr>'; }
+        $('[data-mt-grade] tbody').innerHTML = h; $('[data-mt-grade]').classList.toggle('is-semana', st.semana);
+        $('[data-mt="semana"]').classList.toggle('is-sel', st.semana); $('[data-mt="filtro"]').classList.toggle('is-sel', st.filtro !== 'todas');
+        const cards = doDia(chave(st.sel));
+        $('[data-mt-cards]').innerHTML = cards.length ? cards.map(a => { const i = D.agenda.indexOf(a);
+          return '<div class="mt-card' + (a.feita ? ' is-feita' : '') + '" data-mt="card" data-i="' + i + '"><dl><dt>Responsável:</dt><dd>' + a.resp + '</dd><dt>Atividade:</dt><dd>' + a.tipo + '</dd><dt>Produto:</dt><dd>' + (a.prod || '-') + '</dd><dt>Duração:</dt><dd>' + dur(a) + '</dd></dl>'
+            + '<input class="mt-cx" type="checkbox" data-mt="feita" data-i="' + i + '"' + (a.feita ? ' checked' : '') + ' aria-label="Concluída"><button class="mt-lapis" type="button" data-mt="card" data-i="' + i + '" aria-label="Editar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></svg></button></div>'; }).join('')
+          : '<p>Sem Eventos</p>';
+      };
+      const dur = a => { const [h, m] = a.ini.split(':').map(Number), t = h * 60 + m + Math.round((a.min ? a.dur : a.dur * 60)); return a.ini + ' - ' + p2(Math.floor(t / 60) % 24) + ':' + p2(t % 60); };
+      const mudaMes = n => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() + n, 1); desenhaCal(); };
+      /* arrastar o calendário para os lados troca o mês */
+      (() => { const g = $('[data-mt-grade]'); let x0 = null;
+        g.addEventListener('pointerdown', e => { x0 = e.clientX; });
+        g.addEventListener('pointerup', e => { if(x0 === null) return; const dx = e.clientX - x0; x0 = null; if(Math.abs(dx) > 40){ g._arrastou = true; mudaMes(dx < 0 ? 1 : -1); setTimeout(() => g._arrastou = false, 50); } }); })();
+
+      /* ---------- detalhe e pendências ---------- */
+      const desenhaDet = () => { const a = D.agenda[st.det], c = $('[data-mt-det]');
+        c.innerHTML = '<div class="mt-det-h">Atividade</div><div class="mt-det-c"><dl><dt>Responsável:</dt><dd>' + a.resp + '</dd><dt>Atividade:</dt><dd>' + a.ativ + '</dd><dt>Tipo:</dt><dd>' + a.tipo + '</dd>'
+          + (a.setor ? '<dt>Setor:</dt><dd>' + a.setor + '</dd>' : '') + '<dt>Produto:</dt><dd>' + (a.prod || '-') + '</dd><dt>Data:</dt><dd>' + br(daChave(a.d)) + '</dd><dt>Duração:</dt><dd>' + dur(a) + '</dd><dt>Concluída:</dt><dd>' + (a.feita ? 'Sim' : 'Não') + '</dd></dl>'
+          + '<input type="checkbox" data-mt="feita" data-i="' + st.det + '"' + (a.feita ? ' checked' : '') + ' aria-label="Concluída"></div>'
+          + '<div class="mt-det-h">Apontamentos<button type="button" data-mt="det-mais">+ Detalhes</button></div>'
+          + (a.apont.length ? a.apont.map(p => '<div class="mt-det-c"><dl><dt>Início:</dt><dd>' + p.ini + '</dd><dt>Localidade:</dt><dd>' + p.loc + '</dd><dt>Produto:</dt><dd>' + p.prod + '</dd><dt>Quantidade:</dt><dd>' + p.qtd + '</dd>'
+              + '<dt class="mt-dmais" hidden>Responsável:</dt><dd class="mt-dmais" hidden>' + (p.resp || a.resp) + '</dd><dt class="mt-dmais" hidden>Origem:</dt><dd class="mt-dmais" hidden>App MS Task (tablet)</dd></dl></div>').join('')
+            : '<p class="mt-det-vazio">Nenhum apontamento realizado para esta atividade.</p>');
+        $('[data-mt="reabrir"]').textContent = a.feita ? 'Reabrir' : 'Concluir'; };
+      const desenhaPend = () => { const p = D.agenda.filter(a => !a.feita).sort((x, y) => x.d < y.d ? -1 : 1);
+        $('[data-mt-pend]').innerHTML = '<div class="mt-pend is-env"><b>Registros aguardando envio: ' + st.badge + '</b>' + (st.badge ? 'Use “Enviar Dados” no menu para sincronizar com o MS Task Web.' : 'Todos os registros foram enviados.') + '</div>'
+          + (p.length ? p.map(a => '<div class="mt-pend" data-mt="card" data-i="' + D.agenda.indexOf(a) + '"><b>' + a.ativ + '</b>' + br(daChave(a.d)) + ' · ' + dur(a) + ' · ' + a.resp + '</div>').join('') : '<p class="mt-det-vazio">Nenhuma atividade pendente.</p>'); };
+
+      /* ---------- seletor (lista em tela cheia) ---------- */
+      const OPC = {
+        'setor-trato': () => Object.keys(D.setores), 'setor-mov': () => Object.keys(D.setores), 'setor-ativ': () => Object.keys(D.setores),
+        'loc-trato': () => (st.setTrato.length ? st.setTrato : Object.keys(D.setores)).flatMap(s => D.setores[s].map(l => l[0])),
+        'prod-trato': () => D.produtos.map(p => [p, 'KG']), 'prod-ativ': () => D.produtos.map(p => [p, 'KG']),
+        'resp-trato': () => D.pessoas, 'resp-mov': () => D.pessoas, 'resp-manut': () => D.pessoas, 'resp-ativ': () => D.pessoas,
+        'tipo-mov': () => ['Total', 'Parcial'], 'ori': () => st.setMov.flatMap(s => D.setores[s].map(l => l[0])).filter(n => L[n].an > 0),
+        'dest': () => st.setMov.flatMap(s => D.setores[s].map(l => l[0])).filter(n => n !== st.ori),
+        'maq': () => D.maquinas, 'peca': () => D.pecas, 'ativ': () => D.atividades, 'prop': () => [$('.mt-bar b').textContent]};
+      const abreSel = alvo => {
+        if((alvo === 'ori' || alvo === 'dest') && !st.setMov.length){ alerta('Selecione pelo menos um setor para continuar'); return; }
+        if(alvo === 'dest' && !st.ori){ alerta('Selecione a origem antes do destino.'); return; }
+        const s = $('[data-mt-sel]'); s._alvo = alvo; s._itens = OPC[alvo]();
+        const f = s.querySelector('[data-mt-filtro]'); f.value = ''; desenhaSel(''); s.classList.add('is-aberto'); };
+      const rotulo = it => Array.isArray(it) ? (it[1] === 'KG' || it[1] === 'UN' || it[1] === 'LT' ? '<b>Nome:</b> ' + it[0] + '<small><b>Unidade de medida:</b> ' + it[1] + '</small>' : it[0] + '<small>' + it[1] + '</small>') : it;
+      const desenhaSel = q => { const s = $('[data-mt-sel]'), qq = q.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        const its = s._itens.map((it, i) => [it, i]).filter(([it]) => !qq || (Array.isArray(it) ? it.join(' ') : it).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(qq));
+        s.querySelector('[data-mt-sel-lista]').innerHTML = its.length ? its.map(([it, i]) => '<button type="button" data-mt="escolhe" data-i="' + i + '">' + rotulo(it) + '</button>').join('') : '<p>Nenhum registro encontrado.</p>'; };
+      const escolhe = i => { const s = $('[data-mt-sel]'), it = s._itens[i], v = Array.isArray(it) ? it[0] : it, a = s._alvo; s.classList.remove('is-aberto');
+        if(a.startsWith('resp-')) return addLista(a, v);
+        if(a === 'setor-trato'){ if(!st.setTrato.includes(v)) st.setTrato.push(v); return desenhaLocs(); }
+        if(a === 'setor-mov'){ if(!st.setMov.includes(v)) st.setMov.push(v); desenhaLista('setor-mov', st.setMov); return desenhaGraf(); }
+        setCampo(a, v);
+        if(a === 'loc-trato'){ $('[data-mt="sel"][data-alvo="prod-trato"]').disabled = false; return atualizaBal(); }
+        if(a === 'prod-trato'){ $('[data-mt-bal]').classList.add('is-on'); return atualizaBal(); }
+        if(a === 'ori'){ st.ori = v; if(st.dest === v){ st.dest = null; setCampo('dest', ''); } return calcMov(true); }
+        if(a === 'dest'){ st.dest = v; return calcMov(); }
+        if(a === 'tipo-mov') return calcMov(true);
+        if(a === 'peca'){ $('[data-mt-un]').textContent = ' - ' + it[1]; return; }
+        if(a === 'ativ') return tipoAtiv(it[1]); };
+
+      /* ---------- trato: setores, localidades e balança ---------- */
+      const tile = (n, extra, trato) => { const l = L[n], f = trato && st.feito[n]; return '<button type="button" class="mt-tile' + (l.an ? '' : ' is-zero') + (f ? ' is-feito' : '') + (extra || '') + '" data-mt="tile" data-n="' + n + '"><b>' + n + '</b><div><span>' + fmt(l.ua, 2).replace(',', '.') + '<small>UA</small></span><span>' + l.an + '<small>Animais</small></span></div>' + (f ? '<em>✓ Trato: ' + fmt(f.kg, 2) + ' KG (' + f.n + 'x)</em>' : '') + '</button>'; };
+      const chips = (lista, onde) => lista.length ? lista.map(s => '<div class="mt-chip"><button type="button" data-mt="tira-setor" data-onde="' + onde + '" data-s="' + s + '" aria-label="Remover setor"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 1.5h4V7H4V4.5h4zM5.5 8.5h13l-1 12.5h-11z"/></svg></button><span>' + s + '</span></div>').join('') : '<p>Selecione pelo menos um setor</p>';
+      const desenhaLocs = () => { const loc = val('loc-trato');
+        $('[data-mt-locs]').innerHTML = '<div class="mt-chips">' + chips(st.setTrato, 'trato') + '</div><div class="mt-tiles">' + st.setTrato.flatMap(s => D.setores[s].map(l => tile(l[0], l[0] === loc ? ' is-sel' : '', true))).join('') + '</div>'; };
+      const rec = () => { const l = L[val('loc-trato')]; return l ? Math.max(20, Math.round(l.an * 1.6)) : 0; };
+      const atualizaBal = () => { const r = rec(); $('[data-mt-peso]').textContent = fmt(st.peso, 2).replace('.', '').replace(',', '.'); $('[data-mt-rec]').textContent = r + 'KG';
+        $('[data-mt-nivel]').style.height = (r ? Math.min(100, 100 * st.peso / r) : 0) + '%';
+        const f = st.feito[val('loc-trato')]; $('[data-mt-feito]').innerHTML = f ? 'Já fornecido hoje nesta localidade: <b>' + fmt(f.kg, 2) + ' KG</b> em ' + f.n + ' trato(s)' : ''; };
+      const abaSel = (pag, aba) => { const p = $('[data-mt-pag="' + pag + '"]'); p.querySelectorAll('[data-mt="aba"]').forEach(b => b.classList.toggle('is-sel', b.dataset.aba === aba)); p.querySelectorAll('.mt-aba').forEach(a => a.classList.toggle('is-sel', a.dataset.aba === aba)); };
+
+      /* ---------- movimentação ---------- */
+      const calcMov = reset => { const o = L[st.ori], d = L[st.dest], total = val('tipo-mov') === 'Total';
+        setIn('qtd-ani', o ? o.an : ''); const q = $('[data-mt-in="qtd-mov"]');
+        if(o && (reset || total)) q.value = o.an; q.readOnly = total; q.classList.toggle('is-ro', total);
+        const n = num(q.value);
+        setIn('tx', d ? fmt(d.ua, 2) : ''); setIn('qtd-apos', d && o ? d.an + n : '');
+        setIn('tx-apos', d && o ? fmt(d.ua + (o.an ? o.ua * n / o.an : 0), 2) : ''); desenhaGraf(); };
+      const desenhaGraf = () => { const g = $('[data-mt-graf]'), nomes = st.setMov.flatMap(s => D.setores[s].map(l => l[0]));
+        const cab = (t, n) => '<div><h6>' + t + '</h6>' + (n ? '<div class="mt-chip" style="justify-content:center"><span style="width:80%">' + n + '</span></div><p style="text-align:center;margin:.6cqw 0 0"><a style="color:#2342d8;text-decoration:underline;font-size:1.9cqw;cursor:pointer" data-mt="tile-det" data-n="' + n + '">Detalhe</a></p>' : '<p style="text-align:center;font-size:1.9cqw;color:#888;margin:0">Toque em uma localidade</p>') + '</div>';
+        g.innerHTML = '<div class="mt-graf">' + cab('Origem', st.ori) + cab('Destino', st.dest) + '</div><div class="mt-chips" style="margin-top:1.6cqw">' + chips(st.setMov, 'mov') + '</div>'
+          + '<div class="mt-tiles">' + nomes.map(n => tile(n, n === st.ori ? ' is-ori' : n === st.dest ? ' is-sel' : '')).join('') + '</div>'; };
+
+      /* ---------- nova atividade ---------- */
+      const tipoAtiv = tipo => { $('[data-mt-se="setor"]').style.display = /Tratos|Movimenta/.test(tipo || '') ? '' : 'none'; $('[data-mt-se="prod"]').style.display = /Tratos/.test(tipo || '') ? '' : 'none'; };
+      const limpaAtiv = () => { ['ativ', 'setor-ativ', 'prod-ativ'].forEach(n => setCampo(n, '')); setCampo('prop', $('.mt-bar b').textContent); setIn('ini', '08:00'); setIn('dur', ''); setIn('qtd-dias', '');
+        $('[data-mt-rep]').classList.remove('is-on'); st.dias = []; st.mesesDias = 1; $('[data-mt-dias-txt]').classList.remove('is-on'); desenhaLista('resp-ativ', []);
+        $('[data-mt-pag="ativ"] [data-mt-obs]').value = ''; tipoAtiv(''); };
+      const desenhaDias = () => { const box = $('[data-mt-meses]'); let h = '';
+        for(let k = 0; k < st.mesesDias; k++){ const m = new Date(st.sel.getFullYear(), st.sel.getMonth() + k, 1), ult = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+          h += '<div class="mt-mes"><h6>' + MESES[m.getMonth()] + '/' + m.getFullYear() + '<i>i</i></h6><div class="mt-mes-sem">' + ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(x => '<span>' + x + '</span>').join('') + '</div><div class="mt-mes-g">'
+            + '<span></span>'.repeat(m.getDay());
+          for(let d = 1; d <= ult; d++){ const x = new Date(m.getFullYear(), m.getMonth(), d), kk = chave(x);
+            h += '<button type="button" data-mt="dia-rep" data-k="' + kk + '"' + (x < st.sel ? ' disabled' : '') + (st.dias.includes(kk) ? ' class="is-sel"' : '') + '>' + d + '</button>'; }
+          h += '</div></div>'; }
+        box.innerHTML = h; $('[data-mt-dias-n]').textContent = st.dias.length; };
+      const aplicaDias = () => { st.dias.sort(); setIn('qtd-dias', st.dias.length); $('[data-mt-dias]').classList.remove('is-aberto');
+        const t = $('[data-mt-dias-txt]'); t.style.color = '#1f6f8c'; t.textContent = 'Dias: ' + st.dias.map(k => k.slice(8) + '/' + k.slice(5, 7)).join(', '); t.classList.add('is-on'); };
+
+      /* ---------- salvar ---------- */
+      const novoApont = (tipo, ativ, prod, ap, setor) => { const k = chave(HOJE);
+        let a = D.agenda.find(x => x.d === k && x.tipo === tipo && !x.feita);
+        if(!a){ a = {d: k, resp: ap.resp, ativ, tipo, prod, setor: setor || '', ini: agoraHora(), dur: 1, feita: true, apont: []}; D.agenda.push(a); }
+        a.apont.push(ap); a.feita = true; st.badge++; badge(); };
+      const salvarTrato = () => { const loc = val('loc-trato'), prod = val('prod-trato'), rs = resps('resp-trato');
+        if(!loc || !prod) return alerta('Informe a localidade e o produto do trato.');
+        if(!st.peso) return alerta('Informe a quantidade fornecida na balança.');
+        if(!rs.length) return alerta('Adicione pelo menos um responsável.');
+        carregando('Salvando aguarde...', 900, () => { toast('Apontamento realizado com sucesso!');
+          const fz = st.feito[loc] = st.feito[loc] || {kg: 0, n: 0}; fz.kg += st.peso; fz.n++;
+          novoApont('Tratos nutricionais', '*TRATOS NUTRICIONAIS', prod, {ini: br(HOJE) + ' ' + agoraHora(), loc, prod, qtd: fmt(st.peso, 2) + ' KG', resp: rs.join(', ')}, L[loc].s);
+          st.peso = 0; setCampo('prod-trato', ''); $('[data-mt-bal]').classList.remove('is-on'); setCampo('loc-trato', ''); $('[data-mt="sel"][data-alvo="prod-trato"]').disabled = true;
+          $('[data-mt-pag="trato"] [data-mt-obs]').value = ''; atualizaBal(); desenhaLocs(); abaSel('trato', 'loc'); }); };
+      const salvarMov = () => { const rs = resps('resp-mov'), n = num(val('qtd-mov')), o = L[st.ori], d = L[st.dest];
+        if(!st.setMov.length) return alerta('Selecione pelo menos um setor para continuar');
+        if(!o || !d) return alerta('Informe a origem e o destino da movimentação.');
+        if(!n) return alerta('Informe a quantidade de animais a movimentar.');
+        if(n > o.an) return alerta('A quantidade a movimentar (' + n + ') é maior que a quantidade de animais da origem (' + o.an + ').');
+        if(!rs.length) return alerta('Adicione pelo menos um responsável.');
+        carregando('Salvando aguarde...', 1000, () => { toast('Apontamento realizado com sucesso!');
+          const ua = o.an ? o.ua * n / o.an : 0; o.ua = Math.max(0, o.ua - ua); o.an -= n; d.ua += ua; d.an += n;
+          novoApont('Movimentação Pasto', 'MOVIMENTAR ANIMAIS', '', {ini: br(HOJE) + ' ' + agoraHora(), loc: o.n + ' → ' + d.n, prod: '-', qtd: n + ' cab.', resp: rs.join(', ')}, o.s);
+          st.ori = null; st.dest = null; ['ori', 'dest'].forEach(x => setCampo(x, '')); ['qtd-ani', 'qtd-mov', 'tx', 'qtd-apos', 'tx-apos'].forEach(x => setIn(x, ''));
+          $('[data-mt-pag="mov"] [data-mt-obs]').value = ''; desenhaGraf(); desenhaLocs(); abaSel('mov', 'graf'); }); };
+      const salvarManut = () => { const maq = val('maq'), hi = num(val('h-ini')), hf = num(val('h-fim')), pc = val('peca'), q = num(val('qtd-peca')), rs = resps('resp-manut');
+        if(!maq) return alerta('Selecione o maquinário.');
+        if(!val('h-ini') || !val('h-fim')) return alerta('Informe o horímetro/hodômetro inicial e final.');
+        if(hf < hi) return alerta('O horímetro final deve ser maior ou igual ao inicial.');
+        if(!pc || !q) return alerta('Informe o produto e a quantidade utilizada.');
+        if(!rs.length) return alerta('Adicione pelo menos um responsável.');
+        carregando('Salvando aguarde...', 900, () => { toast('Apontamento realizado com sucesso!'); const un = (D.pecas.find(p => p[0] === pc) || ['', 'UN'])[1];
+          novoApont('Manutenção de Maquinários', 'MANUTENÇÃO DE MAQUINÁRIO', pc, {ini: br(HOJE) + ' ' + agoraHora(), loc: maq, prod: pc, qtd: fmt(q, 2) + ' ' + un + ' · ' + fmt(hf - hi, 1) + ' h', resp: rs.join(', ')});
+          ['maq', 'peca'].forEach(x => setCampo(x, '')); ['h-ini', 'h-fim', 'qtd-peca'].forEach(x => setIn(x, '')); $('[data-mt-un]').textContent = ''; $('[data-mt-pag="manut"] [data-mt-obs]').value = ''; }); };
+      const salvarAtiv = () => { const ativ = val('ativ'), dd = num(val('dur')), rs = resps('resp-ativ'), ini = val('ini'), rep = $('[data-mt-rep]').classList.contains('is-on');
+        if(!val('prop')) return alerta('Selecione a propriedade.');
+        if(!ativ || !dd || !rs.length || !/^\d{1,2}:\d{2}$/.test(ini)) return alerta('Preencha os campos obrigatórios: Atividade, Início Previsto, Duração Prevista e Responsáveis.');
+        let ds = [chave(st.sel)];
+        if(rep){ const q = num(val('qtd-dias')); if(!q) return alerta('Informe a quantidade de dias.');
+          if(st.dias.length) ds = st.dias.slice(); else { ds = []; for(let i = 0; i < q; i++){ const x = new Date(st.sel); x.setDate(x.getDate() + i); ds.push(chave(x)); } } }
+        const it = D.atividades.find(a => a[0] === ativ) || [ativ, 'Genérica'];
+        carregando('Salvando aguarde...', 900, () => { toast('Agendamento realizado com sucesso!');
+          ds.forEach(k => D.agenda.push({d: k, resp: rs.join(', '), ativ, tipo: it[1], prod: val('prod-ativ'), setor: val('setor-ativ'), ini: ini.length === 4 ? '0' + ini : ini, dur: dd, min: st.unid !== 'HORAS', feita: false, apont: []}));
+          st.badge++; badge(); limpaAtiv(); st.hist = []; irPag('cal', true); }); };
+
+      /* ---------- cliques ---------- */
+      app.addEventListener('click', e => {
+        const m = $('[data-mt-modal]'); if(m.classList.contains('is-aberto')){ const b = e.target.closest('.mt-dlg footer button'); if(b && m._bts){ m.classList.remove('is-aberto'); const f = m._bts[+b.dataset.i].fn; f && f(); } return; }
+        const cpo = e.target.closest('[data-mt-campo]');
+        if(cpo){ const bt = cpo.parentElement.querySelector('[data-mt="sel"]'); if(bt && !bt.disabled) abreSel(cpo.dataset.mtCampo); else if(cpo.dataset.mtCampo === 'tipo-mov') abreSel('tipo-mov'); return; }
+        const b = e.target.closest('[data-mt]'); if(!e.target.closest('[data-mt-pop]') && !(b && ['filtro', 'sino'].includes(b.dataset.mt))) fechaPop(); if(!b) return;
+        const a = b.dataset.mt;
+        if(a === 'voltar') return voltar();
+        if(a.startsWith('ir:')){ const p = a.slice(3); if(p === 'trato'){ abaSel('trato', 'loc'); desenhaLocs(); } if(p === 'mov'){ abaSel('mov', 'comum'); desenhaGraf(); } return irPag(p); }
+        if(a === 'dia'){ if($('[data-mt-grade]')._arrastou) return; const d = daChave(b.dataset.k); st.sel = d; if(d.getMonth() !== st.mes.getMonth() || d.getFullYear() !== st.mes.getFullYear()) st.mes = new Date(d.getFullYear(), d.getMonth(), 1); return desenhaCal(); }
+        if(a === 'hoje'){ st.sel = new Date(HOJE); st.mes = new Date(HOJE.getFullYear(), HOJE.getMonth(), 1); return desenhaCal(); }
+        if(a === 'semana'){ st.semana = !st.semana; return desenhaCal(); }
+        if(a === 'filtro') return pop('<h6>Exibir atividades</h6>' + [['todas', 'Todas'], ['pend', 'Pendentes'], ['feitas', 'Concluídas']].map(([k, t]) => '<button type="button" data-mt="filtra" data-f="' + k + '"' + (st.filtro === k ? ' class="is-sel"' : '') + '>' + t + '</button>').join(''));
+        if(a === 'filtra'){ st.filtro = b.dataset.f; fechaPop(); return desenhaCal(); }
+        if(a === 'sino') return pop('<h6>Notificações</h6><p><b>Registros aguardando envio</b>' + st.badge + ' registro(s) gravado(s) no tablet.</p><p><b>Última sincronização</b>' + br(HOJE) + ' 06:12 · dados recebidos do MS Task Web</p><p><b>Agenda</b>' + D.agenda.filter(x => !x.feita).length + ' atividade(s) pendente(s).</p>');
+        if(a === 'card'){ st.det = +b.dataset.i; desenhaDet(); return irPag('det'); }
+        if(a === 'feita'){ e.stopPropagation(); const it = D.agenda[+b.dataset.i]; it.feita = b.checked; st.badge++; badge(); toast(it.feita ? 'Atividade concluída.' : 'Atividade reaberta.'); if(st.pag === 'det') desenhaDet(); return desenhaCal(); }
+        if(a === 'reabrir'){ const it = D.agenda[st.det]; const f = () => { it.feita = !it.feita; st.badge++; badge(); desenhaDet(); desenhaCal(); toast(it.feita ? 'Atividade concluída.' : 'Atividade reaberta.'); };
+          return it.feita ? confirma('Deseja reabrir esta atividade?', f) : f(); }
+        if(a === 'det-mais'){ $$('.mt-dmais').forEach(x => x.hidden = !x.hidden); return; }
+        if(a === 'nova'){ limpaAtiv(); return irPag('ativ'); }
+        if(a === 'gaveta'){ fechaPop(); return app.classList.add('is-gaveta'); }
+        if(a === 'gaveta-fechar') return app.classList.remove('is-gaveta');
+        if(a.startsWith('g:')){ const g = a.slice(2); app.classList.remove('is-gaveta');
+          if(g === 'cal'){ st.hist = []; return irPag('cal', true); }
+          if(g === 'pend') return irPag('pend');
+          if(g === 'config') return modal('Configurações', 'Servidor: app.mstask.com.br<br>Usuário: carlos.brandao<br>Propriedade: ' + $('.mt-bar b').textContent + '<br>Versão do aplicativo: 3.8.2', [{t: 'OK'}]);
+          if(g === 'enviar') return setTimeout(() => { if(!st.badge) return alerta('Não há dados pendentes de envio.');
+            carregando('Enviando Dados...', 1300, () => { st.badge = 0; badge(); toast('Dados enviados com sucesso!'); if(st.pag === 'pend') desenhaPend(); }); }, 380);
+          if(g === 'receber') return setTimeout(() => carregando('Recebendo dados aguarde...', 1600, () => { const am = new Date(HOJE); am.setDate(am.getDate() + 1); const k = chave(am);
+            if(!D.agenda.some(x => x.d === k && x.ativ === 'SALGA DE COCHO')) D.agenda.push({d: k, resp: 'RAFAEL MOURA', ativ: 'SALGA DE COCHO', tipo: 'Tratos nutricionais', prod: 'SAL PROTEINADO', setor: 'RETIRO SANTA CLARA', ini: '07:30', dur: 2, feita: false, apont: []});
+            desenhaCal(); toast('Dados recebidos com sucesso!'); }), 380);
+          if(g === 'limpar-dados') return setTimeout(() => confirma('Deseja limpar os dados do aplicativo? Os registros não enviados serão perdidos.', () => st.badge ? alerta('Existem ' + st.badge + ' registro(s) pendente(s) de envio. Envie os dados antes de limpar.') : toast('Dados limpos com sucesso!')), 380);
+          if(g === 'sair') return setTimeout(() => confirma('Deseja sair do aplicativo?', () => toast('Sessão encerrada (protótipo).')), 380);
+          return; }
+        if(a === 'sel') return abreSel(b.dataset.alvo);
+        if(a === 'sel-fechar') return $('[data-mt-sel]').classList.remove('is-aberto');
+        if(a === 'escolhe') return escolhe(+b.dataset.i);
+        if(a === 'tira'){ const l = b.closest('[data-mt-lista]').dataset.mtLista, v = b.parentElement.dataset.v;
+          if(l === 'setor-mov'){ st.setMov = st.setMov.filter(x => x !== v); if(st.ori && L[st.ori].s === v){ st.ori = null; setCampo('ori', ''); } if(st.dest && L[st.dest].s === v){ st.dest = null; setCampo('dest', ''); } desenhaLista(l, st.setMov); return calcMov(); }
+          return desenhaLista(l, resps(l).filter(x => x !== v)); }
+        if(a === 'tira-setor'){ const s = b.dataset.s; if(b.dataset.onde === 'trato'){ st.setTrato = st.setTrato.filter(x => x !== s); return desenhaLocs(); }
+          st.setMov = st.setMov.filter(x => x !== s); desenhaLista('setor-mov', st.setMov); if(st.ori && L[st.ori].s === s){ st.ori = null; setCampo('ori', ''); } if(st.dest && L[st.dest].s === s){ st.dest = null; setCampo('dest', ''); } return calcMov(); }
+        if(a === 'aba'){ const pg = b.closest('[data-mt-pag]').dataset.mtPag; if(pg === 'mov' && b.dataset.aba === 'graf') desenhaGraf(); return abaSel(pg, b.dataset.aba); }
+        if(a === 'tile'){ const n = b.dataset.n;
+          if(st.pag === 'trato'){ setCampo('loc-trato', n); $('[data-mt="sel"][data-alvo="prod-trato"]').disabled = false; atualizaBal(); desenhaLocs(); return abaSel('trato', 'trato'); }
+          if(!st.ori || st.ori === n){ if(st.ori === n){ st.ori = null; setCampo('ori', ''); return calcMov(); } if(!L[n].an) return alerta('A localidade ' + n + ' não possui animais para movimentar.'); st.ori = n; setCampo('ori', n); return calcMov(true); }
+          st.dest = n; setCampo('dest', n); calcMov(); return abaSel('mov', 'comum'); }
+        if(a === 'tile-det'){ const l = L[b.dataset.n]; return modal(l.n, 'Setor: ' + l.s + '<br>Animais: ' + l.an + '<br>Lotação: ' + fmt(l.ua, 2) + ' UA/ha', [{t: 'OK'}]); }
+        if(a === 'info-mov') return modal('Movimentar Animais', 'Escolha os setores, a origem e o destino. A taxa de lotação do destino após a movimentação é calculada automaticamente. Na aba Gráfico, toque na localidade de origem e depois na de destino.', [{t: 'OK'}]);
+        if(a === 'peso'){ const v = +b.dataset.v; st.peso = v ? Math.round((st.peso + v) * 100) / 100 : 0; return atualizaBal(); }
+        if(a === 'extra') return b.closest('.mt-rolar').querySelector('.mt-extra').classList.toggle('is-aberto');
+        if(a === 'toast') return toast(b.dataset.msg);
+        if(a === 'salvar-trato') return salvarTrato();
+        if(a === 'salvar-mov') return salvarMov();
+        if(a === 'salvar-manut') return salvarManut();
+        if(a === 'salvar-ativ') return salvarAtiv();
+        if(a === 'limpar') return limpaAtiv();
+        if(a === 'unid'){ st.unid = st.unid === 'HORAS' ? 'MINUTOS' : 'HORAS'; b.textContent = st.unid; $('[data-mt-in="dur"]').placeholder = st.unid === 'HORAS' ? 'Horas' : 'Minutos'; return; }
+        if(a === 'repetir'){ const r = $('[data-mt-rep]'); r.classList.toggle('is-on'); if(r.classList.contains('is-on')) setTimeout(() => $('[data-mt-in="qtd-dias"]').focus(), 50); return; }
+        if(a === 'dias'){ if(!st.dias.length) st.dias = [chave(st.sel)]; desenhaDias(); return $('[data-mt-dias]').classList.add('is-aberto'); }
+        if(a === 'dia-rep'){ const k = b.dataset.k; st.dias = st.dias.includes(k) ? st.dias.filter(x => x !== k) : st.dias.concat(k); b.classList.toggle('is-sel'); $('[data-mt-dias-n]').textContent = st.dias.length; return; }
+        if(a === 'mais-mes'){ if(st.mesesDias < 3){ st.mesesDias++; desenhaDias(); const mm = $('[data-mt-meses]'); mm.scrollTop = mm.scrollHeight; } else toast('Limite de 3 meses por agendamento.'); return; }
+        if(a === 'dias-fechar') return $('[data-mt-dias]').classList.remove('is-aberto');
+        if(a === 'dias-aplicar'){ const q = num(val('qtd-dias')); if(!st.dias.length) return alerta('Selecione pelo menos um dia.');
+          if(q && st.dias.length > q) return confirma('A quantidade de dias selecionados está maior que o estabelecido. Deseja prosseguir?', aplicaDias);
+          return aplicaDias(); }
+        if(a === 'prop'){ return; }
+      });
+      /* lixeiras dos campos fixos: Propriedade e Tipo Movimentação */
+      $$('[data-mt="sel"][data-alvo="prop"], [data-mt="sel"][data-alvo="tipo-mov"]').forEach(bt => bt.addEventListener('click', e => { e.stopPropagation(); setCampo(bt.dataset.alvo, ''); if(bt.dataset.alvo === 'tipo-mov') calcMov(); }, true));
+      $('[data-mt-campo="prop"]').addEventListener('click', e => { e.stopPropagation(); abreSel('prop'); }, true);
+      app.addEventListener('input', e => {
+        if(e.target.matches('[data-mt-filtro]')) desenhaSel(e.target.value);
+        if(e.target.matches('[data-mt-in="qtd-mov"]')) calcMov();
+        if(e.target.matches('[data-mt-in="qtd-dias"]')){ st.dias = []; $('[data-mt-dias-txt]').classList.remove('is-on'); }
+      });
+      badge(); datas(); desenhaCal(); tipoAtiv('');
+    })();
+/* MSTASK:JS:FIM */
     /* ---- Restaura último slide visto ---- */
     let start = 1;
     try{ const saved = parseInt(localStorage.getItem(STORE),10); if(saved) start = clamp(saved); }catch(e){}
