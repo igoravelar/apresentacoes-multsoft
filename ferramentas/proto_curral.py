@@ -32,7 +32,7 @@ LISTAS = {
              'ID Usual: AC202|Sexo: Fêmea|Data nascimento: 10/01/2020|Raça: NELORE|Tipo: Reprodução',
              'ID Usual: AC204|Sexo: Fêmea|Data nascimento: 10/01/2020|Raça: NELORE|Tipo: Reprodução',
              'ID Usual: TT301|Sexo: Fêmea|Data nascimento: 02/01/2019|Raça: NELORE|Tipo: Reprodução'],
- 'fazendas': ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA SANTA LUZIA', 'FAZENDA RIO VERDE', 'FAZENDA TRÊS BARRAS',
+ 'fazendas': ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA TAVARES', 'FAZENDA RIO VERDE', 'FAZENDA TRÊS BARRAS',
               'FAZENDA SÃO BENTO', 'FAZENDA ÁGUA LIMPA', 'FAZENDA PEDRA BRANCA', 'FAZENDA BELA VISTA', 'FAZENDA CAPÃO ALTO'],
 }
 
@@ -40,6 +40,9 @@ LISTAS = {
 EXEC_NOVOS = {'Alteração de Animais': 25, 'Movimentação entre Lote Avaliação': 26, 'Movimentação entre Lote Finalidade': 27,
               'Movimentação entre Lote Alimentar': 28, 'Pesagem': 29, 'Pesagens': 29, 'Apartação': 30, 'Medições': 31,
               'Inventário': 32, 'Advertência': 33, 'Vacinação': 34, 'Parto': 35}
+
+ROTINA_POS_RECEPCAO = ('Pós Recepção', ' &gt; '.join(['Identificação Pós Recepção', 'Alteração de Animais', 'Movimentação entre Lote Avaliação', 'Movimentação entre Lote Finalidade',
+                   'Movimentação entre Lote Alimentar', 'Pesagem', 'Apartação', 'Medições', 'Inventário', 'Advertência', 'Vacinação']))
 
 ROTINA_RECEPCAO = ('Recepção de Animais', ' &gt; '.join(['Alteração de Animais', 'Movimentação entre Lote Avaliação', 'Movimentação entre Lote Finalidade',
                    'Movimentação entre Lote Alimentar', 'Pesagem', 'Apartação', 'Medições', 'Inventário', 'Advertência', 'Vacinação']))

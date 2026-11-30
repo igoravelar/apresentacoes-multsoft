@@ -222,20 +222,20 @@ def tela_desmame(p):
     # 1) Desmame com o diálogo de confirmação aberto (só o SIM funciona)
     dialogo = (f'<div class="{p}-modal is-aberto" data-inicial><div class="{p}-dialogo"><h4>Confirmação</h4><p>Deseja desmamar o animal?</p>'
                f'<div><button type="button" data-acao="ir:2">SIM</button><button type="button" disabled>NÃO</button></div></div></div>')
-    pag1 = app(p, 'FAZENDA SANTA LUZIA', ('execucao', '27/10/2026'), tit(p, 'Desmame', info=False) + obs(p, 'Este evento é obrigatório')
+    pag1 = app(p, 'FAZENDA TAVARES', ('execucao', '27/10/2026'), tit(p, 'Desmame', info=False) + obs(p, 'Este evento é obrigatório')
                + f'<button class="{p}-avancar" type="button" disabled>AVANÇAR</button>',
                lado_([('Situação da mãe', 'Vazia', 'verde'), peso_anim]), modal=dialogo)
     # 2) Pesagem: campo editável + AVANÇAR
     corpo2 = (tit(p, 'Pesagem', info=False) + obs(p, 'Este evento é obrigatório')
               + f'<div class="{p}-campo"><label>Peso <b>*</b></label><div class="{p}-input {p}-input--toque"><input class="{p}-entrada" type="text" inputmode="decimal" value="" placeholder="Digite" aria-label="Peso" data-peso data-sugestao="215"><button class="{p}-toque" type="button" data-acao="tocar-peso" aria-label="Informar peso"></button></div></div>'
               + f'<button class="{p}-avancar" type="button" data-acao="ir:3">AVANÇAR</button>')
-    pag2 = app(p, 'FAZENDA SANTA LUZIA', ('execucao', '27/10/2026'), corpo2, lado_([('Situação da mãe', 'Vazia', 'verde'), ('Peso', 'Não Identificado', 'amarela')]))
+    pag2 = app(p, 'FAZENDA TAVARES', ('execucao', '27/10/2026'), corpo2, lado_([('Situação da mãe', 'Vazia', 'verde'), ('Peso', 'Não Identificado', 'amarela')]))
     # 3) Resumo da rotina: PRÓXIMO ANIMAL volta ao início com outro animal
     corpo3 = (tit(p, 'Resumo da rotina', info=False)
               + f'<ul class="{p}-res"><li>{ICO["ok-circulo"]}Pesagem</li><li class="{p}-res--sub">{ICO["check"]}Peso: <span data-peso-resumo>215</span> KG</li><li>{ICO["ok-circulo"]}Desmame</li></ul>'
               + f'<button class="{p}-avancar {p}-avancar--largo" type="button" data-acao="ir:1" data-proximo>PRÓXIMO ANIMAL</button>')
     acoes = f'<span class="{p}-subacoes"><button type="button" disabled>{ICO["desfazer"]} Desfazer</button></span>'
-    pag3 = app(p, 'FAZENDA SANTA LUZIA', ('simples', 'Resumo', acoes), corpo3, lado_([peso_box], lapis=False, situacao=False))
+    pag3 = app(p, 'FAZENDA TAVARES', ('simples', 'Resumo', acoes), corpo3, lado_([peso_box], lapis=False, situacao=False))
     dados = '<script type="application/json" data-animais>' + ANIMAIS_JSON + '</script>'
     return (dados + f'<div class="{p}-pag is-ativa" data-pag="1">{bloqueia(pag1)}</div><div class="{p}-pag" data-pag="2">{bloqueia(pag2)}</div>'
             f'<div class="{p}-pag" data-pag="3">{bloqueia(pag3)}</div>')
@@ -310,7 +310,7 @@ def tela_diagnostico(p):
     dialogo = (f'<div class="{p}-modal is-aberto" data-inicial><div class="{p}-dialogo"><h4>Confirmação</h4>'
                f'<p>Fêmea Gestante com diagnóstico Positivo na data {v("dgdata")}. Deseja fazer um novo diagnóstico?</p>'
                f'<div><button type="button" data-acao="fechar">SIM</button><button type="button" disabled>NÃO</button></div></div></div>')
-    html = app(p, 'FAZENDA SANTA LUZIA', ('execucao', '27/10/2026'), corpo, lado_html, modal=dialogo)
+    html = app(p, 'FAZENDA TAVARES', ('execucao', '27/10/2026'), corpo, lado_html, modal=dialogo)
     dados = '<script type="application/json" data-animais>' + __import__('json').dumps(ANIMAIS_DIAGNOSTICO, ensure_ascii=False) + '</script>'
     return dados + html.replace(f'<button class="{p}-volta" type="button"', f'<button class="{p}-volta" type="button" disabled')
 
@@ -361,7 +361,7 @@ def tela_sexagem(p):
              + seg(p, 'Resultado', ['Fêmea', 'Macho', 'Dúvida'], 0, True)
              + campo(p, 'Responsável', 'MULTSOFT COM. ASS. MICRO')
              + f'<button class="{p}-avancar" type="button" data-acao="ir:1" data-proximo>AVANÇAR</button>')
-    html = app(p, 'FAZENDA SANTA LUZIA', ('execucao', '27/10/2026'), corpo, lado_html)
+    html = app(p, 'FAZENDA TAVARES', ('execucao', '27/10/2026'), corpo, lado_html)
     dados = '<script type="application/json" data-animais>' + __import__('json').dumps(ANIMAIS_SEXAGEM, ensure_ascii=False) + '</script>'
     return dados + html.replace(f'<button class="{p}-volta" type="button"', f'<button class="{p}-volta" type="button" disabled')
 
@@ -374,7 +374,7 @@ def tela_inventario(p):
     corpo = (tit(p, 'Inventário', info=False) + obs(p, 'Este evento é obrigatório')
              + campo(p, 'Responsável', 'MULTSOFT COM. ASS. MICRO', True, True)
              + f'<button class="{p}-avancar" type="button" disabled>AVANÇAR</button>')
-    html = app(p, 'FAZENDA SANTA LUZIA', ('execucao', '27/10/2026'), corpo, lado_html)
+    html = app(p, 'FAZENDA TAVARES', ('execucao', '27/10/2026'), corpo, lado_html)
     html = html.replace(f'<button class="{p}-bt" type="button"', f'<button class="{p}-bt" type="button" disabled')
     return html.replace(f'<button class="{p}-volta" type="button"', f'<button class="{p}-volta" type="button" disabled')
 
@@ -388,7 +388,7 @@ def tela_identificacao(p):
              + f'<div class="{p}-campo {p}-ident"><label>Identificação eletrônica <b>*</b></label><div class="{p}-input {p}-input--off" data-ident="982 000000727780"><span></span></div></div>'
              + f'<p class="{p}-nota {p}-nota--erro">Bastão desconectado.<br><button type="button" data-acao="reconectar"><u>Clique aqui para reconectar</u></button></p>'
              + f'<button class="{p}-avancar" type="button" disabled>AVANÇAR</button>')
-    html = app(p, 'FAZENDA SANTA LUZIA', ('execucao', '27/10/2026'), corpo, lado_html)
+    html = app(p, 'FAZENDA TAVARES', ('execucao', '27/10/2026'), corpo, lado_html)
     return html.replace(f'<button class="{p}-volta" type="button"', f'<button class="{p}-volta" type="button" disabled')
 
 def cena_identificacao(p):
@@ -398,7 +398,7 @@ def cena_identificacao(p):
             f'          <i class="{p}-onda"></i>\n'
             f'        </div>\n')
 
-FAZENDAS = ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA SANTA LUZIA', 'FAZENDA RIO VERDE', 'FAZENDA TRÊS BARRAS']
+FAZENDAS = ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA TAVARES', 'FAZENDA RIO VERDE', 'FAZENDA TRÊS BARRAS']
 ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais &gt; Identificação Eletrônica &gt; Movimentação entre Pastos &gt; Pesagens &gt; Vacinação'),
            ('Inventário, Pesagem e Vacinação', 'Inventário &gt; Pesagem &gt; Vacinação e Vermífugos'),
            ('Inseminação Artificial', 'Conferência de Lotes &gt; Inseminação &gt; Score Corpóreo'),
@@ -409,10 +409,15 @@ ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais 
            ('DG Final com Apartação', 'Diagnóstico de Gestação &gt; Apartação &gt; Movimentação entre Localidades'),
            ('Pesagem com Desmame', 'Pesagem &gt; Desmame'),
            ('Venda de Animais', 'Venda de Animais')]
+# Fazenda Tavares: somente as rotinas pedidas (Pós Recepção do vídeo MBCURRAL1; D0 = início do protocolo de IATF)
+ROTINAS_TAVARES = [PC.ROTINA_RECEPCAO, PC.ROTINA_POS_RECEPCAO, ('D0', 'Aplicação Protocolo IATF &gt; Inserção no Lote de IATF &gt; Score Corpóreo'),
+                   ROTINAS[4], ROTINAS[5], ROTINAS[2]]
+
+LISTA_TAV = ' data-lista="tavares"'
 
 def tela_prototipo(p):
     """Protótipo do App MB Curral: escolha da fazenda -> rotinas salvas (deslize lateral entre as telas)."""
-    faz = ''.join(f'<button class="{p}-faz" type="button" data-acao="nav:2" data-nome="{f}"{" data-vazia" if f == "FAZENDA GADO MANSO" else ""}><span>{f}</span>{ICO["play"]}</button>' for f in FAZENDAS)
+    faz = ''.join(f'<button class="{p}-faz" type="button" data-acao="nav:2" data-nome="{f}"{" data-vazia" if f == "FAZENDA GADO MANSO" else ""}{LISTA_TAV if f == "FAZENDA TAVARES" else ""}><span>{f}</span>{ICO["play"]}</button>' for f in FAZENDAS)
     corpo1 = (f'<p class="{p}-pergunta">Qual fazenda você irá atender?</p>'
               f'<div class="{p}-busca"><input type="text" placeholder="Digite o nome da fazenda" aria-label="Buscar fazenda" data-filtro autocomplete="off">{ICO["lupa"]}'
               f'<button class="{p}-toque" type="button" data-acao="focar" aria-label="Buscar fazenda"></button></div>'
@@ -420,10 +425,11 @@ def tela_prototipo(p):
               f'<div class="{p}-marca-agua">MULT<span>SOFT</span></div>')
     pag1 = app(p, '', ('simples', 'Fazendas', ''), corpo1, attrs=' data-proto', gaveta=True, vaca='nav:3')
     play = lambda n: ' data-acao="rotina-executar"'
-    rots = ''.join(f'<div class="{p}-rot"><div class="{p}-rot__cab"><span>{n}</span><button class="{p}-rot__ic" type="button" data-acao="rotina-editar" aria-label="Editar">{ICO["editar"]}</button>'
-                   f'<button class="{p}-rot__ic" type="button"{play(n)} aria-label="Executar">{ICO["play"]}</button></div><div class="{p}-rot__cad">{c}</div></div>' for n, c in ROTINAS)
+    rot_html = lambda L: ''.join(f'<div class="{p}-rot"><div class="{p}-rot__cab"><span>{n}</span><button class="{p}-rot__ic" type="button" data-acao="rotina-editar" aria-label="Editar">{ICO["editar"]}</button>'
+                   f'<button class="{p}-rot__ic" type="button"{play(n)} aria-label="Executar">{ICO["play"]}</button></div><div class="{p}-rot__cad">{c}</div></div>' for n, c in L)
+    rots = rot_html(ROTINAS)
     caixa = ('<svg viewBox="0 0 120 100" fill="currentColor"><path d="M60 48 30 34l-26 8 28 16zM60 48l30-14 26 8-28 16zM32 20l28 12 28-12-28-10zM30 60v30l28 10V74zM90 60v30L62 100V74z"/></svg>')
-    corpo2 = (f'<p class="{p}-pergunta" data-rotinas-rotulo>Rotinas Salvas:</p><div data-rotinas="padrao">{rots}</div><div data-rotinas="vazia" style="display:none"></div>'
+    corpo2 = (f'<p class="{p}-pergunta" data-rotinas-rotulo>Rotinas Salvas:</p><div data-rotinas="padrao">{rots}</div><div data-rotinas="vazia" style="display:none"></div><div data-rotinas="tavares" style="display:none">{rot_html(ROTINAS_TAVARES)}</div>'
               f'<div class="{p}-vazio-rot" data-rotinas-vazio style="display:none"><p>Não existe rotina de manejo para esta fazenda.</p>{caixa}<button class="{p}-criar" type="button" data-acao="rotina-nova">Criar rotina</button></div>'
               f'<div style="height:12cqh;flex:0 0 auto"></div>')
     fab = f'<button class="{p}-fab" type="button" data-acao="rotina-nova" aria-label="Nova rotina">{ICO["maisb"]}</button>'
@@ -605,7 +611,7 @@ LOTES_IATF = {
                          ('LOTE 33 PRIMÍPARAS', '19/02/26', 36, 36, 36, '39%'), ('LOTE 31 NOVILHAS', '10/02/26', 49, 42, 42, '100%')],
  'FAZENDA GADO MANSO': [('LOTE 22 NOVILHAS', '08/03/26', 44, 44, 40, '61%'), ('LOTE 21 MULTÍPARAS', '01/03/26', 62, 58, 58, '55%'), ('LOTE 19 PRIMÍPARAS', '20/02/26', 28, 28, 28, '46%'),
                         ('LOTE 18 NOVILHAS', '12/02/26', 51, 47, 47, '72%')],
- 'FAZENDA SANTA LUZIA': [('LOTE 12 NOVILHAS', '14/03/26', 35, 35, 0, '0%'), ('LOTE 11 MULTÍPARAS', '03/03/26', 70, 66, 66, '58%'), ('LOTE 09 PRIMÍPARAS', '18/02/26', 40, 40, 40, '52%')],
+ 'FAZENDA TAVARES': [('LOTE 12 NOVILHAS', '14/03/26', 35, 35, 0, '0%'), ('LOTE 11 MULTÍPARAS', '03/03/26', 70, 66, 66, '58%'), ('LOTE 09 PRIMÍPARAS', '18/02/26', 40, 40, 40, '52%')],
  'FAZENDA RIO VERDE': [('LOTE 07 NOVILHAS', '09/03/26', 48, 48, 44, '63%'), ('LOTE 06 PRIMÍPARAS', '27/02/26', 33, 31, 31, '42%'), ('LOTE 05 MULTÍPARAS', '16/02/26', 80, 77, 77, '66%'),
                        ('LOTE 04 NOVILHAS', '06/02/26', 29, 29, 29, '79%')],
  'FAZENDA TRÊS BARRAS': [('LOTE 03 NOVILHAS', '11/03/26', 25, 25, 20, '45%'), ('LOTE 02 PRIMÍPARAS', '24/02/26', 41, 41, 41, '49%')],

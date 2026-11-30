@@ -1015,10 +1015,10 @@ def js(p='tb'):
       const fechaPopups = () => sec.querySelectorAll('.{p}-popup.is-aberto').forEach(x => x.classList.remove('is-aberto'));
       sec.addEventListener('click', e => {{ if(!e.target.closest('.{p}-popup, [data-acao^="popup:"]')) fechaPopups(); }});
       /* rotinas salvas por fazenda: a fazenda marcada como vazia começa sem rotinas e mostra o estado vazio */
-      const listaRotinas = () => tela.querySelector('[data-rotinas="' + (tela.dataset.vazia === '1' ? 'vazia' : 'padrao') + '"]');
+      const listaRotinas = () => tela.querySelector('[data-rotinas="' + (tela.dataset.lista || 'padrao') + '"]');
       const atualizaListaRotinas = () => {{
-        const vazia = tela.dataset.vazia === '1';
-        tela.querySelectorAll('[data-rotinas]').forEach(c => c.style.display = ((c.dataset.rotinas === 'vazia') === vazia) ? '' : 'none');
+        const lista = tela.dataset.lista || 'padrao';
+        tela.querySelectorAll('[data-rotinas]').forEach(c => c.style.display = c.dataset.rotinas === lista ? '' : 'none');
         const tem = !!listaRotinas().querySelector('.{p}-rot');
         tela.querySelectorAll('[data-rotinas-vazio]').forEach(x => x.style.display = tem ? 'none' : '');
         tela.querySelectorAll('[data-rotinas-rotulo], .{p}-fab').forEach(x => x.style.display = tem ? '' : 'none');
@@ -1072,7 +1072,7 @@ def js(p='tb'):
         if(volta){{ if(!dest) dest = hist.pop() || '1'; else if(hist.length && hist[hist.length-1] === dest) hist.pop(); }}
         else if(atual && atual.dataset.pag !== dest) hist.push(atual.dataset.pag);
         const prox = tela.querySelector('.{p}-pag[data-pag="' + dest + '"]');
-        if(nome){{ tela.querySelectorAll('[data-fazenda-nome]').forEach(x => x.textContent = nome); tela.dataset.vazia = vazia ? '1' : ''; atualizaListaRotinas(); }}
+        if(nome){{ tela.querySelectorAll('[data-fazenda-nome]').forEach(x => x.textContent = nome); tela.dataset.lista = vazia || 'padrao'; atualizaListaRotinas(); }}
         if(!prox || prox === atual || tela.dataset.animando) return;
         tela.dataset.animando = '1'; mostraTexto(prox); fechaPopups();
         if(dest === '14') montaResumo();
@@ -1195,7 +1195,7 @@ def js(p='tb'):
           const pp = sec.querySelector('.{p}-popup[data-popup="' + acao.slice(6) + '"]'); if(pp) pp.classList.toggle('is-aberto'); return;
         }}
         if(acao && (acao.startsWith('nav:') || acao.startsWith('nav-volta:'))){{   // troca de tela com deslize lateral
-          irPara(acao.split(':')[1], acao.startsWith('nav-volta:'), b.dataset.nome, b.hasAttribute('data-vazia')); return;
+          irPara(acao.split(':')[1], acao.startsWith('nav-volta:'), b.dataset.nome, b.dataset.lista || (b.hasAttribute('data-vazia') ? 'vazia' : 'padrao')); return;
         }}
         if(acao && acao.startsWith('ir:')){{   // troca de página dentro do tablet
           const dest = acao.slice(3);
