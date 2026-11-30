@@ -8,7 +8,7 @@ ABAS = [('reprodutivo', 'Reprodutivo', 'Dashboards da reprodução'), ('producao
         ('administrativo', 'Administrativo', 'Financeiro e custos'), ('auditoria', 'Auditoria', 'Conferências e registros')]
 
 ICONES = {
- 'reprodutivo': '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
+ 'reprodutivo': '<path d="M16.2 8.6H7.4c-2.6 0-4.4 1.6-4.4 4.1 0 3.4 3 5.6 7.4 5.6 3.8 0 6.6-1.6 7.3-4.6"/><path d="M16.2 8.6l1.9-2.4h2.3l1.6 2.6-1.1 2.3h-2.4l-.8 1.6M3.2 11.6 1.8 15"/><path d="M6.6 16.9V21M15.4 15.9V21"/><circle cx="10.4" cy="13.4" r="2" stroke-dasharray="2 1.4"/>',
  'producao': '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
  'confinamento': '<path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-6h8v6M3 13h18"/>',
  'sisbov': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>',
