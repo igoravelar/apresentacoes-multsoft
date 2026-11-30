@@ -70,7 +70,7 @@ def html_web(n=125, sub=10):
               <button type="button" class="wb-sino" data-wb="sino" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg><em>12</em></button>
               <button type="button" data-wb="busca">Busca de Animais</button><button type="button" data-wb="user">MultSoft ▾</button></header>
             <nav class="wb-abas">{abas}<span class="wb-escopo"><button type="button" class="is-ativa" data-wb-escopo="esta">{casa}Desta<br>Fazenda</button><button type="button" data-wb-escopo="todas">{glob}Todas as<br>Fazendas</button></span></nav>
-            <div class="wb-migalha"><button type="button" data-wb="dash">Dashboard</button><span>&gt;</span><span data-wb-mig></span><button type="button" class="wb-ajudalink" data-wb="ajuda" data-aj="estacao">? Ajuda</button></div>
+            <div class="wb-migalha"><button type="button" data-wb="dash">Dashboard</button><span>&gt;</span><span data-wb-mig></span><span class="wb-migx" data-wb-migx></span><button type="button" class="wb-ajudalink" data-wb="ajuda" data-aj="estacao">? Ajuda</button></div>
             <div class="wb-corpo" data-wb-corpo></div>
             <div class="wb-menu"><nav></nav><section></section></div>
             <div class="wb-drop" data-wb-drop="user"><button type="button" data-wb="toast" data-msg="Abrindo Perfil">Perfil</button><button type="button" data-wb="toast" data-msg="Idioma: Português (Brasil)">Idioma <span>▸</span></button><hr><button type="button" data-wb="toast" data-msg="Sair desabilitado no protótipo">Sair</button></div>
@@ -78,6 +78,11 @@ def html_web(n=125, sub=10):
             <div class="wb-modal" data-wb-modal></div>
             <aside class="wb-ajuda" data-wb-ajuda><header>? Ajuda<button type="button" data-wb="fajuda" aria-label="Fechar">×</button></header><div class="wb-ajc"></div></aside>
             <div class="wb-toast" data-wb-toast></div>
+            <div class="wb-load" data-wb-load><i></i></div>
+            <div class="wb-pdf" data-wb-pdf><div class="wb-pdf-bar"><span class="wb-pdf-ic">PDF</span><b>Resumo_Estacao_Monta.pdf</b><span class="wb-pdf-pgs"><span data-pdf-pg>1</span> / 6</span>
+              <span class="wb-pdf-zm"><button type="button" data-wb="pdf-z" data-d="-0.1" aria-label="Diminuir zoom">−</button><span data-pdf-z>100%</span><button type="button" data-wb="pdf-z" data-d="0.1" aria-label="Aumentar zoom">+</button></span>
+              <span class="wb-pdf-acoes"><button type="button" data-wb="toast" data-msg="Download do relatório (PDF) iniciado" aria-label="Baixar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v9l3-3 1.4 1.4L12 15.8 6.6 10.4 8 9l3 3zM4 18h16v3H4z"/></svg></button><button type="button" data-wb="toast" data-msg="Enviando o relatório para a impressora" aria-label="Imprimir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v5H6zM4 9h16a2 2 0 0 1 2 2v6h-4v4H6v-4H2v-6a2 2 0 0 1 2-2zm4 7v3h8v-3z"/></svg></button><button type="button" class="wb-pdf-x" data-wb="pdf-x" aria-label="Fechar relatório">×</button></span></div>
+              <div class="wb-pdf-area"><div class="wb-pdf-pags"></div></div></div>
           </div>
         </div>
         <div class="wb-nav">

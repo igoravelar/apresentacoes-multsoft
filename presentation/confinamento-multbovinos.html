@@ -1172,6 +1172,103 @@
   .wb-apil--cinza{background:#555;}
   .wb-tab--aret td:first-child{color:#4f7445;}
   .wb-tab--aret td:first-child .wb-lk{color:#4f7445;text-decoration:none;}
+  /* ---- páginas Estação Monta (lotes) e lote IATF ---- */
+  .wb-grade2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45cqw 1.5cqw;align-items:stretch;}
+  .wb-box--full{grid-column:1 / -1;}
+  .wb-box--mc h4{text-transform:none;font-size:1.2cqw;color:#4f6f46;}
+  .wb-lote .wb-box h4,.wb-emp .wb-box--mc h4{text-transform:none;}
+  .wb-elrolar{max-height:15.5cqw;overflow:auto;scrollbar-width:thin;}
+  .wb-elrolar--b{max-height:17cqw;}
+  .wb-elrolar thead{position:sticky;top:0;z-index:1;}
+  .wb-tab--elotes td{padding-top:.42cqw;padding-bottom:.42cqw;border-bottom:1px solid #ececec;white-space:nowrap;}
+  .wb-tab--elotes td:first-child{text-align:left;padding-left:.6cqw;}
+  .wb-tab--elotes th.wb-th-lote{text-align:center;}
+  .wb-lgraf{border:0;background:transparent;color:#4aa152;cursor:pointer;padding:0;display:inline-flex;}
+  .wb-lgraf svg{width:1.05cqw;height:1.05cqw;}
+  .wb-sort{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0 .15cqw;}
+  .wb-tab--atouro thead th{background:#4f6f46;font-weight:400;}
+  .wb-tab--atouro td{border-right:1px solid #e8e8e8;}
+  .wb-cleg{display:flex;justify-content:flex-end;gap:2cqw;font-size:.85cqw;color:#333;margin:-1.4cqw 1cqw .2cqw 0;}
+  .wb-cleg i{display:inline-block;width:.6cqw;height:.6cqw;border-radius:50%;background:#2fc94a;margin-right:.4cqw;vertical-align:.05cqw;}
+  .wb-cleg i.is-esc{background:#0b3b12;}
+  .wb-leg--combo i{width:.9cqw;height:.75cqw;margin-right:.35cqw;}
+  .wb-leg--combo i.is-b1{background:linear-gradient(90deg,#2fc94a 0 28%,transparent 28% 36%,#2fc94a 36% 64%,transparent 64% 72%,#2fc94a 72%);}
+  .wb-leg--combo i.is-b2{background:linear-gradient(90deg,#0b3b12 0 28%,transparent 28% 36%,#0b3b12 36% 64%,transparent 64% 72%,#0b3b12 72%);}
+  .wb-leg--combo i.is-ln{height:.5cqw;background:radial-gradient(circle,#fff 30%,#35c15a 32% 48%,transparent 50%),linear-gradient(#35c15a,#35c15a) 0 50%/100% 2px no-repeat;}
+  .wb-leg--combo i.is-tr{opacity:.7;}
+  .wb-migx{flex:1;display:flex;align-items:center;gap:1.2cqw;height:100%;}
+  .wb-migx:empty{display:none;}
+  .wb-migesp{flex:1;}
+  .wb-migalha .wb-migbt{display:flex;align-items:center;gap:.4cqw;font-size:.85cqw;color:#333;}
+  .wb-migbt svg{width:1cqw;height:1cqw;}
+  .wb-mmed{margin:0 auto;font-weight:700;color:#222;font-size:.85cqw;border-bottom:1px dashed #222;}
+  .wb-lmodo{display:flex;height:100%;}
+  .wb-migalha .wb-lmodo button{height:100%;padding:0 .8cqw;font-size:.82cqw;color:#333;border-bottom:.18cqw solid transparent;}
+  .wb-migalha .wb-lmodo button.is-ativo{border-bottom-color:#4f6f46;}
+  .wb-migalha .wb-migic{display:flex;align-items:center;color:#333;font-weight:700;font-size:.9cqw;padding:0 .25cqw;}
+  .wb-migic svg{width:.95cqw;height:.95cqw;}
+  .wb-migic.is-girando svg{animation:wbgira .5s linear;}
+  .wb-pop--drill2{min-width:13cqw;padding:.6cqw .9cqw;}
+  .wb-pop--drill2 div{flex-direction:column;align-items:stretch;gap:.3cqw;padding:.3cqw 0;}
+  .wb-pop--drill2 b{min-width:0;}
+  .wb-pop--dtab{min-width:24cqw;padding:0;overflow:hidden;}
+  .wb-pop--dtab table{width:100%;}
+  .wb-pop--dtab td{padding:.25cqw .4cqw;}
+  .wb-pop--dtab .wb-c{min-width:3.6cqw;}
+
+  .wb-migalha [data-wb-mig]{display:flex;align-items:center;gap:.6cqw;}
+  /* ---- carregamento e visualizador do relatório (PDF) ---- */
+  .wb-load{position:absolute;inset:0;z-index:45;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;}
+  .wb-load.is-on{display:flex;}
+  .wb-load i{width:2.6cqw;height:2.6cqw;border-radius:50%;border:.32cqw solid rgba(255,255,255,.35);border-top-color:#fff;animation:wbgira .8s linear infinite;}
+  .wb-pdf{position:absolute;inset:0;z-index:50;background:rgba(40,40,40,.55);display:none;flex-direction:column;--z:1;}
+  .wb-pdf.is-aberto{display:flex;animation:wbPdf .25s ease;}
+  @keyframes wbPdf{from{opacity:0;}to{opacity:1;}}
+  .wb-pdf-bar{flex:0 0 auto;height:2.8cqw;background:#323639;color:#f1f1f1;display:flex;align-items:center;gap:1.2cqw;padding:0 1cqw;font:.8cqw Roboto,Arial,sans-serif;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.4);}
+  .wb-pdf-bar b{font-weight:400;}
+  .wb-pdf-ic{background:#e2382d;color:#fff;font-weight:700;font-size:.6cqw;padding:.2cqw .35cqw;border-radius:.15cqw;}
+  .wb-pdf-pgs{margin-left:auto;background:#191b1c;padding:.25cqw .7cqw;border-radius:.2cqw;}
+  .wb-pdf-zm{display:flex;align-items:center;gap:.5cqw;}
+  .wb-pdf-bar button{border:0;background:transparent;color:#f1f1f1;cursor:pointer;font-size:1cqw;line-height:1;padding:.2cqw .35cqw;border-radius:50%;display:flex;}
+  .wb-pdf-bar button:hover{background:#4a4f52;}
+  .wb-pdf-bar button svg{width:1.05cqw;height:1.05cqw;}
+  .wb-pdf-acoes{margin-left:auto;display:flex;align-items:center;gap:.6cqw;}
+  .wb-pdf-bar .wb-pdf-x{width:1.9cqw;height:1.9cqw;font-size:1.5cqw;align-items:center;justify-content:center;background:#e2382d;margin-left:.6cqw;}
+  .wb-pdf-bar .wb-pdf-x:hover{background:#c22b21;}
+  .wb-pdf-area{flex:1;min-height:0;overflow:auto;padding:1.4cqw 0 3cqw;background:#525659;scrollbar-width:thin;}
+  .wb-pdf-pags{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;}
+  .wb-rel-pg{width:calc(48cqw * var(--z));min-height:calc(67.9cqw * var(--z));background:#fff;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.45);padding:calc(2.2cqw * var(--z)) calc(2.4cqw * var(--z)) calc(3.2cqw * var(--z));position:relative;
+    font-family:Arial,Helvetica,sans-serif;font-size:calc(.52cqw * var(--z));color:#222;}
+  .wb-rel-pg *{font-family:Arial,Helvetica,sans-serif;}
+  .wb-rel-cab{display:flex;justify-content:space-between;align-items:flex-start;}
+  .wb-rel-cab > div:first-child{flex:1;text-align:center;padding-left:8em;}
+  .wb-rel-cab h3{margin:0;font-size:1.75em;font-weight:400;}
+  .wb-rel-cab p{margin:.3em 0 0;font-size:1.25em;}
+  .wb-rel-logo{display:flex;align-items:center;gap:.3em;font-size:1.6em;font-weight:700;color:#2e7d32;letter-spacing:.02em;}
+  .wb-rel-logo b{color:#7bb53c;}
+  .wb-rel-logo svg{width:1.4em;height:1.4em;}
+  .wb-rel-prop{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #999;padding-bottom:.4em;margin:1.4em 0 .9em;}
+  .wb-rel-prop small{display:block;font-size:.95em;color:#555;}
+  .wb-rel-prop b{font-size:1.05em;}
+  .wb-rel-prop i{font-size:.85em;text-align:right;}
+  .wb-rel-faixa{display:flex;justify-content:space-between;background:#cfe8c3;border:1px solid #9ccc85;color:#2f6a1f;font-weight:700;font-size:1.45em;padding:.35em .6em;margin-bottom:.4em;}
+  .wb-rel-sub{margin:1.1em 0 .35em;text-align:center;color:#3c8a2c;font-size:1.1em;font-weight:700;}
+  .wb-rel-tab{width:100%;border-collapse:collapse;font-size:.92em;}
+  .wb-rel-tab th{background:#f1f5ee;color:#333;font-weight:700;padding:.45em .3em;border-bottom:1px solid #b9d7aa;text-align:center;}
+  .wb-rel-tab thead tr:first-child th[colspan]{background:#e3efdc;}
+  .wb-rel-tab thead tr:first-child th.is-vz{background:transparent;border:0;}
+  .wb-rel-tab td{padding:.42em .3em;text-align:center;border-bottom:1px solid #eee;}
+  .wb-rel-tab td:first-child,.wb-rel-tab th:first-child{text-align:left;}
+  .wb-rel-tab tr.is-tot td{background:#eaf3e5;font-weight:700;}
+  .wb-rel-filtros{margin-top:2em;border:1px solid #cfe2c6;padding:.6em 1em;}
+  .wb-rel-filtros h5,.wb-rel-leg h5{margin:0 0 .5em;color:#3c8a2c;font-size:1.25em;}
+  .wb-rel-filtros p{margin:.2em 0;}
+  .wb-rel-leg h6{margin:1.2em 0 .4em;font-size:1.05em;color:#2f6a1f;}
+  .wb-rel-leg p{margin:.35em 0;line-height:1.45;}
+  .wb-rel-rod{position:absolute;left:calc(2.4cqw * var(--z));right:calc(2.4cqw * var(--z));bottom:calc(1.1cqw * var(--z));display:flex;justify-content:space-between;font-size:.85em;color:#666;border-top:1px solid #ddd;padding-top:.4em;}
+  .wb-tab--p60 thead th{background:#4f6f46;font-weight:400;border-left:1px solid #6b8a61;}
+  .wb-tab--p60 td + td{border-left:1px solid #cfdcc9;}
+  .wb-p60 h5{text-transform:none;}
 
 /* WEB-MB:CSS:FIM */
 /* MSTASK:CSS:INICIO */
@@ -3011,7 +3108,7 @@
               <button type="button" class="wb-sino" data-wb="sino" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg><em>12</em></button>
               <button type="button" data-wb="busca">Busca de Animais</button><button type="button" data-wb="user">MultSoft ▾</button></header>
             <nav class="wb-abas"><button class="wb-aba" type="button" data-wb-aba="reprodutivo">Reprodutivo</button><button class="wb-aba" type="button" data-wb-aba="producao">Produção</button><button class="wb-aba" type="button" data-wb-aba="confinamento">Confinamento</button><button class="wb-aba" type="button" data-wb-aba="sisbov">SISBOV</button><button class="wb-aba" type="button" data-wb-aba="zoossanitario">Zoossanitário</button><button class="wb-aba" type="button" data-wb-aba="insumos">Insumos</button><button class="wb-aba" type="button" data-wb-aba="administrativo">Administrativo</button><button class="wb-aba" type="button" data-wb-aba="auditoria">Auditoria</button><span class="wb-escopo"><button type="button" class="is-ativa" data-wb-escopo="esta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>Desta<br>Fazenda</button><button type="button" data-wb-escopo="todas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Todas as<br>Fazendas</button></span></nav>
-            <div class="wb-migalha"><button type="button" data-wb="dash">Dashboard</button><span>&gt;</span><span data-wb-mig></span><button type="button" class="wb-ajudalink" data-wb="ajuda" data-aj="estacao">? Ajuda</button></div>
+            <div class="wb-migalha"><button type="button" data-wb="dash">Dashboard</button><span>&gt;</span><span data-wb-mig></span><span class="wb-migx" data-wb-migx></span><button type="button" class="wb-ajudalink" data-wb="ajuda" data-aj="estacao">? Ajuda</button></div>
             <div class="wb-corpo" data-wb-corpo></div>
             <div class="wb-menu"><nav></nav><section></section></div>
             <div class="wb-drop" data-wb-drop="user"><button type="button" data-wb="toast" data-msg="Abrindo Perfil">Perfil</button><button type="button" data-wb="toast" data-msg="Idioma: Português (Brasil)">Idioma <span>▸</span></button><hr><button type="button" data-wb="toast" data-msg="Sair desabilitado no protótipo">Sair</button></div>
@@ -3019,6 +3116,11 @@
             <div class="wb-modal" data-wb-modal></div>
             <aside class="wb-ajuda" data-wb-ajuda><header>? Ajuda<button type="button" data-wb="fajuda" aria-label="Fechar">×</button></header><div class="wb-ajc"></div></aside>
             <div class="wb-toast" data-wb-toast></div>
+            <div class="wb-load" data-wb-load><i></i></div>
+            <div class="wb-pdf" data-wb-pdf><div class="wb-pdf-bar"><span class="wb-pdf-ic">PDF</span><b>Resumo_Estacao_Monta.pdf</b><span class="wb-pdf-pgs"><span data-pdf-pg>1</span> / 6</span>
+              <span class="wb-pdf-zm"><button type="button" data-wb="pdf-z" data-d="-0.1" aria-label="Diminuir zoom">−</button><span data-pdf-z>100%</span><button type="button" data-wb="pdf-z" data-d="0.1" aria-label="Aumentar zoom">+</button></span>
+              <span class="wb-pdf-acoes"><button type="button" data-wb="toast" data-msg="Download do relatório (PDF) iniciado" aria-label="Baixar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v9l3-3 1.4 1.4L12 15.8 6.6 10.4 8 9l3 3zM4 18h16v3H4z"/></svg></button><button type="button" data-wb="toast" data-msg="Enviando o relatório para a impressora" aria-label="Imprimir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v5H6zM4 9h16a2 2 0 0 1 2 2v6h-4v4H6v-4H2v-6a2 2 0 0 1 2-2zm4 7v3h8v-3z"/></svg></button><button type="button" class="wb-pdf-x" data-wb="pdf-x" aria-label="Fechar relatório">×</button></span></div>
+              <div class="wb-pdf-area"><div class="wb-pdf-pags"></div></div></div>
           </div>
         </div>
         <div class="wb-nav">
@@ -4354,6 +4456,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       };
       const I = k => '<button type="button" class="wb-i" data-wb="ajuda" data-aj="' + (k || '') + '" aria-label="Ajuda">i</button>';
       const n0 = v => String(Math.round(v));
+      const num0 = v => parseFloat(String(v).replace(',', '.')) || 0;
       const nm = v => Math.round(v).toLocaleString('pt-BR');
       const p2 = v => v.toFixed(2);
       const pc = v => v.toFixed(2).replace('.', ',');
@@ -4389,7 +4492,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         const fem = r(412), ins = r(468), pren = r(301), diag = Math.max(1, Math.round(pren / .8575));
         return {k, fem, ins, pren, diag, tx: 100 * pren / Math.max(1, Math.round(fem * .9998 - r(37) + 0)), conc: 100 * pren / Math.max(1, ins), semres: r(37), perdas: r(9)}; };
       const bxResumo = () => { const d = D(), k = d.k, em = EMS[st.em];
-        const L = [['Fêmeas Inseminadas', 'femeas', 1, nm(6480 * k).replace(/\./g, ''), d.fem], ['Nº de Inseminações', 'insem', 0, n0(7520 * k), d.ins], ['Fêmeas Prenhez', 'prenhez', 1, n0(5930 * k), d.pren],
+        const L = [['Fêmeas Inseminadas', 'femeas', 1, nm(6480 * k).replace(/\./g, ''), d.fem], ['Nº de Inseminações', 'insem', 0, n0(7520 * k), d.ins], ['Fêmeas Prenhez', 'femprenhez', 1, n0(5930 * k), d.pren],
           ['Taxa de Prenhez', 'taxaprenhez', 1, '85%', p2(Math.min(99.9, 100 * d.pren / Math.max(1, d.fem - d.semres))) + '%'], ['Taxa de Concepção IA Média', 'concepcao', 0, '45%', p2(Math.min(99.9, d.conc + 6)) + '%'],
           ['Sem Resultados', 'semres', 0, '', d.semres], ['Perdas Gestacionais', 'perdas', 0, '10%', d.perdas]];
         return box('resumo', '', 'Estação Monta', em.per, '16 d', ['ref', 'fil', 'men'],
@@ -4406,7 +4509,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           + '<text x="8" y="107" font-size="10.5" fill="#333">0%</text><text x="176" y="107" font-size="10.5" fill="#333">100%</text>'
           + '<polygon points="' + (cx + 3 * Math.sin(ang)) + ',' + (cy + 3 * Math.cos(ang)) + ' ' + (cx - 3 * Math.sin(ang)) + ',' + (cy - 3 * Math.cos(ang)) + ' ' + px + ',' + py + '" fill="#1f5f55"/><circle cx="' + cx + '" cy="' + cy + '" r="3.2" fill="#4bf9dd" stroke="#1f5f55" stroke-width="1.5"/>'
           + '<text x="100" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#222">' + p2(100 * p) + ' %</text></svg>';
-        return box('aptas', '', 'Aptas', '', '1253 d', ['ref', 'fil', 'zoom'], g + '<div class="wb-aptas"><div>' + lk('Inseminadas', 'femeas', 0, ins) + '<b>' + nm(ins) + '</b></div><div>' + lk('A Inseminar', 'ainseminar', 0, ains) + '<b>' + nm(ains) + '</b></div><div>Total de Aptas<b>' + nm(tot) + '</b></div></div>'); };
+        return box('aptas', '', 'Aptas', '', '1253 d', ['ref', 'fil', 'zoom'], g + '<div class="wb-aptas"><div>' + lk('Inseminadas', 'aptinsem', 0, ins) + '<b>' + nm(ins) + '</b></div><div>' + lk('A Inseminar', 'ainseminar', 0, ains) + '<b>' + nm(ains) + '</b></div><div>Total de Aptas<b>' + nm(tot) + '</b></div></div>'); };
       const bxDias = () => { const k = K() * RF('dias'); const G = [['Fêmeas Descanso', 'descanso', 37, 812, 'Nº de Fêmeas Descanso'], ['Descanso > 40 dias', 'descanso40', 8, 2604, 'Nº de Fêmeas Descanso > 40 dias'], ['Dg > 30 dias', 'dg30', 3, 1098, 'Nº de Diagnósticos > 30 dias']];
         return box('dias', '', 'Dias Perdidos', '', '1253 d', ['ref'], '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead></table><div class="wb-dias">'
           + G.map(g => '<div class="wb-g">' + lk(g[0], g[1], 0, Math.round(g[3] * k)) + '</div><div class="wb-s">Média de Dias Perdidos por Vacas</div>' + c(g[2]) + '<div class="wb-s">' + g[4] + '</div>' + c(Math.round(g[3] * k), 'v')).join('') + '</div>'); };
@@ -4416,8 +4519,8 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         const td = (v, d, seta, txt) => '<td>' + lk(txt != null ? txt : v, d, seta, v) + '</td>';
         const row = (r, nome, tot) => { const tx = r[3] ? p2(100 * r[4] / r[3]) : '0.00', ci = r[8] ? p2(100 * r[10] / r[8]) : '0.00', gt = r[0] ? p2(100 * r[11] / r[0]) : '0.00';
           if(tot) return '<tr class="wb-total"><td>TOTAL</td><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td>' + tx + '</td><td>' + r[5] + '</td><td>' + r[6] + '</td><td>' + r[7] + '</td><td>' + r[8] + '</td><td>' + r[9] + ' (' + (r[11] ? p2(100 * r[9] / r[11]).replace(/\.?0+$/, '') : 0) + '%)</td><td>' + r[10] + ' (' + ci + ')</td><td>' + r[11] + ' (' + gt + ')</td><td>' + r[12] + '</td></tr>';
-          return '<tr><td>' + nome + '</td>' + td(r[0], 'insem', 1) + td(r[1], 'perdas') + td(r[2], 'semres') + td(r[3], 'diag', 1) + td(r[4], 'prenhez', 1) + '<td>' + tx + '</td>' + td(r[5], 'descarte', 1) + td(r[6], 'perdas', 1)
-            + td(r[7], 'semres') + td(r[8], 'diag', 1) + td(r[9], 'perdasdg', 1, r[9] + ' (' + (r[11] ? (100 * r[9] / r[11]).toFixed(0) : 0) + '%)') + td(r[10], 'conceppop', 1, r[10] + ' (' + ci + ')') + td(r[11], 'prenhez', 1, r[11] + ' (' + gt + ')') + td(r[12], 'perdas', 1) + '</tr>'; };
+          return '<tr><td>' + nome + '</td>' + td(r[0], 'insem', 1) + td(r[1], 'perdas') + td(r[2], 'semres') + td(r[3], 'diagini', 1) + td(r[4], 'gestini', 1) + '<td>' + tx + '</td>' + td(r[5], 'descarte', 1) + td(r[6], 'perdas', 1)
+            + td(r[7], 'semres') + td(r[8], 'diag', 1) + td(r[9], 'perdasdg', 1, r[9] + ' (' + (r[11] ? (100 * r[9] / r[11]).toFixed(0) : 0) + '%)') + td(r[10], 'conceppop', 1, r[10] + ' (' + ci + ')') + td(r[11], 'prenhez', 1, r[11] + ' (' + gt + ')') + td(r[12], 'perdasfim', 1) + '</tr>'; };
         return box('ia', 'wb-box--2', 'Estação Monta', em.per, '16 d', ['ref', 'fil', 'zoom'],
           '<table class="wb-tab wb-tab--grade"><thead><tr><th rowspan="2" style="text-align:center">Serviços<br>' + I('servicos') + '</th><th rowspan="2">Insem ' + I('insem') + '</th><th rowspan="2">Perdas<br>' + I('perdas') + '</th><th colspan="6">DG Inicial ' + I('dgini') + '</th><th colspan="5">DG Final<br><span style="font-weight:400">' + em.dgf + '</span> ' + I('dgfim') + '</th><th rowspan="2">Perdas<br>Final ' + I('perdas') + '</th></tr>'
           + '<tr class="wb-sub2"><th>S/DG</th><th>Diag</th><th>Gest</th><th>Tx Concep</th><th>Descarte</th><th>Perdas</th><th>S/DG</th><th>Diag</th><th>Perdas</th><th>Concep IA</th><th>Gest Total</th></tr></thead><tbody>'
@@ -4465,7 +4568,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         + '<label>Layout ' + I('layout') + '</label><div class="wb-radios" data-grupo="layout"><button type="button" class="is-sel" data-wb="radio"><i></i>Sem o Lote IA</button><button type="button" data-wb="radio"><i></i>Com o Lote IA</button><button type="button" data-wb="radio"><i></i>Somente o Lote IA</button></div>'
         + '<label style="display:flex;align-items:center;gap:.5cqw;margin-top:1cqw"><input type="checkbox" checked style="accent-color:#2e7d32;width:.8cqw;height:.8cqw"> Exibir legendas ' + I('legendas') + '</label><hr style="border:0;border-top:1px solid #e6e6e6;margin:1cqw 0">'
         + '<label>Formato do envio do relatório ' + I('formato') + '</label><div class="wb-radios"><button type="button" class="is-sel"><i></i>Arquivo PDF</button></div>'
-        + '<button type="button" class="wb-gerar" data-wb="toast" data-msg="Relatório «Resumo Estação de Monta» enviado para processamento (PDF)">Gerar Relatório</button></div>';
+        + '<button type="button" class="wb-gerar" data-wb="gerarrel">Gerar Relatório</button></div>';
       const graf = (titulo, series, cats, cores, alto) => { const W = 900, H = alto || 210, mx = Math.max(1, ...series.flatMap(s => s.v)), gw = (W - 70) / cats.length, bw = Math.min(30, (gw - 16) / series.length);
         let s = '<svg class="wb-graf" viewBox="0 0 ' + W + ' ' + (H + 34) + '">';
         for(let g = 0; g <= 4; g++){ const y = 12 + (H - 24) * g / 4; s += '<line x1="50" x2="' + (W - 10) + '" y1="' + y + '" y2="' + y + '" stroke="#e6e6e6"/><text x="44" y="' + (y + 3) + '" font-size="12" text-anchor="end" fill="#666">' + Math.round(mx * (1 - g / 4)) + '</text>'; }
@@ -4814,18 +4917,170 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         const apos = ret(['Novil', 'Solt', 'Parid'], [['Mortes', [r(4), 0, 0]], ['Descarte (Estoque)', z(3)], ['Descarte/Venda', [r(31), r(6), r(1)]], ['Venda Matrizes', [r(92), 0, 0]], ['Transf. Prop', z(3)], ['Outras Saídas', z(3)]]);
         return '<div class="wb-grade wb-aptpg">' + box('aptpg', '', 'Fêmeas Aptas', 'Período de Partos: 01/2025 Até 12/2025 ' + I('aptpg:periodo'), '642 d', ['ref', 'fil'], fem, 'aptpg:db')
           + box('aptant', '', 'Aptas Retiradas Antes da IA', '', '642 d', [], antes, 'aptpg:antes') + box('aptdep', '', 'Aptas Retiradas Após a IA', '', '642 d', [], apos, 'aptpg:apos') + '</div>'; };
+      /* ---------------- páginas Estação Monta (lupa do grid) e lote IATF (gráficos) ---------------- */
+      const ICLOTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m4 16 5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg>';
+      /* lote: [nome, fêmeas insem, insem, perdas, DGi S/DG, DGi diag, DGi prenhe, DGi perdas, DGf S/DG, DGf diag, DGf perdas, prenhe IA, prenhe rep, prenhe desc, perdas final] */
+      const LOTES_EM = [['FP-03', 86, 109, 0, 0, 109, 66, 1, 4, 0, 0, 65, 0, 0, 0], ['FP-05', 46, 65, 0, 0, 65, 39, 2, 0, 0, 0, 37, 0, 0, 0], ['FP-07', 61, 87, 0, 0, 87, 48, 5, 10, 0, 0, 43, 0, 0, 0],
+        ['FP-16', 67, 146, 30, 0, 116, 35, 2, 0, 0, 0, 33, 0, 0, 0], ['FP-23', 33, 33, 0, 0, 33, 13, 0, 0, 0, 0, 13, 0, 0, 0], ['FP-24', 44, 62, 0, 0, 62, 40, 0, 2, 0, 0, 40, 0, 0, 0],
+        ['FP-28', 56, 88, 0, 0, 88, 35, 0, 2, 0, 0, 35, 0, 0, 0], ['FP-29', 181, 351, 57, 0, 294, 111, 8, 1, 0, 0, 103, 0, 0, 0], ['FP-30', 53, 86, 16, 0, 70, 27, 1, 0, 0, 0, 26, 0, 0, 0],
+        ['FP-34', 120, 200, 45, 0, 155, 57, 1, 0, 0, 0, 56, 0, 0, 0]];
+      /* touro: [id usual, IAs, IAs sem DG, fêmeas prenhas] — soma 1229 IAs */
+      const TOUROS_EM = [['BOA VISTA 1201', 2, 0, 2], ['SERRA ALTA 0870', 2, 0, 2], ['MONTE ALEGRE 0788', 5, 3, 2], ['RIO CLARO 0932', 1, 0, 1], ['VALE VERDE 1145', 15, 0, 9], ['PEDRA BRANCA 0611', 30, 7, 13],
+        ['SÃO BENTO 0457', 16, 0, 9], ['CAPÃO ALTO 1320', 18, 0, 10], ['ÁGUA LIMPA 0219', 412, 95, 173], ['BELA VISTA 0884', 320, 72, 128], ['SANTA FÉ 1007', 218, 60, 89], ['PRIMAVERA 0563', 190, 45, 60]];
+      const INSEM_EM = [['MARCOS VIANA', 256, 256, 126], ['NÃO IDENTIFICADO', 970, 822, 326], ['JOSÉ RIBEIRO', 3, 3, 1]];
+      st.lote = 'FP-03'; st.lmodo = 'conc'; st.lsort = {c: 'nome', d: 1}; st.tsort = 1;
+      const lotesK = () => { const k = K() * RF('elotes'); return LOTES_EM.map(l => [l[0], ...l.slice(1).map(x => Math.round(x * k))]); };
+      /* gráfico combinado: barras Inseminação/Prenhez, linha de % e média tracejada */
+      const grafCombo = o => { const W = 900, H = o.alt || 290, L = 64, R = W - 64, T = 26, B = H - (o.rot ? 100 : 52), n = o.cats.length, cw = (R - L) / n;
+        const ymax = nice(Math.max(1, ...o.a) * 1.18), y = v => B - (B - T) * v / ymax, yp = p => B - (B - T) * p / 100, bw = Math.min(54, cw * .34);
+        const ylab = o.pren ? 'Fêmeas Inseminadas' : 'Inseminações', plab = o.pren ? '% Prenhez' : '% Concepção';
+        let s = '<svg class="wb-graf2" viewBox="0 0 ' + W + ' ' + H + '">';
+        for(let g = 0; g <= 4; g++){ const yy = T + (B - T) * g / 4; s += '<line x1="' + L + '" x2="' + R + '" y1="' + yy + '" y2="' + yy + '" stroke="#d7dbd7" stroke-dasharray="2 3"/>'
+          + '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" font-size="13" text-anchor="end" fill="#444">' + Math.round(ymax * (1 - g / 4)) + '</text><text x="' + (R + 8) + '" y="' + (yy + 4) + '" font-size="13" fill="#444">' + (100 - g * 25) + '%</text>'; }
+        s += '<line x1="' + L + '" x2="' + R + '" y1="' + yp(o.media) + '" y2="' + yp(o.media) + '" stroke="#35c15a" stroke-width="1.6" stroke-dasharray="7 5"/>';
+        const imax = o.a.indexOf(Math.max(...o.a)), pts = [];
+        o.cats.forEach((c, i) => { const cx = L + cw * (i + .5), a = o.a[i], b = o.b[i], p = a ? 100 * b / a : 0; pts.push([cx, yp(p)]);
+          s += '<rect x="' + (cx - bw) + '" y="' + y(a) + '" width="' + bw + '" height="' + (B - y(a)) + '" fill="#2fc94a"/><rect x="' + cx + '" y="' + y(b) + '" width="' + bw + '" height="' + (B - y(b)) + '" fill="#0b3b12"/>';
+          s += i === imax ? '<rect x="' + (cx - bw / 2 - 15) + '" y="' + (y(a) + 6) + '" width="30" height="20" rx="3" fill="#fff"/><text x="' + (cx - bw / 2) + '" y="' + (y(a) + 21) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#222">' + a + '</text>'
+            : '<text x="' + (cx - bw / 2) + '" y="' + (y(a) - 6) + '" font-size="13" text-anchor="middle" fill="#333">' + a + '</text>';
+          s += '<text x="' + (cx + bw / 2) + '" y="' + (y(b) - 6) + '" font-size="13" text-anchor="middle" fill="#333">' + b + '</text>';
+          s += o.rot ? '<text transform="translate(' + (cx + 4) + ',' + (B + 12) + ') rotate(-55)" font-size="12.5" text-anchor="end" fill="#444">' + (c.length > 14 ? c.slice(0, 13) + '…' : c) + '</text>'
+            : '<text x="' + cx + '" y="' + (B + 18) + '" font-size="13" text-anchor="middle" fill="#444">' + (c.length > 18 ? c.slice(0, 17) + '…' : c) + '</text>'; });
+        s += '<polyline points="' + pts.map(p => p.join(',')).join(' ') + '" fill="none" stroke="#35c15a" stroke-width="2"/>' + pts.map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#fff" stroke="#35c15a" stroke-width="2"/>').join('');
+        o.cats.forEach((c, i) => { const cx = L + cw * (i + .5), a = o.a[i], b = o.b[i], dg = o.dg ? o.dg[i] : a, p = dg ? 100 * b / dg : 0;
+          const tip = '<b>' + c + '</b><br>' + (o.pren ? 'Fêmeas Inseminadas: ' + a + '<br>Fêmeas c/ DG: ' + dg + '<br>Fêmeas Prenhas: ' + b + '<br>Tx Prenhez: ' + p2(p) : 'Número IA: ' + a + '<br>IAs c/ DG: ' + dg + '<br>Fêmeas Prenhas: ' + b + '<br>Tx Concepção: ' + p2(p));
+          s += '<rect class="wb-tg"' + tipA(tip, 'claro') + ' x="' + (cx - cw / 2) + '" y="' + T + '" width="' + cw + '" height="' + (B - T) + '" fill="#000" fill-opacity="0"/>'; });
+        s += '<text transform="translate(18,' + ((T + B) / 2) + ') rotate(-90)" font-size="13" font-weight="700" text-anchor="middle" fill="#333">' + ylab + '</text>'
+          + '<text transform="translate(' + (W - 12) + ',' + ((T + B) / 2) + ') rotate(90)" font-size="13" font-weight="700" text-anchor="middle" fill="#333">' + plab + '</text>'
+          + (o.eixo ? '<text x="' + ((L + R) / 2) + '" y="' + (H - 6) + '" font-size="13.5" font-weight="700" text-anchor="middle" fill="#333">' + o.eixo + '</text>' : '') + '</svg>';
+        return (o.topo || '') + s + '<div class="wb-leg wb-leg--combo"><span><i class="is-b1"></i>Inseminação</span><span><i class="is-b2"></i>Prenhez</span><span><i class="is-ln"></i>' + plab + '</span><span><i class="is-ln is-tr"></i>Média Tx de ' + (o.pren ? 'Prenhez' : 'Concepção') + '</span></div>'; };
+      const cleg = (q, p, pren) => '<div class="wb-cleg"><span><i></i>Qtdade de IA: ' + q + '</span>' + (p != null ? '<span><i class="is-esc"></i>% ' + (pren ? 'Prenhez' : 'Concepção') + ': ' + p2(p) + '</span>' : '') + '</div>';
+      /* página Dashboard › Estação Monta */
+      const pgEstMonta = () => { const em = EMS[st.em], L = lotesK(), S = st.lsort;
+        const val = l => S.c === 'tx' ? (l[5] ? l[6] / l[5] : 0) : S.c === 'total' ? l[11] + l[12] + l[13] : l[0];
+        L.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * S.d);
+        const seta = c => '<button type="button" class="wb-sort" data-wb="lsort" data-c="' + c + '">' + (S.c === c ? (S.d > 0 ? '▲' : '▼') : '⇅') + '</button>';
+        const lc = (v, d, s2, txt) => '<td>' + lk(txt != null ? txt : v, d, s2, v) + '</td>', pc2 = (v, t) => v + ' (' + p2(t ? 100 * v / t : 0) + ')';
+        const linhas = L.map(l => { const tot = l[11] + l[12] + l[13];
+          return '<tr><td>' + l[0] + '</td><td><button type="button" class="wb-lgraf" data-wb="lote" data-l="' + l[0] + '" title="Gráficos do lote ' + l[0] + '">' + ICLOTE + '</button></td>' + lc(l[1], 'femeas') + lc(l[2], 'l_insem', 1) + lc(l[3], 'perdas')
+            + lc(l[4], 'semres') + lc(l[5], 'l_diag', 1) + lc(l[6], 'l_prenhe', 1) + '<td>' + p2(l[5] ? 100 * l[6] / l[5] : 0) + '</td>' + lc(l[7], 'l_perdas', 1)
+            + lc(l[8], 'semres') + lc(l[9], 'l_diagf', 1) + lc(l[10], 'l_perdas', 1) + lc(l[11], 'l_prenheia', 1, pc2(l[11], l[2])) + lc(l[12], 'prenhez', 0, pc2(l[12], l[2])) + lc(l[13], 'prenhez', 0, pc2(l[13], l[2])) + lc(tot, 'prenhez', 0, pc2(tot, l[2]))
+            + lc(l[14], 'l_perdasf', 1) + '</tr>'; }).join('');
+        const tab = '<div class="wb-elrolar"><table class="wb-tab wb-tab--grade wb-tab--elotes"><thead><tr><th rowspan="2" colspan="2" class="wb-th-lote">Lote IATF ' + seta('nome') + '</th><th rowspan="2">Fêmeas Insem ' + I('elotes:femins') + '</th><th rowspan="2">Insem ' + I('elotes:insem') + '</th><th rowspan="2">Perdas ' + I('elotes:perdas') + '</th>'
+          + '<th colspan="5">Diagnóstico Inicial ' + I('elotes:dgini') + '</th><th colspan="7">Diagnóstico Final ' + em.dgf + ' ' + I('elotes:dgfim') + '</th><th rowspan="2">Perdas Final ' + I('elotes:perdasf') + '</th></tr>'
+          + '<tr class="wb-sub2"><th>S/DG</th><th>Diag</th><th>Prenhe</th><th>Tx Concep ' + seta('tx') + '</th><th>Perdas</th><th>S/DG</th><th>Diag</th><th>Perdas</th><th>Prenhe IA</th><th>Prenhe Rep</th><th>Prenhe Desc</th><th>Prenhe Total ' + seta('total') + '</th></tr></thead><tbody>' + linhas + '</tbody></table></div>';
+        const k = K() * RF('atouro'), TR = TOUROS_EM.map(t => { const ias = Math.round(t[1] * k), sdg = Math.round(t[2] * k), pr = Math.min(ias - sdg, Math.round(t[3] * k)); return [t[0], ias, sdg, ias - sdg, pr, ias - sdg ? 100 * pr / (ias - sdg) : 0]; })
+          .sort((a, b) => (b[5] - a[5] || b[1] - a[1]) * st.tsort);
+        const totIA = TR.reduce((a, t) => a + t[1], 0), totDG = TR.reduce((a, t) => a + t[3], 0), totPr = TR.reduce((a, t) => a + t[4], 0), med = totDG ? 100 * totPr / totDG : 0;
+        const touro = '<div class="wb-elrolar wb-elrolar--b"><table class="wb-tab wb-tab--linhas wb-tab--atouro"><thead><tr><th><button type="button" class="wb-sort" data-wb="tsort">' + (st.tsort > 0 ? '▼' : '▲') + '</button></th><th>Id Usual</th><th>% Concep</th><th>Nº IA\'S</th><th>Nº IA\'S S/ DG</th><th>IAS c/ DG</th><th>Fêmeas Prenhas</th><th>Crias Vivas</th></tr></thead><tbody>'
+          + TR.map((t, i) => '<tr><td>' + (i + 1) + '</td><td>' + t[0] + '</td><td>' + p2(t[5]).replace('.', ',') + '%</td><td>' + t[1] + '</td><td>' + t[2] + '</td><td>' + t[3] + '</td><td>' + t[4] + '</td><td>0</td></tr>').join('') + '</tbody></table></div>';
+        const ki = K() * RF('ainsem'), IN = INSEM_EM.map(t => [t[0], Math.round(t[1] * ki), Math.round(t[2] * ki), Math.round(t[3] * ki)]);
+        const insem = '<table class="wb-tab wb-tab--linhas wb-tab--atouro"><thead><tr><th>▼</th><th>Inseminador</th><th>% Concep</th><th>Nº IAS</th><th>IAS c/ DG</th><th>Fêmeas Prenhas</th></tr></thead><tbody>'
+          + IN.map((t, i) => '<tr><td>' + (i + 1) + '</td><td>' + t[0] + '</td><td>' + p2(t[2] ? 100 * t[3] / t[2] : 0) + '%</td><td>' + lk(t[1], 'insem', 0, t[1]) + '</td><td>' + t[2] + '</td><td>' + lk(t[3], 'prenhez', 0, t[3]) + '</td></tr>').join('') + '</tbody></table>';
+        const TT = TR.slice().sort((a, b) => b[5] - a[5]);
+        const gT = grafCombo({cats: TT.map(t => t[0]), a: TT.map(t => t[1]), b: TT.map(t => t[4]), dg: TT.map(t => t[3]), media: med, rot: 1, alt: 330, topo: cleg(totIA, med)});
+        const iT = IN.reduce((a, t) => a + t[1], 0), iDG = IN.reduce((a, t) => a + t[2], 0), iPr = IN.reduce((a, t) => a + t[3], 0);
+        const gI = grafCombo({cats: IN.map(t => t[0]), a: IN.map(t => t[1]), b: IN.map(t => t[3]), dg: IN.map(t => t[2]), media: iDG ? 100 * iPr / iDG : 0, rot: 1, alt: 330, topo: cleg(iT, iDG ? 100 * iPr / iDG : 0)});
+        const ano = s => s.replace(/^EM /, '').split('/');
+        return '<div class="wb-grade2 wb-emp">' + box('elotes', 'wb-box--full', 'Resultados por Lotes ' + ano(st.em).map((a, i) => (i ? '03/' : '10/') + a).join(' - '), em.per, '409 d', ['ref'], tab, 'elotes:db')
+          + box('atouro', 'wb-box--mc', 'Análise Touro', '', '398 d', ['ref', 'men', 'zoom'], touro, 'atouro:db') + box('txtouro', 'wb-box--mc', 'Tx. Prenhez por Touro', '', '398 d', ['ref'], gT, 'txtouro:db')
+          + box('ainsem', '', 'Análise Inseminador', '', '398 d', ['ref', 'men'], insem, 'ainsem:db') + box('txinsem', 'wb-box--mc', 'Tx. Prenhez por Inseminador', '', '398 d', ['ref'], gI, 'txinsem:db') + '</div>'; };
+      /* página do lote IATF (Dashboard › Estação Monta › Fp-03) */
+      const LCATS = [['ordem', 'Ordem', ['Novilha', 'Primípara', 'Secundípara'], [.22, .70, .08], [.38, .68, .44]], ['iatf', 'IATF', ['1º IA', '2º IA'], [.79, .21], [.58, .65]],
+        ['touro', 'Touro', TOUROS_EM.slice(0, 10).map(t => t[0]), [.05, .01, .01, .01, .01, .53, .05, .05, .05, .23], [1, 1, 1, 1, 1, .62, .6, .6, .6, .5]], ['insem', 'Inseminador', ['MARCOS VIANA', 'NÃO IDENTIFICADO'], [.61, .39], [.65, .51]],
+        ['score', 'Score', ['2,75', '3,00', '3,50', '>4,00', 'SEM SCORE'], [.01, .5, .08, .02, .39], [1, .64, .62, 1, .51]], ['ovar', 'Avaliação Ovariana', ['CORPO LÚTEO', 'FOLÍCULO', 'ANESTRO', 'CISTO', 'SEM AVALIAÇÃO'], [.6, .37, .01, .01, .01], [.66, .55, 0, 0, 0]],
+        ['prot', 'Protocolo', ['E.M. 25/26 (VACAS C/ CL)', 'E.M. 25/26 (NOVILHAS)', 'PROTOCOLO 3 MANEJOS', 'RESSINCRONIZAÇÃO'], [.6, .38, .01, .01], [.66, .54, 0, 0]], ['mes', 'Mês da IATF', ['11/2025', '12/2025'], [.61, .39], [.65, .51]],
+        ['rtouro', 'Raça do Touro', ['NELORE'], [1], [.6]], ['rmatriz', 'Raça da Matriz', ['NELORE'], [1], [.6]]];
+      const loteDados = () => { const l = lotesK().find(x => x[0] === st.lote) || lotesK()[0], f = st.fil.lote || {}, r = semente(st.lote + (st.atu.lote || '') + (f.cat || '')), pren = st.lmodo === 'pren';
+        const base = pren ? Math.max(1, Math.round(l[1] * (f.cat && f.cat !== 'Todas' ? .4 : 1))) : Math.max(1, Math.round(l[2] * (f.cat && f.cat !== 'Todas' ? .4 : 1)));
+        return {l, pren, G: LCATS.map(([k, t, cats, sh, rt], gi) => { let resto = base; const a = cats.map((_, i) => { if(i === cats.length - 1) return Math.max(0, resto); const v = Math.round(base * sh[i]); resto -= v; return v; });
+          const b = a.map((x, i) => Math.min(x, Math.round(x * Math.min(1, rt[i] * (pren ? 1.22 : 1) * (.93 + .14 * r(gi * 10 + i)))))); return {k, t, cats, a, b}; })}; };
+      const pgLote = () => { const {l, pren, G} = loteDados(), ta = G[0].a.reduce((x, y) => x + y, 0), tb = G[0].b.reduce((x, y) => x + y, 0), med = ta ? 100 * tb / ta : 0; st._lmed = med;
+        return '<div class="wb-grade2 wb-lote">' + G.map((g, i) => box('lc' + g.k, 'wb-box--mc', 'Tx. ' + (pren ? 'Prenhez' : 'Concepção') + ' por ' + g.t, '', '', [],
+          grafCombo({cats: g.cats, a: g.a, b: g.b, media: med, pren, eixo: g.t, rot: g.cats.length > 3 || g.cats.some(c => c.length > 12), alt: g.cats.length > 3 ? 330 : 290, topo: i === 0 ? cleg(ta, null) : ''}), 'lote:' + g.k)).join('') + '</div>'; };
+      const migExtra = () => st.pag === 'estmonta' ? '<span class="wb-migesp"></span><button type="button" class="wb-migbt" data-wb="toast" data-msg="Abrindo Análise Avançada da Estação de Monta">' + ICLOTE + ' Análise Avançada</button>'
+        : st.pag === 'lote' ? '<span class="wb-mmed">Média Tx de ' + (st.lmodo === 'pren' ? 'Prenhez' : 'Concepção') + ': ' + p2(st._lmed || 0) + '</span><nav class="wb-lmodo"><button type="button" data-wb="lmodo" data-m="conc"' + (st.lmodo === 'conc' ? ' class="is-ativo"' : '') + '>✱ Taxa de Concepção</button><button type="button" data-wb="lmodo" data-m="pren"' + (st.lmodo === 'pren' ? ' class="is-ativo"' : '') + '>⚲ Taxa de Prenhez</button></nav>'
+          + '<button type="button" class="wb-migic" data-wb="lref" title="Atualizar">' + IC.ref + '</button><button type="button" class="wb-migic" data-wb="fil" data-box="lote" title="Filtro">' + IC.fil + '</button><button type="button" class="wb-migic" data-wb="ajuda" data-aj="lote:db" title="Ajuda">?</button>' : '';
+      const migTexto = () => st.pag === 'lote' ? '<button type="button" data-wb="pagina" data-pg="estmonta">Estação Monta</button><span>&gt;</span>' + st.lote.charAt(0) + st.lote.slice(1).toLowerCase() : MIG[st.pag];
+      const abreTouros = () => { const k = K() * RF('atouro'), TR = TOUROS_EM.map(t => { const ias = Math.round(t[1] * k), sdg = Math.round(t[2] * k), pr = Math.min(ias - sdg, Math.round(t[3] * k)); return [t[0], ias, sdg, ias - sdg, pr]; }).sort((a, b) => b[1] - a[1]);
+        modal('wb-dlg--medio', '<header>Análise Touro<button type="button" class="wb-exp" data-wb="toast" data-msg="Arquivo Excel gerado">' + IC.dl + ' Exportar Excel</button><button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><table class="wb-tab wb-tab--lista"><thead><tr><th>#</th><th>Id Usual</th><th>Raça</th><th>% Concep</th><th>Nº IA\'S</th><th>Nº IA\'S S/ DG</th><th>IAS c/ DG</th><th>Fêmeas Prenhas</th><th>Crias Vivas</th></tr></thead><tbody>'
+          + TR.map((t, i) => '<tr><td>' + (i + 1) + '</td><td>' + t[0] + '</td><td>NELORE</td><td>' + p2(t[3] ? 100 * t[4] / t[3] : 0) + '%</td><td>' + t[1] + '</td><td>' + t[2] + '</td><td>' + t[3] + '</td><td>' + t[4] + '</td><td>0</td></tr>').join('') + '</tbody></table><p class="wb-pag-n">' + TR.length + ' registros</p></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>'); };
+      /* ---------------- relatório Resumo da Estação de Monta (visualizador de PDF sobre o MB Web) ---------------- */
+      const RT = (titulo, cab, linhas, tot, grupos) => '<h5 class="wb-rel-sub">' + titulo + '</h5><table class="wb-rel-tab">' + (grupos ? '<thead><tr>' + grupos.map(g => '<th colspan="' + g[1] + '"' + (g[0] ? '' : ' class="is-vz"') + '>' + g[0] + '</th>').join('') + '</tr>' : '<thead>')
+        + '<tr>' + cab.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + linhas.map(l => '<tr>' + l.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('')
+        + (tot ? '<tr class="is-tot">' + tot.map(v => '<td>' + v + '</td>').join('') + '</tr>' : '') + '</tbody></table>';
+      const relPag = (n, faixa, corpo, per) => '<div class="wb-rel-pg"><div class="wb-rel-cab"><div><h3>Resumo da Estação de Monta</h3><p>' + per + '</p></div><div class="wb-rel-logo">' + VACA_SVG + 'MULT<b>BOVINOS</b></div></div>'
+        + '<div class="wb-rel-prop"><div><small>Propriedade</small><b>' + FAZ[st.faz].n + '</b></div><i>Para filtros adicionais,<br>veja o final do relatório.</i></div>'
+        + (faixa ? '<div class="wb-rel-faixa"><span>' + faixa[0] + '</span><span>' + (faixa[1] || '') + '</span></div>' : '') + corpo
+        + '<div class="wb-rel-rod"><span>' + n + ' / 6</span><span>Relatório gerado em ' + REL_DATA + '</span></div></div>';
+      const VACA_SVG = '<svg viewBox="0 0 24 24" fill="#2e7d32"><path d="M4 4c-1.5 0-2.5 1.2-2.5 2.6S2.6 9 4 9h1.2l1.3 4.5c.4 1.4 1.6 2.3 3 2.3h5c1.4 0 2.6-.9 3-2.3L18.8 9H20c1.4 0 2.5-1 2.5-2.4S21.5 4 20 4h-3l-1 2.5H8L7 4z"/></svg>';
+      let REL_DATA = '';
+      const REL_TOUROS = [['BOA VISTA 1201', 2, 2, 0, 2, 2], ['SERRA ALTA 0870', 2, 2, 0, 2, 2], ['MONTE ALEGRE 0788', 5, 5, 3, 2, 2], ['RIO CLARO 0932', 1, 1, 0, 1, 1], ['VALE VERDE 1145', 13, 15, 0, 15, 9], ['SÃO BENTO 0457', 13, 16, 0, 16, 9],
+        ['CAPÃO ALTO 1320', 78, 118, 24, 94, 40], ['PEDRA BRANCA 0611', 66, 79, 3, 76, 38], ['SANTA FÉ 1007', 27, 34, 6, 28, 12], ['ÁGUA LIMPA 0219', 129, 163, 0, 163, 73], ['BELA VISTA 0884', 30, 30, 7, 23, 13], ['PRIMAVERA 0563', 18, 18, 0, 18, 10],
+        ['TRÊS BARRAS 0350', 227, 279, 2, 277, 122], ['CERRADO 0741', 2, 2, 0, 2, 1], ['LAGOA SECA 0128', 6, 6, 0, 6, 3], ['BOM JARDIM 0962', 2, 2, 0, 2, 1], ['PORTO ALEGRE 1188', 41, 48, 9, 39, 18], ['SOL NASCENTE 0405', 8, 8, 4, 4, 2],
+        ['CACHOEIRA 0699', 2, 2, 0, 2, 1], ['MORRO AZUL 0817', 63, 82, 1, 81, 29], ['SERRA DOURADA 0273', 75, 110, 29, 81, 25], ['ESTRELA 1056', 56, 80, 14, 66, 19], ['VARGEM GRANDE 0534', 26, 26, 3, 23, 8], ['CAMPO BELO 4121', 33, 33, 24, 9, 3],
+        ['BURITI 0318', 3, 4, 0, 4, 1], ['JATOBÁ 0776', 14, 15, 4, 11, 3], ['IPÊ ROXO 0642', 31, 43, 10, 33, 6], ['ARAÇÁ 0187', 1, 1, 0, 1, 0], ['PEQUI 0905', 5, 5, 5, 0, 0]];
+      const relTx = (l, cols) => { const [f, i, s, d, p] = l; return [f, i, s, d, p, d ? pc(100 * p / d) : '0,00', pc(f ? 100 * p / (cols ? cols : f) : 0)]; };
+      const relHtml = () => { const em = EMS[st.em], per = 'Período ' + em.per.replace(/^De /, '').replace(' até ', ' a '), m = (s => s.toLocaleString('pt-BR'));
+        const TOT = ['TOTAL', '729', '1.229', '148', '1.081', '453', '41,91', '63,27'];
+        const p1 = RT('POR ORDEM', ['ORDEM', 'FÊMEAS', 'INSEM', 'S/DG', 'IA DIAG', 'PRENHES', 'TX. CONCEP', 'FÊMEA DIAG', 'TX. PRENHEZ'], [['Novilha', 512, 925, 100, 717, 264, '36,82', 487, '54,21'], ['Primípara', 146, 204, 0, 204, 124, '60,78', 146, '84,93'], ['Secundípara', 62, 88, 0, 88, 54, '61,36', 62, '87,10'], ['Multípara', 9, 12, 0, 12, 9, '75,00', 9, '100,00']], ['TOTAL', 729, '1.229', 100, '1.021', 451, '44,17', 704, '64,06'])
+          + RT('POR IATF', ['IATF', 'INSEM', 'S/DG', 'IA DIAG', 'PRENHES', 'TX. CONCEP', 'FÊMEA DIAG', 'TX. PRENHEZ'], [['1º IA', 729, 22, 704, 305, '43,32', 704, '43,32'], ['2º IA', 395, 46, 317, 146, '46,06', 317, '46,06'], ['3º IA', 105, 32, 0, 0, '0,00', 0, '0,00']], ['TOTAL', '1.229', 100, '1.021', 451, '44,17', 704, '64,06'])
+          + RT('POR AVALIAÇÃO OVARIANA', ['IATF', 'INSEM', 'VAZIAS', 'C.Lúteo', '%', 'Em Anestro', '%', 'Folículo', '%', 'S/ Avaliação', '%', 'PRENHAS', 'Normal', '%', 'Reabsorv.', '%', 'Gemelar', '%'],
+            [['1º IA', 729, 415, 236, '56,87', 0, '0,00', 72, '17,35', 91, '21,93', 305, 305, '100,00', 0, '0,00', 0, '0,00'], ['2º IA', 395, 171, 0, '0,00', 0, '0,00', 0, '0,00', 171, '100,00', 146, 146, '100,00', 0, '0,00', 0, '0,00'], ['3º IA', 105, 0, 0, '0,00', 0, '0,00', 0, '0,00', 0, '0,00', 0, 0, '0,00', 0, '0,00', 0, '0,00']],
+            ['TOTAL', '1.229', 586, 236, '40,27', 0, '0,00', 72, '12,29', 262, '44,71', 451, 451, '100,00', 0, '0,00', 0, '0,00'], [['', 2], ['VAZIAS', 9], ['PRENHES', 7]]);
+        const CAB = ['FÊMEAS', 'INSEM', 'S/DG', 'DIAG', 'PRENHES', 'TX. CONCEP', 'TX. PRENHEZ'];
+        const p2h = RT('TX. PRENHEZ/CONCEPÇÃO POR ORDEM', ['ORDEM', ...CAB], [['Novilha', 512, 925, 148, 777, 274, '35,26', '54,91'], ['Primípara', 146, 204, 0, 204, 118, '57,84', '80,82'], ['Secundípara', 62, 88, 0, 88, 52, '59,09', '83,87'], ['Multípara', 9, 12, 0, 12, 9, '75,00', '100,00']], TOT)
+          + RT('TX. PRENHEZ/CONCEPÇÃO POR ECC', ['ECC', ...CAB], [['2.5', 1, 1, 0, 1, 0, '0,00', '0,00'], ['2.75', 89, 89, 0, 89, 31, '34,83', '34,83'], ['3', 505, 509, 2, 507, 208, '41,03', '41,35'], ['3.5', 35, 35, 12, 23, 13, '56,52', '56,52'], ['3.75', 1, 1, 0, 1, 1, '100,00', '100,00'], ['4', 2, 2, 0, 2, 0, '0,00', '0,00'], ['4.75', 56, 56, 0, 56, 23, '41,07', '41,07'], ['5', 36, 36, 0, 36, 15, '41,67', '41,67'], ['SEM SCORE', 398, 500, 134, 366, 162, '44,26', '46,15']], TOT)
+          + RT('TX. PRENHEZ/CONCEPÇÃO POR INSEMINADOR', ['INSEMINADOR', ...CAB], [['NÃO INFORMADO', 600, 970, 148, 822, 326, '39,66', '55,54'], ['MARCOS VIANA', 256, 256, 0, 256, 126, '49,22', '49,22'], ['JOSÉ RIBEIRO', 3, 3, 0, 3, 1, '33,33', '33,33']], TOT);
+        const ano = st.em.replace('EM ', '');
+        const p3 = RT('TX. PRENHEZ/CONCEPÇÃO POR PROTOCOLO', ['PROTOCOLO', ...CAB], [['ESTAÇÃO DE MONTA ' + ano + ' (VACAS C/ CL) - GnRH', 94, 96, 0, 96, 58, '60,42', '61,70'], ['ESTAÇÃO DE MONTA ' + ano + ' (VACAS C/ CL)', 109, 109, 0, 109, 66, '60,55', '60,55'], ['SEM PROTOCOLO', 6, 6, 1, 5, 3, '60,00', '60,00'],
+          ['ESTAÇÃO DE MONTA ' + ano + ' (VACAS S/ CL)', 58, 58, 0, 58, 32, '55,17', '55,17'], ['ESTAÇÃO DE MONTA ' + ano + ' (VACAS S/ CL) - GnRH', 59, 68, 0, 68, 32, '47,06', '54,24'], ['ESTAÇÃO DE MONTA ' + ano + ' (NOVILHAS S/ CL) - GnRH', 237, 330, 60, 270, 94, '34,81', '42,34'],
+          ['ESTAÇÃO DE MONTA ' + ano + ' (NOVILHAS C/ CL) - GnRH', 195, 251, 87, 164, 62, '37,80', '39,24'], ['ESTAÇÃO DE MONTA ' + ano + ' (NOVILHAS C/ CL)', 168, 169, 0, 169, 58, '34,32', '34,52'], ['ESTAÇÃO DE MONTA ' + ano + ' (NOVILHAS S/ CL)', 142, 142, 0, 142, 48, '33,80', '33,80']], TOT);
+        const p4 = RT('TX. PRENHEZ/CONCEPÇÃO POR TOURO', ['TOURO', ...CAB], REL_TOUROS.map(t => [t[0], t[1], t[2], t[3], t[4], t[5], pc(t[4] ? 100 * t[5] / t[4] : 0), pc(t[1] ? 100 * t[5] / t[1] : 0)]), TOT);
+        const p5 = RT('POR IATF', ['IATF', 'INSEM', 'S/DG', 'PERDAS', 'IA DIAG', 'PRENHES', 'FÊMEA DIAG', 'TX. PRENHEZ', 'S/DG', 'IA DIAG', 'PERDAS', 'PRENHES', 'TX. PRENHEZ', 'PERDAS'],
+            [['1º IA', 729, 22, 13, 704, 305, 704, '43,32', 12, 0, 16, 293, '0,00', 0], ['2º IA', 395, 46, 44, 317, 146, 317, '46,06', 7, 0, 0, 158, '0,00', 0], ['3º IA', 105, 32, 91, 0, 0, 0, '0,00', 0, 0, 0, 2, '0,00', 0]],
+            ['TOTAL', '1.229', 100, 148, '1.021', 451, 704, '64,06', 19, 0, 16, 453, '64,35', 0], [['', 2], ['DG INICIAL', 6], ['DG FINAL', 5], ['PÓS DG FINAL', 1]])
+          + '<div class="wb-rel-filtros"><h5>Filtros adicionais</h5><p><b>Propriedade:</b> ' + FAZ[st.faz].n + '</p><p><b>Raça Matriz:</b> -</p><p><b>Raça Touro:</b> -</p><p><b>Inseminador:</b> -</p></div>';
+        const p6 = '<div class="wb-rel-leg"><h5>Legendas</h5><h6>RESULTADOS DIAGNÓSTICO INICIAL</h6><p><b>FÊMEAS</b> – Qtde de fêmeas inseminadas.</p><p><b>INSEM</b> – Qtde de inseminações realizadas.</p><p><b>S/DG</b> – Fêmeas com cobertura servida sem realização de DG, perda ou parto, ativas na fazenda.</p>'
+          + '<p><b>DIAG</b> – Coberturas diagnosticadas para cálculo da Tx de Concepção: 1) Com DG Inicial; 2) Apenas DG Final; 3) Outros Resultados (morte embrionária, aborto, natimorto, descartado e vivo).</p>'
+          + '<p><b>PRENHES</b> – 1) Prenhes de IA; 2) Prenhes de IA Outros; 3) Prenhes de Repasse; 4) Prenhes Desconhecida (cobertura MC com “Touro Desconhecido” sem IA posterior).</p><p><b>TX. CONCEP</b> – Cálculo: PRENHES / IA DIAG.</p><p><b>TX. PRENHEZ</b> – Cálculo: PRENHES / FÊMEA DIAG.</p>'
+          + '<h6>TAXA PRENHEZ/TAXA CONCEPÇÃO - PERÍODO TOTAL</h6><p><b>SEM DG</b> – Não houve realização de diagnóstico em momento algum.</p><p><b>DIAG</b> – Coberturas com diagnóstico de prenhez no período (exceção: morte embrionária, abortos e partos, mesmo sem DG).</p>'
+          + '<h6>RESULTADOS DIAGNÓSTICO FINAL</h6><p><b>S/DG</b> – Sem diagnóstico no período do DG Final.</p><p><b>PERDAS</b> – DG negativo após DG positivo, aborto, morte embrionária e morte de gestante no período do DG Final.</p><p><b>PRENHES</b> – Diagnóstico positivo no período do DG Final (exceção: parto com vivo, natimorto ou descartado).</p></div>';
+        return [relPag(1, ['RESULTADOS DIAGNÓSTICO INICIAL'], p1, per), relPag(2, ['TAXA PRENHEZ/TAXA CONCEPÇÃO', 'PERÍODO TOTAL'], p2h, per), relPag(3, null, p3, per), relPag(4, null, p4, per), relPag(5, ['RESULTADOS DIAGNÓSTICO FINAL'], p5, per), relPag(6, null, p6, per)].join(''); };
+      const abreRelatorio = () => { const h = new Date(); REL_DATA = p2d(h.getDate()) + '/' + p2d(h.getMonth() + 1) + '/' + h.getFullYear() + ' ' + p2d(h.getHours()) + ':' + p2d(h.getMinutes());
+        const v = $('[data-wb-pdf]'); v.querySelector('.wb-pdf-pags').innerHTML = relHtml(); v._zoom = 1; v.style.setProperty('--z', 1); v.querySelector('[data-pdf-z]').textContent = '100%';
+        v.querySelector('[data-pdf-pg]').textContent = '1'; v.classList.add('is-aberto'); v.querySelector('.wb-pdf-area').scrollTop = 0; };
+      const p2d = n => String(n).padStart(2, '0');
+      const carregaTela = (fn, ms) => { const c = $('[data-wb-load]'); c.classList.add('is-on'); setTimeout(() => { c.classList.remove('is-on'); fn(); }, ms || 800); };
+      /* lista INSEMINAÇÕES (link Inseminadas do box Aptas) */
+      const VETS = ['PAULO RAMOS', 'MARIA CLARA', 'MARCOS VIANA'];
+      const abreInseminacoes = n => { const tot = Math.max(1, n || 729), lotes = ['FP-03', 'FP-24', 'FP-03', 'FP-03', 'FP-05', 'FP-03', 'FP-05', 'FP-05', 'FP-05', 'FP-03'], tr = ['MORRO AZUL 0817', 'PRIMAVERA 0563', 'TRÊS BARRAS 0350', 'TRÊS BARRAS 0350', 'ÁGUA LIMPA 0219', 'TRÊS BARRAS 0350', 'ÁGUA LIMPA 0219', 'TRÊS BARRAS 0350', 'BURITI 0318', 'PRIMAVERA 0563'];
+        const linhas = [...Array(Math.min(tot, 400))].map((_, i) => { const r = semente('ins' + i)(1), pos = i % 10 > 1 || r > .5, dt = ['05/12/2025', '06/12/2025', '24/10/2025', '25/10/2025'][i % 4];
+          return ['A' + String(4 + i * 4 + (i % 3)).padStart(4, '0'), 'NELORE', 73 + (i % 3 === 0 ? 1 : 0), i % 10 === 7 ? 'DOADORA' : 'REPRODUÇÃO', ['NOVILHA', 'PRIMÍPARA', 'PRIMÍPARA', 'PRIMÍPARA', 'NOVILHA'][i % 5], i % 10 === 4 ? 'PARIDA' : 'SOLTEIRA', lotes[i % 10], dt, tr[i % 10],
+            pos ? 'GESTANTE' : 'VAZIA', (i % 10 === 3 ? '25/11/2025' : i % 10 === 5 ? '24/03/2026' : '10/01/2026') + ' - ' + VETS[i % 10 === 3 ? 1 : i % 10 === 5 ? 2 : 0] + ' - ' + (pos ? 'POSITIVO' : 'NEGATIVO')]; });
+        const m = modal('', '<header>Inseminações<button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><div data-wb-lista></div></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>');
+        m._dados = {cols: ['ID Usual', 'Raça', 'Idade (Meses)', 'Tipo', 'Ordem', 'Estado', 'Lote EM', 'Data cobertura', 'Touro', 'Resultado', 'Último Exame'], linhas, pag: 1, q: '', total: tot}; desenhaLista(m); };
+      /* Prenhez 60 Dias (igual ao vídeo: Novilha, Primípara e Total) */
+      const abreP60 = () => { const f = st.fil.p60 || {}, k = K() * RF('p60') * (f.raca && f.raca !== 'Todas' ? .82 : 1) * (f.estado && f.estado !== 'Todos' ? .6 : 1), r = x => Math.round(x * k);
+        const L = [['Novilha', r(439), r(108), r(44), r(501)], ['Primípara', r(37), r(37), r(15), r(58)]], T = ['Total', ...[1, 2, 3, 4].map(j => L.reduce((a, l) => a + l[j], 0))];
+        const row = (l, tot) => '<tr' + (tot ? ' class="wb-total"' : '') + '><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td><td>' + l[3] + '</td><td>' + pc(100 * l[3] / Math.max(1, l[2])) + '</td><td>' + l[4] + '</td><td>' + l[2] + '</td><td>' + pc(100 * l[3] / Math.max(1, l[2])) + '</td></tr>';
+        modal('wb-dlg--medio', '<header>Prenhez 60 Dias<button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><div class="wb-caixa wb-p60" data-box="p60">' + ferr('p60', (st.atu.p60 ? '0' : '1137') + ' d', ['ref', 'fil'])
+          + '<h5>Prenhas Primeiros Dias por Categoria ' + I('prenhez60') + '</h5><table class="wb-tab wb-tab--cat wb-tab--p60"><thead><tr><th>Categorias</th><th>Quantidade Fêmeas ' + I('q') + '</th><th>Fêmeas Diagnosticadas ' + I('q') + '</th><th>Prenhas ' + I('q') + '</th><th>Taxa de Prenhez ' + I('q') + '</th><th>Serviços ' + I('q') + '</th><th>Serviços com DG ' + I('q') + '</th><th>Taxa de Concepção IA ' + I('q') + '</th></tr></thead><tbody>'
+          + L.map(l => row(l)).join('') + row(T, 1) + '</tbody></table></div></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>'); };
       /* ---------------- render ---------------- */
       const ABAS_DASH = {reprodutivo: () => bxResumo() + bxAptas() + bxDias() + bxIA() + bxPartos() + bxEstoque() + bxDescarte() + bxDesmame() + bxMonit() + bxAtiv(),
                          confinamento: confDash,
                          producao: prodDash, zoossanitario: zooDash};
-      const MIG = {resumoEM: 'Resumo Estação de Monta', partos: 'Partos', aptas: 'Aptas'};
+      const MIG = {resumoEM: 'Resumo Estação de Monta', partos: 'Partos', aptas: 'Aptas', estmonta: 'Estação Monta'};
       const render = () => {
         $$('[data-wb-aba]').forEach(b => b.classList.toggle('is-ativa', b.dataset.wbAba === st.aba));
         $$('[data-wb-escopo]').forEach(b => b.classList.toggle('is-ativa', b.dataset.wbEscopo === st.escopo));
         $('[data-wb-faz]').textContent = FAZ[st.faz].n;
         tela.classList.toggle('is-pagina', st.pag !== 'dash');
-        if(st.pag !== 'dash'){ $('[data-wb-mig]').textContent = MIG[st.pag];
-          corpo.innerHTML = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : (st.pag === 'resumoEM' ? pgResumoEM() : st.pag === 'aptas' ? pgAptas() : pgPartos()); return; }
+        if(st.pag !== 'dash'){ const PG = {resumoEM: pgResumoEM, aptas: pgAptas, estmonta: pgEstMonta, lote: pgLote, partos: pgPartos};
+          const html = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : (PG[st.pag] || pgPartos)();
+          $('[data-wb-mig]').innerHTML = migTexto(); const mx = $('[data-wb-migx]'); mx.innerHTML = migExtra(); $('.wb-migalha .wb-ajudalink').style.display = mx.innerHTML ? 'none' : '';
+          corpo.innerHTML = html; return; }
         const f = ABAS_DASH[st.aba];
         if(!f){ const nome = $('[data-wb-aba="' + st.aba + '"]').textContent;
           corpo.innerHTML = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : '<div class="wb-grade">' + ['Indicadores', 'Resumo', 'Movimentação'].map((t, i) => '<div class="wb-box' + (i === 2 ? ' wb-box--3' : '') + '"><div class="wb-ferr">' + IC.ref.replace('<svg', '<svg style="width:.8cqw;height:.8cqw"') + '</div><h4>' + nome + ' — ' + t + '</h4><p class="wb-sub">&nbsp;</p><div class="wb-vazio">Sem dados para exibir</div></div>').join('') + '</div>'; return; }
@@ -4867,14 +5122,28 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         pop.innerHTML = (MENUS[key] || CONF_MEN[key] || ['Exportar']).map(m => '<button type="button" data-wb="toast" data-msg="Abrindo «' + m + '»">' + m + '</button>').join(''); posPop(pop, bt); };
       const POPS = {
         femeas: n => [['IATF', .78], ['IA Convencional', .17], ['Repasse', .05]], prenhez: n => [['Prenhez IA', .86], ['Prenhez Repasse', .14]], taxaprenhez: n => [['Novilhas', .29], ['Primíparas', .23], ['Multíparas', .48]],
-        insem: n => [['Inseminadas', 1], ['Protocoladas', null]], diag: n => [['DG Positivo', .86], ['DG Negativo', .14]], descarte: n => [['Descarte por idade', .5], ['Descarte por falha reprodutiva', .5]],
-        perdas: n => [['DG+ | DG-', .4], ['Morte Embrionária', .3], ['Aborto', .2], ['Morte de Gestante', .1]], perdasdg: n => [['DG+ | DG-', .4], ['Morte Embrionária', .3], ['Aborto', .2], ['Morte de Gestante', .1]],
-        conceppop: n => [['DG+ | DG-', 0], ['Morte Embrionária', 0], ['Aborto', 0], ['Morte de Gestante', 0]], partospop: n => [['Parto Normal', .93], ['Parto Puxado', .05], ['Cesariana', .02]], nascidospop: n => [['Machos', .51], ['Fêmeas', .49]],
+        insem: n => [['Inseminadas', 1], ['Protocoladas', null]], diag: n => [['DG Positivo', .86], ['DG Negativo', .14]], descarte: n => [['DG-', .41], ['DG+ | DG-', .59], ['Morte Embrionária', 0], ['Aborto', 0]], diagini: n => [['DG Inicial', 1], ['DG Final', 0], ['Outros Resultados', 0]],
+        gestini: n => [['Prenhe IA', .842], ['Prenhe IA Outros', 0], ['Prenhe Repasse', 0], ['Prenhes Desconhecida', .158]],
+        perdas: n => [['DG+ | DG-', 1], ['Morte Embrionária', 0], ['Aborto', 0], ['Morte de Gestante', 0]], perdasdg: n => [['DG+ | DG-', .4], ['Morte Embrionária', .3], ['Aborto', .2], ['Morte de Gestante', .1]],
+        conceppop: n => [['Prenhe IA', 1], ['Prenhe IA Outros', 0]], perdasfim: n => [['DG+ | DG-', .6], ['Morte Embrionária', .2], ['Aborto', .1], ['Natimorto', 0], ['Descartado', .1], ['Morte de Gestante', 0]],
+        l_insem: n => [['Inseminadas', 1], ['Protocoladas', null]], l_diag: n => [['Com DG Inicial', 1], ['Apenas com DG Final', 0], ['Sem DG, Outros Resultados', 0]],
+        l_prenhe: n => [['Prenhes IA', 1], ['Prenhes IA Outros', 0], ['Prenhes Repasse', 0], ['Prenhes Desconhecida', 0]], l_perdas: n => [['DG+ | DG-', 1], ['Morte Embrionária', 0], ['Aborto', 0], ['Morte de Gestante', 0]],
+        l_diagf: n => [['Apenas com DG Final', 1], ['Sem DG, Outros Resultados', 0]], l_prenheia: n => [['Prenhes IA', 1], ['Prenhes IA Outros', 0]], l_perdasf: n => [['DG+ | DG-', 1], ['Morte Embrionária', 0], ['Aborto', 0], ['Natimorto', 0], ['Descartado', 0], ['Morte de Gestante', 0]],
+        femeas: n => { const d = D(); return [['Fêmeas Inseminadas', String(n)], ['Fêmeas Protocoladas', String(Math.round(n * 1.003))], ['IA / Fêmeas', p2(d.ins / Math.max(1, d.fem))]]; },
+        femprenhez: n => { const a = Math.round(n * .873), dz = n - a, d60 = Math.min(dz, Math.round(dz * .06)), lin = (t, v) => '<tr><td>' + lk(t, 'femprenhez', 0, v[2]) + '</td>' + v.map((x, i) => '<td>' + c(x, i === 2 ? 'v' : 'b') + '</td>').join('') + '</tr>';
+          return '<table class="wb-tab"><thead><tr><th>Itens</th><th>60 Dias</th><th>&gt; 60 Dias</th><th>Total</th></tr></thead><tbody>' + lin('Prenhe IA', [0, a, a]) + lin('Prenhe Repasse', [0, 0, 0]) + lin('Prenhe Touro Desconhecido', [d60, dz - d60, dz])
+            + '<tr class="wb-total"><td>' + lk('Total', 'femprenhez', 0, n) + '</td><td>' + c(d60, 'p') + '</td><td>' + c(n - d60, 'p') + '</td><td>' + c(n, 'v2') + '</td></tr></tbody></table>'; },
+        taxaprenhez: n => { const d = D(), tx = Math.min(99.9, 100 * d.pren / Math.max(1, d.fem - d.semres)), ia = tx * .873, dz = tx - ia, lin = (t, v) => '<tr><td>' + lk(t, 'taxaprenhez', 0, 0) + '</td>' + v.map((x, i) => '<td>' + c(p2(x), i === 2 ? 'v' : 'b') + '</td>').join('') + '</tr>';
+          return '<table class="wb-tab"><thead><tr><th>Itens</th><th>% 60 Dias</th><th>% &gt; 60 Dias</th><th>%</th></tr></thead><tbody>' + lin('Prenhe IA', [0, ia, ia]) + lin('Prenhe Repasse', [0, 0, 0]) + lin('Prenhe Touro Desconhecido', [.44, dz * 1.008, dz])
+            + '<tr><td>' + lk('Fêmeas Diagnosticadas', 'diag', 0, d.diag) + '</td><td></td><td></td><td>' + c(d.diag, 'v') + '</td></tr></tbody></table>'; }, partospop: n => [['Parto Normal', .93], ['Parto Puxado', .05], ['Cesariana', .02]], nascidospop: n => [['Machos', .51], ['Fêmeas', .49]],
         desmamepop: n => [['Machos', .12], ['Fêmeas', .88]], cobpop: n => [['IA', .84], ['Repasse', .16]], nascpop: n => [['Partos', 1]], regpop: n => [['Cadastros incompletos', .5], ['Pesagens pendentes', .5]],
         entradapop: n => [['Compras', .6], ['Nascimentos', .2], ['Transferências', .15], ['Outras entradas', .05]], saidapop: n => [['Vendas', .86], ['Transferências', .1], ['Outras saídas', .04]]};
-      const abreDrillPop = (bt, chave) => { fecharPops(); const n = +bt.dataset.n || 0, L = (POPS[chave] || POPS.insem)(n), pop = document.createElement('div'); pop.className = 'wb-pop wb-pop--drill';
-        let resto = n; const ult = L.map(l => l[1] != null).lastIndexOf(true);
-        pop.innerHTML = L.map((l, i) => { if(l[1] == null) return '<div><span class="wb-pop-txt">' + l[0] + '</span><b>-</b></div>'; const v = i === ult ? resto : Math.round(n * l[1]); resto -= v; return '<div>' + lk(l[0], 'lista' + chave, 0, Math.max(0, v)) + '<b>' + Math.max(0, v) + '</b></div>'; }).join('');
+      const abreDrillPop = (bt, chave) => { fecharPops(); const n = +bt.dataset.n || 0, L = (POPS[chave] || POPS.insem)(n), pop = document.createElement('div');
+        pop.className = 'wb-pop wb-pop--drill' + (bt.closest('[data-box="elotes"]') ? ' wb-pop--drill2' : '') + (typeof L === 'string' ? ' wb-pop--dtab' : '');
+        if(typeof L === 'string'){ pop.innerHTML = L; posPop(pop, bt, 'esq'); return; }
+        let resto = n; const ult = L.map(l => typeof l[1] === 'number').lastIndexOf(true);
+        pop.innerHTML = L.map((l, i) => { if(l[1] == null) return '<div><span class="wb-pop-txt">' + l[0] + '</span><b>-</b></div>'; if(typeof l[1] === 'string') return '<div>' + lk(l[0], 'lista' + chave, 0, num0(l[1])) + '<b>' + l[1] + '</b></div>';
+          const v = i === ult ? resto : Math.round(n * l[1]); resto -= v; return '<div>' + lk(l[0], 'lista' + chave, 0, Math.max(0, v)) + '<b>' + Math.max(0, v) + '</b></div>'; }).join('');
         posPop(pop, bt, 'esq'); };
       const modal = (cls, html) => { const m = $('[data-wb-modal]'); m.innerHTML = '<div class="wb-dlg ' + cls + '">' + html + '</div>'; m.classList.add('is-aberto'); return m; };
       const fecharModal = () => $('[data-wb-modal]').classList.remove('is-aberto');
@@ -4888,7 +5157,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       const TIPO = d => /parto|nascido|anascer|aparir|morte|nasc/.test(d) ? 'partos' : /descanso|dg30|ainseminar/.test(d) ? 'descanso' : /estoque|descarte|pesagem|entrada|saida/.test(d) ? 'estoque' : /venda/.test(d) ? 'venda' : 'insem';
       const TITULOS = {femeas: 'Inseminações', insem: 'Inseminações', prenhez: 'Fêmeas Prenhes', semres: 'Sem Resultados', perdas: 'Perdas Gestacionais', descanso: 'Fêmeas Descanso', descanso40: 'Descanso > 40 dias', dg30: 'Diagnósticos > 30 dias',
         ainseminar: 'Fêmeas a Inseminar', anascer: 'Bezerros a Nascer', nascidos: 'Previsão Total Nascimentos', aparir: 'Fêmeas a Parir', morte: 'Morte de Gestante', estoque: 'Estoque de Reprodutores', descarte: 'Estoque de Descartadas',
-        adesmamar: 'Bezerros a Desmamar', desmame: 'Desmame', concepcao: 'Concepção IA', taxaprenhez: 'Taxa de Prenhez', venda: 'Vendas', pesagem: 'Pesagens', diag: 'Diagnósticos', descarte2: 'Descartes'};
+        adesmamar: 'Bezerros a Desmamar', desmame: 'Desmame', concepcao: 'Concepção IA', taxaprenhez: 'Taxa de Prenhez', venda: 'Vendas', pesagem: 'Pesagens', diag: 'Diagnósticos', femprenhez: 'Fêmeas Prenhes', perdasfim: 'Perdas Final', l_insem: 'Inseminações', l_diag: 'Diagnósticos', l_prenhe: 'Fêmeas Prenhes', l_perdas: 'Perdas Gestacionais', l_diagf: 'Diagnósticos - DG Final', l_prenheia: 'Prenhes IA', l_perdasf: 'Perdas Final', diagini: 'DG Inicial', gestini: 'Gestantes - DG Inicial', descarte2: 'Descartes'};
       const linha = (tp, i) => { const id = (tp === 'partos' ? 'MB' : 'BF') + String(101 + i).padStart(3, '0'), r = ['NE', 'NE', 'AN', 'NE', 'BR'][i % 5], d2 = String(1 + (i * 7) % 28).padStart(2, '0');
         if(tp === 'insem') return [id, r, 'REPR', '03/' + '11/2025', LOTES[i % 4], TOUROS[i % 5], i % 6 === 0 ? '05/01/2026 - POSITIVO' : i % 6 === 1 ? '-' : '', '', i % 6 === 0 ? '05/01/2026 - POSITIVO' : '', RES[i % 6], OCO[i % 6]];
         if(tp === 'partos') return [id, r, d2 + '/11/2025', i % 4 ? 'IA' : 'MC', TOUROS[i % 5], '05/01/2026', d2 + '/08/2026', '', '', '', '', '', '', ''];
@@ -4905,7 +5174,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
           + (pg.length ? pg.map(l => '<tr>' + l.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('') : '<tr><td colspan="' + D.cols.length + '" style="background:#fff;padding-left:6.5cqw">Não existem dados a serem exibidos</td></tr>') + '</tbody></table>'
           + (L.length ? '<div class="wb-pag"><button type="button" class="wb-seta-pag" data-wb="pg" data-p="1">«</button><button type="button" class="wb-seta-pag" data-wb="pg" data-p="' + Math.max(1, D.pag - 1) + '">‹</button>'
             + [...Array(np)].map((_, i) => i + 1).filter(p => Math.abs(p - D.pag) <= 2).map(p => '<button type="button" data-wb="pg" data-p="' + p + '"' + (p === D.pag ? ' class="is-sel"' : '') + '>' + p + '</button>').join('')
-            + '<button type="button" class="wb-seta-pag" data-wb="pg" data-p="' + Math.min(np, D.pag + 1) + '">›</button><button type="button" class="wb-seta-pag" data-wb="pg" data-p="' + np + '">»</button></div><p class="wb-pag-n">' + L.length + ' registros</p>' : ''); };
+            + '<button type="button" class="wb-seta-pag" data-wb="pg" data-p="' + Math.min(np, D.pag + 1) + '">›</button><button type="button" class="wb-seta-pag" data-wb="pg" data-p="' + np + '">»</button></div><p class="wb-pag-n">' + (D.total && !D.q ? D.total : L.length) + ' registros</p>' : ''); };
       const abrePrenhez60 = () => { const k = K(), L = [['Novilha Precoce', 1053, 1051, 703, 1916, 1588], ['Novilha', 553, 542, 254, 970, 868], ['Primipara', 1025, 926, 688, 1549, 1252], ['Secundipara', 280, 256, 176, 410, 337], ['Multipara', 3163, 2934, 2122, 4684, 3801]]
           .map(l => [l[0], ...l.slice(1).map(x => Math.round(x * k * .96))]);
         const T = [1, 2, 3, 4, 5].map(j => L.reduce((a, l) => a + l[j], 0)), row = (l, tot) => '<tr' + (tot ? ' class="wb-total"' : '') + '><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + l[2] + '</td><td>' + l[3] + '</td><td>' + pc(100 * l[3] / Math.max(1, l[2])) + '</td><td>' + l[4] + '</td><td>' + l[5] + '</td><td>' + pc(100 * l[3] / Math.max(1, l[5])) + '</td></tr>';
@@ -4924,7 +5193,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         femeas: '<h6>Fêmeas Inseminadas:</h6><b>• Previsão:</b> quantidade de fêmeas previstas para inseminar na estação de monta. Valor informado nas configurações da Estação de Monta, aba Projeção.<br><b>• Quantidade:</b> quantidade de fêmeas que foram inseminadas no período.<br><br><b>• Como comparar com o MB Desktop:</b> selecione o menu Reprodução / Coberturas / Fêmeas Servidas e informe o mesmo período do Dashboard.',
         estacao: '<h6>Estação Monta:</h6>Informações de inseminações e diagnósticos de gestação da estação de monta selecionada, separadas por serviço (1ª a 5ª IA).<br><br><b>DG Inicial:</b> primeiro diagnóstico após o serviço.<br><b>DG Final:</b> diagnóstico realizado no período configurado para o DG final.',
         partos: '<h6>Partos:</h6><b>• Partos:</b> quantidade de fêmeas paridas no período.<br><b>• Bezerros Nascidos:</b> quantidade de crias nascidas, considerando gêmeos.<br><b>• Previsão Total Nascimentos:</b> nascidos + a nascer.<br><br><b>• Como comparar com o MB Desktop:</b> selecione o menu Reprodução / Partos e informe o mesmo período.'};
-      const abreAjuda = k => { if(ajudaConf(String(k || ''))) return; k = String(k || '').replace(/pop$/, ''); k = {nascidos: 'partos', anascer: 'partos', morte: 'partos', insem: 'femeas', estoque: 'femeas', semres: 'perdas', ia: 'estacao', servicos: 'estacao', dgini: 'estacao', dgfim: 'estacao'}[k] || k; const a = $('[data-wb-ajuda]'), txt = AJ[k] || AJ[k === 'taxaprenhez' || k === 'prenhez' ? 'femeas' : k === 'partosper' ? 'partos' : ''] || '<h6>Ajuda do indicador</h6>Este indicador considera os registros da fazenda selecionada no período exibido no box. Use o filtro para alterar o período e a lupa para ver os animais.';
+      const abreAjuda = k => { if(ajudaConf(String(k || ''))) return; k = String(k || '').replace(/pop$/, ''); k = {nascidos: 'partos', anascer: 'partos', morte: 'partos', insem: 'femeas', femprenhez: 'femeas', estoque: 'femeas', semres: 'perdas', ia: 'estacao', servicos: 'estacao', dgini: 'estacao', dgfim: 'estacao'}[k] || k; const a = $('[data-wb-ajuda]'), txt = AJ[k] || AJ[k === 'taxaprenhez' || k === 'prenhez' ? 'femeas' : k === 'partosper' ? 'partos' : ''] || '<h6>Ajuda do indicador</h6>Este indicador considera os registros da fazenda selecionada no período exibido no box. Use o filtro para alterar o período e a lupa para ver os animais.';
         a.querySelector('.wb-ajc').innerHTML = '<p><b>Comparação com o MB Desktop</b><br>Este indicador <b>não é comparável</b> com o MB Desktop.</p><p><b>Motivo:</b></p><ul><li><b>Web:</b> considera apenas os serviços de <b>fêmeas ativas na fazenda</b>.</li><li><b>Desktop:</b> considera os serviços de <b>fêmeas ativas e inativas</b>.</li></ul><hr><div class="is-destaque">' + txt + '</div><hr><p class="wb-cp">MultSoft © 2026</p>';
         a.classList.add('is-aberta'); };
       /* menu principal */
@@ -5016,6 +5285,24 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         ['fora', '<h6>Fêmeas Fora da E.M.</h6>Fêmeas aptas que não foram incluídas em nenhum lote da estação de monta.'],
         ['antes', '<h6>Aptas Retiradas Antes da IA</h6>Fêmeas aptas retiradas do rebanho antes de receberem a primeira inseminação, por tipo de saída e categoria.'],
         ['apos', '<h6>Aptas Retiradas Após a IA</h6>Fêmeas aptas retiradas do rebanho depois de inseminadas, por tipo de saída e categoria.']];
+      /* ---------------- filtros, menus e ajuda das páginas Estação Monta / lote ---------------- */
+      Object.assign(FILTROS, {lote: f => '<label>Lote IATF</label>' + sel('lote', LOTES_EM.map(l => l[0]), st.lote) + '<label>Categoria</label>' + sel('cat', ['Todas', 'Novilha', 'Primípara', 'Secundípara'], f.cat) + '<label>Estação de Monta</label>' + sel('em', Object.keys(EMS), st.em)});
+      Object.assign(FILTROS, {p60: f => '<label>Estado</label>' + sel('estado', ['Todos', 'Parida', 'Solteira'], f.estado) + '<label>Raça Touro</label>' + sel('raca', ['Todas', 'NELORE', 'ANGUS', 'BRANGUS'], f.raca)});
+      Object.assign(MENUS, {atouro: ['Exportar PDF', 'Exportar XLS'], ainsem: ['Exportar PDF', 'Exportar XLS']});
+      Object.assign(AJC, {
+        elotes: [['db', '<h6>DB Resultados por Lotes</h6>Resultado da estação de monta por lote de IATF: fêmeas e inseminações, perdas, diagnóstico inicial e diagnóstico final (período configurado), com as prenhezes por IA, repasse e touro desconhecido. Clique no ícone de gráfico do lote para ver as taxas por ordem, touro, inseminador, score, protocolo e raça.'],
+          ['femins', '<h6>Fêmeas Insem</h6>Quantidade de fêmeas inseminadas no lote.'], ['insem', '<h6>Insem</h6>Quantidade de inseminações realizadas no lote (uma fêmea pode ter mais de uma IA).'], ['perdas', '<h6>Perdas</h6>Inseminações sem diagnóstico por saída da fêmea antes do DG.'],
+          ['dgini', '<h6>Diagnóstico Inicial</h6>Primeiro diagnóstico de gestação após a inseminação: S/DG, diagnosticadas, prenhes, taxa de concepção (Prenhe / Diag) e perdas.'],
+          ['dgfim', '<h6>Diagnóstico Final</h6>Diagnóstico realizado no período configurado para o DG final, com prenhes por IA, repasse e touro desconhecido.'], ['perdasf', '<h6>Perdas Final</h6>Perdas gestacionais ocorridas até a data final do período do DG final.']],
+        atouro: [['db', '<h6>DB Análise Touro</h6>Resultado das inseminações por touro na estação de monta: % de concepção, número de IAs, IAs sem e com diagnóstico, fêmeas prenhas e crias vivas.']],
+        txtouro: [['db', '<h6>DB Tx. Prenhez por Touro</h6>Inseminações e prenhezes por touro, com a % de concepção de cada touro (linha) e a média da estação (tracejado). Passe o mouse sobre as barras para ver os números.']],
+        ainsem: [['db', '<h6>DB Análise Inseminador</h6>Resultado das inseminações por inseminador: % de concepção, número de IAs, IAs com diagnóstico e fêmeas prenhas.']],
+        txinsem: [['db', '<h6>DB Tx. Prenhez por Inseminador</h6>Inseminações e prenhezes por inseminador, com a % de concepção e a média da estação.']],
+        lote: [['db', '<h6>Gráficos do lote IATF</h6>Taxa de concepção (prenhes / inseminações com DG) ou taxa de prenhez (fêmeas prenhas / fêmeas com DG) do lote, abertas por ordem, IATF, touro, inseminador, score, avaliação ovariana, protocolo, mês e raças. Use os botões Taxa de Concepção e Taxa de Prenhez para alternar.'],
+          ['ordem', '<h6>Por Ordem</h6>Categoria reprodutiva da fêmea na inseminação.'], ['iatf', '<h6>Por IATF</h6>Número do serviço (1ª, 2ª IA...).'], ['touro', '<h6>Por Touro</h6>Touro utilizado na inseminação.'], ['insem', '<h6>Por Inseminador</h6>Responsável pela inseminação.'],
+          ['score', '<h6>Por Score</h6>Escore de condição corporal no protocolo.'], ['ovar', '<h6>Por Avaliação Ovariana</h6>Estrutura ovariana registrada no D0.'], ['prot', '<h6>Por Protocolo</h6>Protocolo hormonal aplicado.'], ['mes', '<h6>Por Mês da IATF</h6>Mês da inseminação.'],
+          ['rtouro', '<h6>Por Raça do Touro</h6>Raça do touro utilizado.'], ['rmatriz', '<h6>Por Raça da Matriz</h6>Raça da fêmea inseminada.']]});
+
       /* ---------------- eventos ---------------- */
       tela.addEventListener('mouseover', e => { const b = e.target.closest('.wb-menu nav button'); if(b) desenhaSub(b.dataset.cat); });
       tela.addEventListener('input', e => {
@@ -5025,6 +5312,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       });
       tela.addEventListener('keydown', e => e.stopPropagation());
       corpo.addEventListener('scroll', fecharPops);
+      $('[data-wb-pdf] .wb-pdf-area').addEventListener('scroll', e => { const ar = e.target, pg = [...ar.querySelectorAll('.wb-rel-pg')]; let n = 1; pg.forEach((p, i) => { if(p.offsetTop - ar.scrollTop < ar.clientHeight * .45) n = i + 1; }); $('[data-pdf-pg]').textContent = n; });
       tela.addEventListener('click', e => {
         const ab = e.target.closest('[data-wb-aba]'); if(ab){ carrega(() => { st.aba = ab.dataset.wbAba; st.pag = 'dash'; }); return; }
         const es = e.target.closest('[data-wb-escopo]'); if(es){ carrega(() => { st.escopo = es.dataset.wbEscopo; }); return; }
@@ -5034,16 +5322,28 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         if(!e.target.closest('.wb-drop') && !(b && ['user', 'sino'].includes(b.dataset.wb))) $$('.wb-drop').forEach(d => d.classList.remove('is-aberto'));
         if(e.target === $('[data-wb-modal]')){ fecharModal(); return; }
         if(!b) return; const a = b.dataset.wb, key = b.dataset.box;
+        if(a === 'ref' && key === 'p60'){ st.atu.p60 = .86 + Math.random() * .28; carregaTela(abreP60, 450); return; }
         if(a === 'ref'){ const ant = st.atu[key] || 1; let nv; do { nv = .86 + Math.random() * .28; } while(Math.abs(nv - ant) < .05); st.atu[key] = nv; b.classList.remove('is-girando'); void b.offsetWidth; b.classList.add('is-girando'); carrega(null, key); return; }
         if(a === 'fil'){ const ab2 = $('.wb-pop--filtro'); if(ab2 && ab2.dataset.box === key){ fecharPops(); return; } abreFiltro(b, key); return; }
         if(a === 'men'){ abreMenuBox(b, key); return; }
+        if(a === 'zoom' && key === 'ia'){ carrega(() => { st.pag = 'estmonta'; }); return; }
+        if(a === 'zoom' && key === 'atouro'){ abreTouros(); return; }
+        if(a === 'lote'){ carrega(() => { st.lote = b.dataset.l; st.pag = 'lote'; st.lmodo = 'conc'; }); return; }
+        if(a === 'lsort'){ const cc = b.dataset.c; st.lsort = {c: cc, d: st.lsort.c === cc ? -st.lsort.d : (cc === 'nome' ? 1 : -1)}; render(); return; }
+        if(a === 'tsort'){ st.tsort = -st.tsort; render(); return; }
+        if(a === 'lmodo'){ carrega(() => { st.lmodo = b.dataset.m; }); return; }
+        if(a === 'lref'){ b.classList.remove('is-girando'); void b.offsetWidth; b.classList.add('is-girando'); st.atu.lote = .86 + Math.random() * .28; carrega(); return; }
         if(a === 'zoom' && key === 'aptas'){ carrega(() => { st.pag = 'aptas'; }); return; }
         if(a === 'zoom'){ abreLista({aptas: 'femeas', ia: 'insem', partos: 'nascidos', estoque: 'estoque', desmame: 'desmame', pest: 'estoque', pfaixa: 'estoque', ppes: 'pesagem', pvend: 'venda', pmor: 'morte', cest: 'estoque'}[key] || 'insem', 30); if(key === 'partos'){ fecharModal(); carrega(() => { st.pag = 'partos'; }); } return; }
         if(a === 'pop'){ abreDrillPop(b, b.dataset.drill); return; }
+        if(a === 'lista' && b.dataset.drill === 'aptinsem'){ fecharPops(); const nn = +b.dataset.n; carregaTela(() => abreInseminacoes(nn), 900); return; }
         if(a === 'lista'){ fecharPops(); abreLista(b.dataset.drill, b.dataset.n != null ? +b.dataset.n : 30); return; }
         if(a === 'pg'){ const m = $('[data-wb-modal]'); m._dados.pag = +b.dataset.p; desenhaLista(m); return; }
         if(a === 'fmodal'){ fecharModal(); return; }
-        if(a === 'prenhez60'){ abrePrenhez60(); return; }
+        if(a === 'prenhez60'){ carregaTela(abreP60, 650); return; }
+        if(a === 'gerarrel'){ carregaTela(abreRelatorio, 1400); return; }
+        if(a === 'pdf-x'){ $('[data-wb-pdf]').classList.remove('is-aberto'); return; }
+        if(a === 'pdf-z'){ const v = $('[data-wb-pdf]'); v._zoom = Math.min(1.6, Math.max(.6, Math.round(((v._zoom || 1) + +b.dataset.d) * 10) / 10)); v.style.setProperty('--z', v._zoom); v.querySelector('[data-pdf-z]').textContent = Math.round(v._zoom * 100) + '%'; return; }
         if(a === 'pagina'){ carrega(() => { st.pag = b.dataset.pg; }); return; }
         if(a === 'dash'){ carrega(() => { st.pag = 'dash'; }); return; }
         if(a === 'ajuda'){ abreAjuda(b.dataset.aj); return; }
@@ -5051,7 +5351,9 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
         if(a === 'rapido'){ b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('is-sel', x === b)); b.closest('.wb-pop')._rapido = {mult: +b.dataset.mult, per: b.dataset.per}; return; }
         if(a === 'aplicar'){ const pop = b.closest('.wb-pop'), k2 = pop.dataset.box, f = st.fil[k2] = st.fil[k2] || {};
           pop.querySelectorAll('[data-f]').forEach(x => { if(x.dataset.f === 'em') st.em = x.value; else if(x.dataset.f === 'prop') st.escopo = x.value === 'Todas as fazendas' ? 'todas' : 'esta'; else f[x.dataset.f] = x.type === 'checkbox' ? x.checked : x.value; });
-          if(['cinc', 'tms', 'tkg', 'thor'].includes(k2)){ carrega(); return; }
+          if(k2 === 'p60'){ fecharPops(); carregaTela(abreP60, 450); return; }
+          if(k2 === 'lote' && f.lote) st.lote = f.lote;
+          if(['cinc', 'tms', 'tkg', 'thor', 'lote'].includes(k2)){ carrega(); return; }
           if(pop._rapido){ f.mult = pop._rapido.mult; f.per = pop._rapido.per; }
           carrega(null, ['resumo', 'ia', 'aptas'].includes(k2) && pop.querySelector('[data-f="em"]') ? '' : k2); if(pop.querySelector('[data-f="em"]') || pop.querySelector('[data-f="prop"]')) carrega(); return; }
         if(a === 'limpar'){ const k2 = b.closest('.wb-pop').dataset.box; delete st.fil[k2]; carrega(null, k2); return; }
