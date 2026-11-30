@@ -569,7 +569,7 @@
       const RT = (titulo, cab, linhas, tot, grupos) => '<h5 class="wb-rel-sub">' + titulo + '</h5><table class="wb-rel-tab">' + (grupos ? '<thead><tr>' + grupos.map(g => '<th colspan="' + g[1] + '"' + (g[0] ? '' : ' class="is-vz"') + '>' + g[0] + '</th>').join('') + '</tr>' : '<thead>')
         + '<tr>' + cab.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + linhas.map(l => '<tr>' + l.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('')
         + (tot ? '<tr class="is-tot">' + tot.map(v => '<td>' + v + '</td>').join('') + '</tr>' : '') + '</tbody></table>';
-      const relPag = (n, faixa, corpo, per) => '<div class="wb-rel-pg"><div class="wb-rel-cab"><div><h3>Resumo da Estação de Monta</h3><p>' + per + '</p></div><div class="wb-rel-logo">' + VACA_SVG + 'MULT<b>BOVINOS</b></div></div>'
+      const relPag = (n, faixa, corpo, per) => '<div class="wb-rel-pg"><div class="wb-rel-cab"><div><h3>Resumo da Estação de Monta</h3><p>' + per + '</p></div><img class="wb-rel-logo" src="assets/reproducao/logo-multbovinos-h.webp?v=1" alt="MultBovinos"></div>'
         + '<div class="wb-rel-prop"><div><small>Propriedade</small><b>' + FAZ[st.faz].n + '</b></div><i>Para filtros adicionais,<br>veja o final do relatório.</i></div>'
         + (faixa ? '<div class="wb-rel-faixa"><span>' + faixa[0] + '</span><span>' + (faixa[1] || '') + '</span></div>' : '') + corpo
         + '<div class="wb-rel-rod"><span>' + n + ' / 6</span><span>Relatório gerado em ' + REL_DATA + '</span></div></div>';

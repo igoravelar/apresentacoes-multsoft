@@ -1237,27 +1237,25 @@
   .wb-pdf-bar .wb-pdf-x:hover{background:#c22b21;}
   .wb-pdf-area{flex:1;min-height:0;overflow:auto;padding:1.4cqw 0 3cqw;background:#525659;scrollbar-width:thin;}
   .wb-pdf-pags{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;}
-  .wb-rel-pg{width:calc(48cqw * var(--z));min-height:calc(67.9cqw * var(--z));background:#fff;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.45);padding:calc(2.2cqw * var(--z)) calc(2.4cqw * var(--z)) calc(3.2cqw * var(--z));position:relative;
-    font-family:Arial,Helvetica,sans-serif;font-size:calc(.52cqw * var(--z));color:#222;}
+  .wb-rel-pg{width:calc(52cqw * var(--z));min-height:calc(73.5cqw * var(--z));background:#fff;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.45);padding:calc(2.2cqw * var(--z)) calc(2.4cqw * var(--z)) calc(3.2cqw * var(--z));position:relative;
+    font-family:Arial,Helvetica,sans-serif;font-size:calc(.68cqw * var(--z));color:#222;}
   .wb-rel-pg *{font-family:Arial,Helvetica,sans-serif;}
   .wb-rel-cab{display:flex;justify-content:space-between;align-items:flex-start;}
-  .wb-rel-cab > div:first-child{flex:1;text-align:center;padding-left:8em;}
+  .wb-rel-cab > div:first-child{flex:1;text-align:center;padding-left:10em;}
   .wb-rel-cab h3{margin:0;font-size:1.75em;font-weight:400;}
   .wb-rel-cab p{margin:.3em 0 0;font-size:1.25em;}
-  .wb-rel-logo{display:flex;align-items:center;gap:.3em;font-size:1.6em;font-weight:700;color:#2e7d32;letter-spacing:.02em;}
-  .wb-rel-logo b{color:#7bb53c;}
-  .wb-rel-logo svg{width:1.4em;height:1.4em;}
+  .wb-rel-logo{width:13em;height:auto;display:block;}
   .wb-rel-prop{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #999;padding-bottom:.4em;margin:1.4em 0 .9em;}
   .wb-rel-prop small{display:block;font-size:.95em;color:#555;}
   .wb-rel-prop b{font-size:1.05em;}
   .wb-rel-prop i{font-size:.85em;text-align:right;}
   .wb-rel-faixa{display:flex;justify-content:space-between;background:#cfe8c3;border:1px solid #9ccc85;color:#2f6a1f;font-weight:700;font-size:1.45em;padding:.35em .6em;margin-bottom:.4em;}
   .wb-rel-sub{margin:1.1em 0 .35em;text-align:center;color:#3c8a2c;font-size:1.1em;font-weight:700;}
-  .wb-rel-tab{width:100%;border-collapse:collapse;font-size:.92em;}
-  .wb-rel-tab th{background:#f1f5ee;color:#333;font-weight:700;padding:.45em .3em;border-bottom:1px solid #b9d7aa;text-align:center;}
+  .wb-rel-tab{width:100%;border-collapse:collapse;font-size:.95em;}
+  .wb-rel-tab th{background:#f1f5ee;color:#333;font-weight:700;padding:.45em .2em;border-bottom:1px solid #b9d7aa;text-align:center;}
   .wb-rel-tab thead tr:first-child th[colspan]{background:#e3efdc;}
   .wb-rel-tab thead tr:first-child th.is-vz{background:transparent;border:0;}
-  .wb-rel-tab td{padding:.42em .3em;text-align:center;border-bottom:1px solid #eee;}
+  .wb-rel-tab td{padding:.42em .2em;text-align:center;border-bottom:1px solid #eee;}
   .wb-rel-tab td:first-child,.wb-rel-tab th:first-child{text-align:left;}
   .wb-rel-tab tr.is-tot td{background:#eaf3e5;font-weight:700;}
   .wb-rel-filtros{margin-top:2em;border:1px solid #cfe2c6;padding:.6em 1em;}
@@ -5009,7 +5007,7 @@ Lote Alimentar</span><span>21/10/2026 08:22</span></div><fieldset class="tb-vis-
       const RT = (titulo, cab, linhas, tot, grupos) => '<h5 class="wb-rel-sub">' + titulo + '</h5><table class="wb-rel-tab">' + (grupos ? '<thead><tr>' + grupos.map(g => '<th colspan="' + g[1] + '"' + (g[0] ? '' : ' class="is-vz"') + '>' + g[0] + '</th>').join('') + '</tr>' : '<thead>')
         + '<tr>' + cab.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + linhas.map(l => '<tr>' + l.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('')
         + (tot ? '<tr class="is-tot">' + tot.map(v => '<td>' + v + '</td>').join('') + '</tr>' : '') + '</tbody></table>';
-      const relPag = (n, faixa, corpo, per) => '<div class="wb-rel-pg"><div class="wb-rel-cab"><div><h3>Resumo da Estação de Monta</h3><p>' + per + '</p></div><div class="wb-rel-logo">' + VACA_SVG + 'MULT<b>BOVINOS</b></div></div>'
+      const relPag = (n, faixa, corpo, per) => '<div class="wb-rel-pg"><div class="wb-rel-cab"><div><h3>Resumo da Estação de Monta</h3><p>' + per + '</p></div><img class="wb-rel-logo" src="assets/reproducao/logo-multbovinos-h.webp?v=1" alt="MultBovinos"></div>'
         + '<div class="wb-rel-prop"><div><small>Propriedade</small><b>' + FAZ[st.faz].n + '</b></div><i>Para filtros adicionais,<br>veja o final do relatório.</i></div>'
         + (faixa ? '<div class="wb-rel-faixa"><span>' + faixa[0] + '</span><span>' + (faixa[1] || '') + '</span></div>' : '') + corpo
         + '<div class="wb-rel-rod"><span>' + n + ' / 6</span><span>Relatório gerado em ' + REL_DATA + '</span></div></div>';
