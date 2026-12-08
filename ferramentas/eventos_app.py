@@ -104,14 +104,14 @@ def tela_movimentacao(p):
              + campo(p, 'Tipo', 'Saída', False, True) + campo(p, 'Documento', '090120241027', False, True)
              + campo(p, 'Propriedade de Destino', 'Fazenda MULTSOFT', True, True)
              + campo(p, 'Localidade de Destino', 'Selecione', True, True, bt='lupa', ph=True)
-             + campo(p, 'Produtor Origem', 'Diogo Lopes', False, True)
+             + campo(p, 'Produtor Origem', 'Carlos Brandão', False, True)
              + campo(p, 'Produtor de Destino', 'Selecione', True, True, bt='lupa', ph=True) + avancar(p))
     return app(p, 'Fazenda Boa Sorte', ('execucao', '13/10/2023'), corpo, lado_rec(p, 'movimentacao'))
 
 def tela_morte(p):
     corpo = (tit(p, 'Morte', info=False) + obs(p)
              + campo(p, 'Data', 'Selecione', True, True, ph=True) + campo(p, 'Causa', 'Selecione', True, bt='lupa', ph=True)
-             + campo(p, 'Responsável', 'Diogo Lopes', False) + avancar(p))
+             + campo(p, 'Responsável', 'Carlos Brandão', False) + avancar(p))
     return app(p, 'Fazenda Boa Sorte', ('execucao', '13/10/2023'), corpo, lado_rec(p, 'morte'))
 
 def tela_vacinacao(p):
@@ -149,7 +149,7 @@ def tela_conferencia(p, proto=False):
     return app(p, 'Fazenda Treinamento', ('titulo', 'Animais Faltantes', acoes), corpo)
 
 def tela_perda(p):
-    corpo = tit(p, 'Perda de Implante') + obs(p) + seg(p, 'Perdeu?', ['Não', 'Sim'], 1, True) + campo(p, 'Responsável', 'Diogo Lopes', False) + avancar(p)
+    corpo = tit(p, 'Perda de Implante') + obs(p) + seg(p, 'Perdeu?', ['Não', 'Sim'], 1, True) + campo(p, 'Responsável', 'Carlos Brandão', False) + avancar(p)
     return app(p, 'Fazenda Boa Sorte', ('execucao', '13/10/2023'), corpo, lado_rec(p, 'perda'))
 
 def tela_partos(p, estado=''):
@@ -192,7 +192,7 @@ def tela_trat_doencas(p):
 
 def tela_trat_iatf(p):
     corpo = (tit(p, 'Aplicação de Tratamento', info=False) + obs(p) + campo(p, 'Tratamento', 'BIOGESTROGEN', True, True)
-             + passos(p, 'Quantidade / DS', '2') + campo(p, 'Responsável', 'DIOGO LOPES') + avancar(p))
+             + passos(p, 'Quantidade / DS', '2') + campo(p, 'Responsável', 'CARLOS BRANDÃO') + avancar(p))
     return app(p, 'Fazenda Boa Sorte', ('execucao', '13/10/2023'), corpo,
                lado_mb001(p, 'NELORE / PO', [('Protocolo', 'Não encontrado', 'verde'), ('Situação da Mãe', 'Vazia', 'verde'), ('Último Peso', PESO_438, 'amarela')]))
 
@@ -202,7 +202,7 @@ def tela_venda(p):
              f'<div class="{p}-rot-card"><div class="{p}-rot-alca">{ICO["alca"]}</div><div class="{p}-rot-conteudo">'
              f'<div class="{p}-rot-cab">1ª Venda de Animais{ICO["lixo"]}</div><div class="{p}-rot-grade">'
              + chip('Tipo Venda', 'NÃO IDENTIFI...') + chip('Data', '09/01/2024') + chip('Documento', '22092022')
-             + chip('Produtor de Origem', 'DIOGO LOPES') + chip('Destino', 'FAZENDA MB') + chip('Embarque', 'EMB-010124') + chip('Sexo', 'AMBOS')
+             + chip('Produtor de Origem', 'CARLOS BRANDÃO') + chip('Destino', 'FAZENDA MB') + chip('Embarque', 'EMB-010124') + chip('Sexo', 'AMBOS')
              + f'</div></div></div><div class="{p}-rot-botoes"><button type="button">{ICO["maisb"]} Evento</button><button type="button">{ICO["check"]} Salvar</button></div>')
     acoes = f'<span class="{p}-subacoes"><button type="button">{ICO["lixo"]} Excluir</button><button type="button" class="is-escuro">{ICO["bandeira"]} Iniciar</button></span>'
     return app(p, 'Fazenda Treinamento', ('titulo', 'Edição de Rotina', acoes), corpo)
@@ -411,7 +411,8 @@ ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais 
            ('Venda de Animais', 'Venda de Animais')]
 # Fazenda Tavares: somente as rotinas pedidas (Pós Recepção do vídeo MBCURRAL1; D0 = início do protocolo de IATF)
 ROTINAS_TAVARES = [PC.ROTINA_RECEPCAO, PC.ROTINA_POS_RECEPCAO, ('D0', 'Aplicação Protocolo IATF &gt; Inserção no Lote de IATF &gt; Score Corpóreo'),
-                   ROTINAS[4], ROTINAS[5], ROTINAS[2]]
+                   ('D8', 'Conferência Lote de Estação de Monta &gt; Perda de Implante'),
+                   ROTINAS[4], ROTINAS[5], ROTINAS[2], ('Morte', 'Morte')]
 
 LISTA_TAV = ' data-lista="tavares"'
 
@@ -553,11 +554,13 @@ def campos_slot(p):
                                             + f'<span class="{p}-slot__link">Adicionar Score Corpóreo</span>'),
       'Inserção no Lote de IATF': dict(html=g(_chip(p, 'Lote de IATF', 'Lote 2', largo=True))),
       'Score Corpóreo': dict(html=g(_chip(p, 'Score Corpóreo', 'Ler', 'amarelo', largo=True))),
-      'Morte': dict(html=g(_chip(p, 'Data', 'Ler', 'amarelo'), _chip(p, 'Causa', 'Ler', 'amarelo'), _chip(p, 'Laudo', '', 'vazio'), _chip(p, 'Responsável', 'Diogo Lopes'))),
+      'Morte': dict(html=g(_chip(p, 'Data', 'Ler', 'amarelo'), _chip(p, 'Causa', 'Ler', 'amarelo'), _chip(p, 'Laudo', 'Ler', 'amarelo'), _chip(p, 'Responsável', 'CARLOS BRANDÃO'))),
       'Venda de Animais': dict(html=f'<div class="{p}-slot__grade {p}-slot__grade--3">' + _chip(p, 'Tipo Venda', 'NÃO IDENTIFI...') + _chip(p, 'Data', '09/01/2024') + _chip(p, 'Documento', '22092022')
-                               + _chip(p, 'Produtor de Origem', 'DIOGO LOPES') + _chip(p, 'Destino', 'FAZENDA MB') + _chip(p, 'Embarque', 'EMB-010124') + _chip(p, 'Sexo', 'AMBOS') + '</div>'),
+                               + _chip(p, 'Produtor de Origem', 'CARLOS BRANDÃO') + _chip(p, 'Destino', 'FAZENDA MB') + _chip(p, 'Embarque', 'EMB-010124') + _chip(p, 'Sexo', 'AMBOS') + '</div>'),
       'Conferência Lote de E.M.': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'Lote EM 2023/24', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
       'Confer. Por Lote Estação de Monta': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'Lote EM 2023/24', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
+      'Conferência Lote de Estação de Monta': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'NOVILHAS 1 2027', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
+      'Perda de Implante': dict(info=True, html=g(_chip(p, 'Perdeu?', 'Ler (Não)', 'amarelo'), _chip(p, 'Responsável', 'Ler (CARLOS BRANDÃO)', 'amarelo'))),
       'Sexagem': dict(html=g(_chip(p, 'Resultado', 'Ler', 'amarelo'), _chip(p, 'Responsável', 'MULTSOFT COM. ASS. MICRO'))),
       'Desmame': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo', largo=True))),
       'Parto': dict(info=True, html=_parto_slot(p, False)),
@@ -630,6 +633,8 @@ def tela_lotes_iatf(p):
     h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('titulo', 'Animais Por Lotes de IATF', ''), corpo, gaveta=True, vaca='nav:3')
     return h.replace(f'<button class="{p}-volta" type="button" aria-label="Voltar">', f'<button class="{p}-volta" type="button" data-acao="nav-volta:" aria-label="Voltar">')
 
+BARRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V5h3M17 5h3v2M20 17v2h-3M7 19H4v-2M7 9v6M10 9v6M13 9v6M16 9v6"/></svg>'
+
 def tela_leitura(p):
     """Execução da rotina: leitura do animal. O toque no campo preenche o animal fictício e habilita INICIAR."""
     troca = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>'
@@ -637,17 +642,19 @@ def tela_leitura(p):
     corpo = (f'<div class="{p}-ler"><small>Ler o</small><b>Próximo Animal</b></div>'
              f'<div class="{p}-leitura-cab"><label><span data-leitura-rotulo>Nome Usual</span> <b>*</b> <i class="{p}-info-v">i</i></label>'
              f'<button class="{p}-alterar" type="button" data-acao="nav:8">{troca} Alterar</button></div>'
-             f'<div class="{p}-leitura-campo"><input type="text" placeholder="Digite aqui..." aria-label="Identificação do animal" data-leitura data-sugestao="MB-001" autocomplete="off">'
+             f'<div class="{p}-leitura-linha"><div class="{p}-leitura-campo"><input type="text" placeholder="Digite aqui..." aria-label="Identificação do animal" data-leitura data-sugestao="MB-001" autocomplete="off">'
              f'<button class="{p}-bt" type="button" data-acao="picker-animal" aria-label="Buscar animal">{ICO["lupa"]}</button><button class="{p}-toque" type="button" data-acao="tocar-leitura" aria-label="Informar animal"></button></div>'
+             f'<button class="{p}-barra" type="button" data-acao="tocar-leitura" aria-label="Ler código de barras">{BARRA}</button></div>'
              f'<button class="{p}-check" type="button" data-acao="check-toggle" data-mostra="[data-retro]"><i>{check}</i>Fazer Lançamento Retroativo</button>'
              f'<div class="{p}-retro" data-retro style="display:none"><label>Data de Lançamento <b>*</b></label>'
              f'<div class="{p}-leitura-campo" data-retro-campo><span data-retro-data>Selecione a data...</span><button class="{p}-bt" type="button" data-acao="limpar-data" aria-label="Limpar">{ICO["lixo"]}</button>'
              f'<button class="{p}-toque" type="button" data-acao="calendario" aria-label="Selecionar data"></button></div>'
              f'<small>IMPORTANTE: Todos os dados serão lançados com a data definida acima.</small></div>'
              f'<button class="{p}-iniciar" type="button" data-acao="iniciar" disabled>INICIAR</button>'
-             f'<div class="{p}-separador"></div><p class="{p}-proc-t">Animais Processados:</p>'
-             f'<div class="{p}-proc"><div class="{p}-proc__cards"><div><small>Total Dia:<i>De 27/10/2026</i></small><b data-total>0</b></div><div><small>Total Sessão:<i>Desde 08:05:15</i></small><b data-total>0</b></div></div>'
-             f'<button class="{p}-proc__lupa" type="button" data-acao="nav:15" aria-label="Consultar">{ICO["lupa"]}</button></div><div style="height:4cqh;flex:0 0 auto"></div>')
+             f'<div class="{p}-separador"></div>'
+             f'<table class="{p}-procg"><thead><tr><th>Processamento</th><th>Total Dia<i>07/12/2026</i></th><th>Total Sessão<i>07/12/2026</i></th></tr></thead>'
+             f'<tbody><tr><td>Qtd Animais</td><td data-total>0</td><td data-total>0</td></tr><tr><td>Quant. Execuções</td><td data-total>0</td><td data-total>0</td></tr></tbody></table>'
+             f'<button class="{p}-procg-bt" type="button" data-acao="nav:15">{ICO["lupa"]} Ver animais</button><div style="height:4cqh;flex:0 0 auto"></div>')
     acoes = f'<span class="{p}-subacoes"><button type="button" aria-label="Ajuda">{ICO["ajuda"]}</button></span>'
     h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('titulo', 'Leitura do Animal', acoes), corpo, modal=PC.calendario(p), attrs=' data-proto', gaveta=True, vaca='nav:3')
     return h.replace(f'<button class="{p}-volta" type="button" aria-label="Voltar">', f'<button class="{p}-volta" type="button" data-acao="nav-volta:" aria-label="Voltar">')
@@ -687,7 +694,7 @@ def _volta_exec(p, h):
 
 def tela_diagnostico_exec(p):
     """2º evento da execução: Diagnóstico de Gestação (Negativo já escolhido, como na referência)."""
-    resp = campo(p, 'Responsável', 'DIOGO LOPES')
+    resp = campo(p, 'Responsável', 'CARLOS BRANDÃO')
     positivo = campo(p, 'Dias de Gestação', '148', False, True, bt=None) + radios(p, 'Avaliação Ovariana', ['Normal', 'Reabsorvendo', 'Gemelar'], 0) + resp + area(p, 'Observações', 'Escreva...')
     negativo = (radios(p, 'Avaliação Ovariana', ['Em Anestro', 'Corpo Lúteo', 'Folículo', 'Cisto'], 0)
                 + seg(p, 'Aplicar Protocolo?', ['Sim', 'Não'], 0, True) + resp + area(p, 'Observações', 'Escreva...'))
@@ -805,7 +812,7 @@ def tela_bluetooth(p):
               + seg(p, '', ['Sim', 'Não'], 0) + f'<div class="{p}-cg" style="margin:0"><div>{ck("Ler a Cria no Parto")}</div><div>{ck("Procedimento Obrigatório", True)}</div></div></fieldset>')
     balanca = (f'<fieldset class="{p}-carga-fs"><legend>Balança</legend><p class="{p}-bt-pergunta">Fazer Integração com Balança Eletrônica?</p>'
                + seg(p, '', ['Sim', 'Não'], 0).replace(f'class="{p}-campo"', f'class="{p}-campo" style="margin-bottom:.6cqh"') + '</fieldset>')
-    disp = [('RS420', '00:04:3E:46:7C:34', 'Bastão ALLFLEX RS420'), ('MULTSOFT-DIOGO', 'DC:21:48:2D:B1:E8', 'Balança TRUTEST EZIWEIGH7I'), ('Bastão Extra', 'DC:21:48:2D:B1:E8', 'ALLFLEX AWR250 AGRIDENT')]
+    disp = [('RS420', '00:04:3E:46:7C:34', 'Bastão ALLFLEX RS420'), ('MULTSOFT-TAB01', 'DC:21:48:2D:B1:E8', 'Balança TRUTEST EZIWEIGH7I'), ('Bastão Extra', 'DC:21:48:2D:B1:E8', 'ALLFLEX AWR250 AGRIDENT')]
     lista_d = ''.join(f'<div><span>{n}<small>{mac}</small></span><span>{d}</span></div>' for n, mac, d in disp)
     corpo = bastao + balanca + f'<p class="{p}-carga-t">Dispositivos Pareados</p><div class="{p}-disp"><div>Lista de Dispositivos</div>{lista_d}</div><div style="height:12cqh;flex:0 0 auto"></div>'
     fixo = f'<div class="{p}-fixo"><button type="button">{ICO["check"]} Salvar</button></div>'
@@ -851,7 +858,7 @@ def tela_config_avancadas(p):
 
 # telas de execução disponíveis por evento (nome na cadeia da rotina -> página do tablet)
 EXEC_PAGS = {'Entrada de Animais': 9, 'Diagnóstico de Gestação': 10, 'Aplicação Protocolo IATF': 11, 'Aplicação de Protocolo IATF': 11,
-             'Inserção no Lote de IATF': 12, 'Score Corpóreo': 13, 'Morte': 21, **PC.EXEC_NOVOS}
+             'Inserção no Lote de IATF': 12, 'Score Corpóreo': 13, 'Morte': 21, 'Conferência Lote de Estação de Monta': 0, 'Perda de Implante': 37, **PC.EXEC_NOVOS}
 
 def tela_morte_exec(p):
     """evento Morte na execução: data e causa preenchem ao toque, responsável fixo."""
@@ -859,10 +866,16 @@ def tela_morte_exec(p):
         ob = ' <b>*</b>' if obrig else ''
         return (f'<div class="{p}-campo" data-preenchivel><label>{rotulo}{ob}</label><div class="{p}-input {p}-input--toque"><span class="{p}-ph">Selecione</span>'
                 f'<button class="{p}-bt" type="button" aria-label="{rotulo}">{ICO[bt]}</button><button class="{p}-toque" type="button" data-acao="preencher:{valor}" aria-label="Selecionar {rotulo}"></button></div></div>')
-    corpo = (tit(p, 'Morte', info=False) + obs(p) + sel('Data', '27/10/2026', 'lixo', True) + sel('Causa', 'ACIDENTE', 'lupa')
-             + campo(p, 'Responsável', 'Diogo Lopes', False) + f'<button class="{p}-avancar" type="button" data-acao="exec-next">AVANÇAR</button>')
-    h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('execucao', '27/10/2026'), corpo,
-            _lado_exec(p, [('Último Peso', '23/07/2025 (2a10m)<br>438.00 kg<br>GMD: 0.01', 'amarela')]), gaveta=True, vaca='nav:3')
+    data = (f'<div class="{p}-campo" data-det-data><label>Data <b>*</b></label><div class="{p}-input {p}-input--toque"><span class="{p}-ph" data-cal-data>Selecione a data...</span>'
+            f'<button class="{p}-bt" type="button" data-acao="limpar-data" aria-label="Limpar">{ICO["lixo"]}</button>'
+            f'<button class="{p}-toque" type="button" data-acao="calendario" data-cal-ini="06/12/2026" aria-label="Selecionar data"></button></div></div>')
+    laudo = (f'<div class="{p}-campo"><label>Laudo</label><div class="{p}-input {p}-input--toque {p}-input--area">'
+             f'<textarea class="{p}-entrada" rows="3" placeholder="Digite" aria-label="Laudo" data-tap="Animal encontrado morto no pasto, sem sinais de ataque." autocomplete="off"></textarea>'
+             f'<button class="{p}-toque" type="button" data-acao="tap-fill" aria-label="Laudo"></button></div></div>')
+    corpo = (tit(p, 'Morte', info=False) + obs(p, 'Este evento é obrigatório') + data + PC.sel(p, 'Causa', 'causa_morte', True)
+             + PC.sel(p, 'Responsável', 'responsavel', False, valor=PC.RESP1) + laudo + f'<button class="{p}-avancar" type="button" data-acao="exec-next">AVANÇAR</button>')
+    h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('execucao', '<span data-exec-data>07/12/2026</span>'), corpo,
+            _lado_exec(p, [('Situação / Estado', 'Vazia', 'verde'), ('Último Peso', 'Não Identificado', 'amarela')]), modal=PC.calendario(p), gaveta=True, vaca='nav:3')
     return _volta_exec(p, h)
 
 # ---------------------------------------------------------------- eventos (texto do slide + tela)
@@ -902,7 +915,7 @@ EVENTOS = {
  'identificacao': dict(aria='Identificação Eletrônica', titulo='Identificação Eletrônica', tag='Estoque de Animais', linhas=1,
                       texto='Permite registrar o brinco<br>eletrônico dos animais com<br>o bastão leitor via aplicativo.', tela=lambda p, e='': tela_identificacao(p),
                       extra=cena_identificacao('tb')),
- 'prototipo':    dict(aria='Protótipo App MB Curral: Coleta OFF-line de Dados', proto=True, topo='Protótipo App MB Curral',
+ 'prototipo':    dict(aria='Simulador App MB Curral: Coleta OFF-line de Dados', proto=True, topo='Simulador App MB Curral',
                       titulo='Coleta OFF-line de<br>Dados Reprodutivos', texto='Facilidade de uso com<br>rotinas padronizadas e<br>eventos configuráveis.', tela=lambda p, e='': tela_prototipo(p),
                       blocos=bloco_faltantes('tb') + bloco_rotina('tb')),
  'trat_iatf':    dict(aria='Aplicação de Tratamento IATF', titulo='Aplicação de<br>Tratamento IATF', tag='Reprodução', linhas=2,

@@ -22,6 +22,8 @@ LISTAS = {
                  'CONFERIR CHIP ELETRÔNICO', 'CONFERIR SEXO', 'CONFIRMAR LOCALIDADE', 'DESCARTE', 'VERIFICAR DIAS DE GESTAÇÃO'],
  'vacina': ['POLIGUARD FC', 'DECTOMAX', 'AFTOSA', 'BRUCELOSE B19', 'CLOSTRIDIOSE', 'RAIVA', 'IVOMEC GOLD'],
  'responsavel': [RESP1, RESP2, 'MARCOS VIEIRA', 'JOÃO PEDRO LIMA', 'ANA PAULA REIS'],
+ 'causa_morte': ['ABATE PARA CONSUMO NA PROPRIEDADE', 'ACIDENTE', 'ACIDENTE OFÍDICO', 'AFOGAMENTO/ATOLAMENTO', 'ANAPLASMOSE/BABESIOSE', 'ATAQUE DE ONÇA', 'BOTULISMO',
+                 'BRUCELOSE', 'CHOQUE ELÉTRICO', 'CLOSTRIDIOSE', 'DESIDRATAÇÃO', 'INTOXICAÇÃO POR PLANTA', 'PNEUMONIA', 'RAIO', 'TIMPANISMO', 'TRISTEZA PARASITÁRIA'],
  'tipo_parto': ['Normal', 'Puxado', 'Cesariana', 'Aborto', 'Morte Embrionária'],
  'situacao_cria': ['Vivo', 'Descartado', 'Natimorto'],
  'tamanho': ['Pequeno', 'Médio', 'Grande'],
@@ -233,11 +235,22 @@ def tela_cria(p):
 def listas_json():
     return '<script type="application/json" data-listas>' + json.dumps(LISTAS, ensure_ascii=False) + '</script>'
 
+def tela_perda_implante(p):
+    """evento Perda de Implante do D8 (vídeo MBCURRAL - D8): Perdeu? e responsável."""
+    lado_h = lado(p, '<span data-exec-id>MB-001</span>', [('Sexo / Tipo', 'Fêmea / Receptora'), ('Raça / G. Sangue', 'NELORE / NI'), ('Data nascimento (Idade)', '01/01/2015 (11a11m)'),
+                                                           ('Ordem', 'Secundípara'), ('Situação / Estado', 'Vazia / Parida'), ('Pasto', 'Não Informado')],
+                  [('Lote de IATF (Protocolo)', 'INSERÇÃO IMPLANTE (D8) em 05/12', 'verde'), ('Manejo atual', 'D8', 'verde'),
+                   ('Medicamentos do protocolo', 'ECP - 2ML<br>SINCRO ECG - 2ML<br>2,5ML PROSTAGLANDINA - 2,5ML', 'verde'), ('Implante', 'Retirada: 9 Horas', 'verde'),
+                   ('Último parto', 'Normal - 27/01/2025', 'verde'), ('Último Peso', '27/11/2026 (0m)<br>440.00 Kg<br>GMD: -0.01', 'amarela')], ficha=True)
+    corpo = (tit(p, 'Perda de Implante') + obs(p) + seg(p, 'Perdeu?', ['Não', 'Sim'], 0, True) + sel(p, 'Responsável', 'responsavel', True, valor=RESP1) + avancar(p))
+    h = app(p, FAZ, ('execucao', '<span data-exec-data>07/12/2026</span>'), corpo, lado_h, gaveta=True, vaca='nav:3')
+    return _volta(p, h)
+
 def paginas(p):
     """páginas 22 a 34 do protótipo: data-texto="manter" preserva o texto do slide (seletor e ficha)."""
     pags = [(22, tela_picker(p), ' data-texto="manter"'), (23, tela_ficha(p), ' data-texto="manter"'), (24, tela_tipo_acao(p), ''),
             (25, tela_alteracao(p), ' data-texto="rotina"'), (26, tela_lote_aval(p), ' data-texto="rotina"'), (27, tela_lote_final(p), ' data-texto="rotina"'),
             (28, tela_lote_alim(p), ' data-texto="rotina"'), (29, tela_pesagem_rec(p), ' data-texto="rotina"'), (30, tela_apartacao(p), ' data-texto="rotina"'),
             (31, tela_medicao(p), ' data-texto="rotina"'), (32, tela_inventario_rec(p), ' data-texto="rotina"'), (33, tela_advertencia(p), ' data-texto="rotina"'),
-            (34, tela_vacinacao_rec(p), ' data-texto="rotina"'), (35, tela_parto(p), ' data-texto="rotina"'), (36, tela_cria(p), ' data-texto="manter"')]
+            (34, tela_vacinacao_rec(p), ' data-texto="rotina"'), (35, tela_parto(p), ' data-texto="rotina"'), (36, tela_cria(p), ' data-texto="manter"'), (37, tela_perda_implante(p), ' data-texto="rotina"')]
     return listas_json() + ''.join(f'<div class="{p}-pag" data-pag="{n}"{a}>{h}</div>' for n, h, a in pags)
