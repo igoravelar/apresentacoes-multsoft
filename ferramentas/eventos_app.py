@@ -398,6 +398,15 @@ def cena_identificacao(p):
             f'          <i class="{p}-onda"></i>\n'
             f'        </div>\n')
 
+def cena_leitor(p):
+    """simulador: bastão RS420 à esquerda do tablet e a cabeça do boi à direita; aparecem na leitura por Identificação Eletrônica."""
+    return (f'        <div class="{p}-lei" data-lei>\n'
+            f'          <div class="{p}-lei__boi" aria-hidden="true"><img src="assets/confinamento/ident-boi.webp?v=4" alt=""></div>\n'
+            f'          <button class="{p}-lei__bas" type="button" data-lei-bastao aria-label="Ler o brinco com o bastão"><img src="assets/confinamento/bastao-rs420.webp?v=1" alt="">'
+            f'<i class="{p}-lei__visor"></i><i class="{p}-lei__led"></i><i class="{p}-lei__ponta"></i></button>\n'
+            f'          <i class="{p}-lei__onda" aria-hidden="true"></i>\n'
+            f'        </div>\n')
+
 FAZENDAS = ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA TAVARES', 'FAZENDA RIO VERDE', 'FAZENDA TRÊS BARRAS']
 ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais &gt; Identificação Eletrônica &gt; Movimentação entre Pastos &gt; Pesagens &gt; Vacinação'),
            ('Inventário, Pesagem e Vacinação', 'Inventário &gt; Pesagem &gt; Vacinação e Vermífugos'),
@@ -412,7 +421,7 @@ ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais 
 # Fazenda Tavares: somente as rotinas pedidas (Pós Recepção do vídeo MBCURRAL1; D0 = início do protocolo de IATF)
 ROTINAS_TAVARES = [PC.ROTINA_RECEPCAO, PC.ROTINA_POS_RECEPCAO, ('D0', 'Aplicação Protocolo IATF &gt; Inserção no Lote de IATF &gt; Score Corpóreo'),
                    ('D8', 'Conferência Lote de Estação de Monta &gt; Perda de Implante'),
-                   ROTINAS[4], ROTINAS[5], ROTINAS[2], ('Morte', 'Morte')]
+                   ROTINAS[4], ROTINAS[5], ROTINAS[2], ('Morte', 'Morte'), ('Venda com peso', 'Pesagem &gt; Venda de Animais')]
 
 LISTA_TAV = ' data-lista="tavares"'
 
@@ -555,8 +564,11 @@ def campos_slot(p):
       'Inserção no Lote de IATF': dict(html=g(_chip(p, 'Lote de IATF', 'Lote 2', largo=True))),
       'Score Corpóreo': dict(html=g(_chip(p, 'Score Corpóreo', 'Ler', 'amarelo', largo=True))),
       'Morte': dict(html=g(_chip(p, 'Data', 'Ler', 'amarelo'), _chip(p, 'Causa', 'Ler', 'amarelo'), _chip(p, 'Laudo', 'Ler', 'amarelo'), _chip(p, 'Responsável', 'CARLOS BRANDÃO'))),
-      'Venda de Animais': dict(html=f'<div class="{p}-slot__grade {p}-slot__grade--3">' + _chip(p, 'Tipo Venda', 'NÃO IDENTIFI...') + _chip(p, 'Data', '09/01/2024') + _chip(p, 'Documento', '22092022')
-                               + _chip(p, 'Produtor de Origem', 'CARLOS BRANDÃO') + _chip(p, 'Destino', 'FAZENDA MB') + _chip(p, 'Embarque', 'EMB-010124') + _chip(p, 'Sexo', 'AMBOS') + '</div>'),
+      'Venda de Animais': dict(html=f'<div class="{p}-slot__grade {p}-slot__grade--3">' + _chip(p, 'Tipo Venda', 'VENDA - ABATE') + _chip(p, 'Data', '07/12/2026') + _chip(p, 'Documento', '07122026')
+                               + _chip(p, 'Sexo', 'Ambos') + _chip(p, 'Produtor Origem', '', 'vazio') + _chip(p, 'Destino', 'FRIGORÍFICO BOM CORTE')
+                               + _chip(p, 'Embarque', 'Ler', 'amarelo') + _chip(p, 'Qtd Animais', '2') + '</div>'),
+      # Venda com peso (vídeo MBCURRAL - VENDA COM PESO): a pesagem não pergunta a cada leitura
+      'Venda com peso|Pesagem': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo'), _chip(p, 'Perguntar a cada leitura', 'Não'))),
       'Conferência Lote de E.M.': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'Lote EM 2023/24', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
       'Confer. Por Lote Estação de Monta': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'Lote EM 2023/24', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
       'Conferência Lote de Estação de Monta': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'NOVILHAS 1 2027', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
@@ -633,6 +645,7 @@ def tela_lotes_iatf(p):
     h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('titulo', 'Animais Por Lotes de IATF', ''), corpo, gaveta=True, vaca='nav:3')
     return h.replace(f'<button class="{p}-volta" type="button" aria-label="Voltar">', f'<button class="{p}-volta" type="button" data-acao="nav-volta:" aria-label="Voltar">')
 
+SYNC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8M20 20v-4.5h-4.5"/></svg>'
 BARRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V5h3M17 5h3v2M20 17v2h-3M7 19H4v-2M7 9v6M10 9v6M13 9v6M16 9v6"/></svg>'
 
 def tela_leitura(p):
@@ -645,6 +658,9 @@ def tela_leitura(p):
              f'<div class="{p}-leitura-linha"><div class="{p}-leitura-campo"><input type="text" placeholder="Digite aqui..." aria-label="Identificação do animal" data-leitura data-sugestao="MB-001" autocomplete="off">'
              f'<button class="{p}-bt" type="button" data-acao="picker-animal" aria-label="Buscar animal">{ICO["lupa"]}</button><button class="{p}-toque" type="button" data-acao="tocar-leitura" aria-label="Informar animal"></button></div>'
              f'<button class="{p}-barra" type="button" data-acao="tocar-leitura" aria-label="Ler código de barras">{BARRA}</button></div>'
+             f'<div class="{p}-bst" data-bst="off" data-ident-so><button class="{p}-bst__off" type="button" data-acao="bastao-conectar"><b>Bastão não conectado</b><u>Clique aqui para reconectar</u></button>'
+             f'<span class="{p}-bst__con"><i class="{p}-bst__giro"></i>Conectando ao bastão...</span><span class="{p}-bst__ok">{SYNC} Bastão conectado</span></div>'
+             f'<button class="{p}-check {p}-check--reid" type="button" data-acao="check-toggle" data-ident-so><i>{check}</i>Reidentificação Eletrônica</button>'
              f'<button class="{p}-check" type="button" data-acao="check-toggle" data-mostra="[data-retro]"><i>{check}</i>Fazer Lançamento Retroativo</button>'
              f'<div class="{p}-retro" data-retro style="display:none"><label>Data de Lançamento <b>*</b></label>'
              f'<div class="{p}-leitura-campo" data-retro-campo><span data-retro-data>Selecione a data...</span><button class="{p}-bt" type="button" data-acao="limpar-data" aria-label="Limpar">{ICO["lixo"]}</button>'
@@ -654,7 +670,8 @@ def tela_leitura(p):
              f'<div class="{p}-separador"></div>'
              f'<table class="{p}-procg"><thead><tr><th>Processamento</th><th>Total Dia<i>07/12/2026</i></th><th>Total Sessão<i>07/12/2026</i></th></tr></thead>'
              f'<tbody><tr><td>Qtd Animais</td><td data-total>0</td><td data-total>0</td></tr><tr><td>Quant. Execuções</td><td data-total>0</td><td data-total>0</td></tr></tbody></table>'
-             f'<button class="{p}-procg-bt" type="button" data-acao="nav:15">{ICO["lupa"]} Ver animais</button><div style="height:4cqh;flex:0 0 auto"></div>')
+             f'<button class="{p}-procg-bt" type="button" data-acao="nav:15">{ICO["lupa"]} Ver animais</button><div style="height:4cqh;flex:0 0 auto"></div>'
+             f'<div class="{p}-toast {p}-toast--emb" data-toast-emb>Quantidade de Animais por Embarque atingido (2)</div>')
     acoes = f'<span class="{p}-subacoes"><button type="button" aria-label="Ajuda">{ICO["ajuda"]}</button></span>'
     h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('titulo', 'Leitura do Animal', acoes), corpo, modal=PC.calendario(p), attrs=' data-proto', gaveta=True, vaca='nav:3')
     return h.replace(f'<button class="{p}-volta" type="button" aria-label="Voltar">', f'<button class="{p}-volta" type="button" data-acao="nav-volta:" aria-label="Voltar">')
@@ -917,7 +934,7 @@ EVENTOS = {
                       extra=cena_identificacao('tb')),
  'prototipo':    dict(aria='Simulador App MB Curral: Coleta OFF-line de Dados', proto=True, topo='Simulador App MB Curral',
                       titulo='Coleta OFF-line de<br>Dados Reprodutivos', texto='Facilidade de uso com<br>rotinas padronizadas e<br>eventos configuráveis.', tela=lambda p, e='': tela_prototipo(p),
-                      blocos=bloco_faltantes('tb') + bloco_rotina('tb')),
+                      blocos=bloco_faltantes('tb') + bloco_rotina('tb') + cena_leitor('tb')),
  'trat_iatf':    dict(aria='Aplicação de Tratamento IATF', titulo='Aplicação de<br>Tratamento IATF', tag='Reprodução', linhas=2,
                       texto='Utilizado como<br>possibilidade de aplicar<br>tratamentos específicos<br>de IATF em alguns<br>animais.', tela=lambda p, e='': tela_trat_iatf(p)),
 }

@@ -399,6 +399,50 @@ def css(p='tb'):
   .{p}-nota button{{border:0;background:transparent;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}}
   .{p}-ident span{{letter-spacing:.04em;}}
 
+  /* ===== simulador: leitura por Identificação Eletrônica (bastão RS420 à esquerda, boi à direita do tablet) ===== */
+  .{p}-lei{{position:absolute;inset:0;pointer-events:none;z-index:5;}}
+  .{p}-lei__boi{{position:absolute;left:82.6%;top:57%;width:25%;opacity:0;translate:16cqw 0;transform-origin:70% 95%;
+    transition:opacity .5s ease,translate .9s cubic-bezier(.22,.78,.28,1);}}
+  .{p}-lei__boi img{{display:block;width:100%;height:auto;filter:drop-shadow(-.6cqw .8cqh 1.2cqh rgba(0,0,0,.28));}}
+  .{p}-lei__bas{{position:absolute;left:40.5%;top:78%;width:29%;padding:0;border:0;background:transparent;cursor:pointer;opacity:0;rotate:140deg;translate:-14cqw 8cqw;
+    transition:opacity .5s ease,translate .9s cubic-bezier(.4,0,.2,1);}}
+  .{p}-lei__bas img{{display:block;width:100%;height:auto;filter:drop-shadow(0 -.6cqh .9cqh rgba(0,0,0,.3));}}
+  .{p}-lei.is-on .{p}-lei__boi{{opacity:1;translate:0 0;transition-delay:.25s;}}
+  .{p}-lei.is-on .{p}-lei__bas{{opacity:1;translate:0 0;pointer-events:auto;}}
+  .{p}-lei.is-on.is-no-boi .{p}-lei__bas{{translate:var(--lei-dx,0) var(--lei-dy,0);transition-delay:0s;}}
+  .{p}-lei.is-on.is-troca .{p}-lei__boi{{opacity:0;translate:16cqw 0;transition-delay:0s;}}
+  .{p}:not(.is-active) .{p}-lei{{display:none;}}
+  .{p}-lei.is-on:not(.is-no-boi):not(.is-ocupado) .{p}-lei__bas:hover{{filter:brightness(1.08);}}
+  .{p}-lei.is-on:not(.is-ocupado) .{p}-lei__bas{{animation:{p}leiChama 2.4s ease-in-out 1.4s infinite;}}
+  @keyframes {p}leiChama{{0%,100%{{scale:1;}}50%{{scale:1.03;}}}}
+  .{p}-lei__visor{{position:absolute;left:52.4%;top:11%;width:5.8%;height:50%;border-radius:.2cqw;background:rgba(170,255,140,0);transition:background .4s ease,box-shadow .4s ease;}}
+  .{p}-lei.is-ligado .{p}-lei__visor{{background:rgba(185,255,150,.55);box-shadow:0 0 .8cqw rgba(160,255,120,.6);}}
+  .{p}-lei__led{{position:absolute;left:60.1%;top:63.3%;width:1.5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#2a2a2a;}}
+  .{p}-lei.is-ligado .{p}-lei__led{{background:#2f7d24;}}
+  .{p}-lei.is-lendo .{p}-lei__led{{animation:{p}leiLed .22s steps(2) 6;}}
+  @keyframes {p}leiLed{{0%{{background:#6dff45;box-shadow:0 0 .7cqw .25cqw rgba(109,255,69,.95),0 0 1.8cqw .5cqw rgba(109,255,69,.5);}}100%{{background:#2a2a2a;box-shadow:none;}}}}
+  .{p}-lei__ponta{{position:absolute;left:1%;top:50%;width:1px;height:1px;}}
+  .{p}-lei__onda{{position:absolute;left:var(--onda-x,0);top:var(--onda-y,0);width:3cqw;aspect-ratio:1;border-radius:50%;border:.3cqw solid rgba(109,255,69,.9);translate:-50% -50%;opacity:0;}}
+  .{p}-lei.is-lendo .{p}-lei__onda{{animation:{p}onda .7s ease-out 2;}}
+  .{p}-lei.is-lendo .{p}-lei__boi{{animation:{p}boiBalanca .7s ease-in-out;}}
+  /* estado do bastão e Reidentificação na tela de leitura (somente na Identificação Eletrônica) */
+  .{p}:not(.is-ident) [data-ident-so]{{display:none !important;}}
+  .{p}.is-ident .{p}-barra{{display:none;}}
+  .{p}.is-ident .{p}-leitura-campo{{margin-bottom:1.6cqh;}}
+  .{p}.is-ident .{p}-pag[data-pag="7"] .{p}-check{{margin-bottom:2.4cqh;}}
+  .{p}.is-ident .{p}-pag[data-pag="7"] .{p}-check:not(.{p}-check--reid){{margin-bottom:4cqh;}}
+  .{p}-bst{{margin:0 7cqw 2.6cqh;font-size:2.5cqw;line-height:1.35;flex:0 0 auto;text-align:center;}}
+  .{p}-bst > *{{display:none;}}
+  .{p}-bst[data-bst="off"] .{p}-bst__off,.{p}-bst[data-bst="con"] .{p}-bst__con,.{p}-bst[data-bst="ok"] .{p}-bst__ok{{display:inline-flex;}}
+  .{p}-bst__off{{flex-direction:column;align-items:center;border:0;background:transparent;padding:0;font:inherit;color:#d32f2f;cursor:pointer;}}
+  .{p}-bst__off b{{font-weight:600;}}
+  .{p}-bst__con{{align-items:center;gap:1.4cqw;color:#666;}}
+  .{p}-bst__giro{{width:2.8cqw;height:2.8cqw;border-radius:50%;border:.45cqw solid #cfe3c6;border-top-color:#4f8a3f;animation:{p}giro .8s linear infinite;}}
+  @keyframes {p}giro{{to{{rotate:360deg;}}}}
+  .{p}-bst__ok{{align-items:center;gap:1.2cqw;color:#3f8a2f;font-weight:600;}}
+  .{p}-bst__ok svg{{width:3.2cqw;height:3.2cqw;}}
+  .{p}-toast--emb{{bottom:auto;top:18cqh;width:76%;text-align:center;font-size:2.4cqw;z-index:30;}}
+
   /* ===== protótipo: barra do app mais alta (≈ +20px em 1080p), logo e ícones maiores ===== */
   .{p}--proto .{p}-appbar{{height:6.6cqh;padding:0 2.2cqw;gap:2cqw;}}
   .{p}--proto .{p}-applogo{{height:4.3cqh;}}
@@ -892,7 +936,7 @@ def app(p, fazenda, sub, corpo, lado_html='', modal='', attrs='', gaveta=False, 
             f'<div class="{cl}">{lado_html}<div class="{p}-form">{corpo}</div></div>{modal}</div>')
 
 # ======================================================================= slide
-ACOES = ('ir:', 'nav:', 'nav-volta:', 'popup:', 'focar', 'evt-toggle', 'evt-continuar', 'slot-excluir', 'slot-excluir-sim', 'rotina-salvar', 'rotina-salvar-sim', 'rotina-editar', 'rotina-nova', 'rotina-executar', 'tocar-leitura', 'iniciar', 'exec-next', 'preencher:', 'leitura-opcao', 'check-toggle', 'protocolo-preencher', 'lote-preencher', 'proximo-animal', 'gaveta', 'gaveta-fechar', 'gaveta-inicio', 'gaveta-ir:', 'acordeao', 'vendas-detalhe', 'fechar', 'remover', 'abrir-cria', 'fechar-cria', 'salvar-cria', 'tocar-peso', 'reconectar', 'picker', 'limpar-campo', 'limpar-data', 'remover-linha', 'tap-fill', 'confirma-avancar', 'ficha', 'acao-tipo:', 'acao-ok', 'calendario', 'dia', 'cal-selecionar', 'carga-salvar', 'rotina-iniciar', 'cal-mes:', 'picker-animal', 'cria-nova', 'cria-salvar', 'cria-salvar-ok', 'parto-avancar', 'rotina-salvar-nao', 'rotina-voltar', 'acao-ler-ok')
+ACOES = ('ir:', 'nav:', 'nav-volta:', 'popup:', 'focar', 'evt-toggle', 'evt-continuar', 'slot-excluir', 'slot-excluir-sim', 'rotina-salvar', 'rotina-salvar-sim', 'rotina-editar', 'rotina-nova', 'rotina-executar', 'tocar-leitura', 'iniciar', 'exec-next', 'preencher:', 'leitura-opcao', 'check-toggle', 'protocolo-preencher', 'lote-preencher', 'proximo-animal', 'gaveta', 'gaveta-fechar', 'gaveta-inicio', 'gaveta-ir:', 'acordeao', 'vendas-detalhe', 'fechar', 'remover', 'abrir-cria', 'fechar-cria', 'salvar-cria', 'tocar-peso', 'reconectar', 'picker', 'limpar-campo', 'limpar-data', 'remover-linha', 'tap-fill', 'confirma-avancar', 'ficha', 'acao-tipo:', 'acao-ok', 'calendario', 'dia', 'cal-selecionar', 'carga-salvar', 'rotina-iniciar', 'cal-mes:', 'picker-animal', 'cria-nova', 'cria-salvar', 'cria-salvar-ok', 'parto-avancar', 'rotina-salvar-nao', 'rotina-voltar', 'acao-ler-ok', 'bastao-conectar')
 
 def desativa_sem_acao(tela_html):
     """Botões da tela do app sem comportamento programado ficam disabled: não piscam, não mostram a mãozinha
@@ -1013,7 +1057,7 @@ def js(p='tb'):
       const tela = sec.querySelector('.{p}-tela');
       /* leitura do animal: campo começa vazio, o toque preenche o animal fictício e habilita INICIAR */
       const habilitaIniciar = () => {{ const inp = tela.querySelector('[data-leitura]'); if(!inp) return; const ok = !!inp.value.trim(); tela.querySelectorAll('[data-acao="iniciar"]').forEach(x => x.disabled = !ok); inp.closest('.{p}-leitura-campo').classList.toggle('is-preenchido', ok); }};
-      const preencheLeitura = () => {{ const inp = tela.querySelector('[data-leitura]'); if(!inp) return; if(!inp.value.trim()) inp.value = inp.dataset.sugestao || ''; habilitaIniciar(); inp.focus(); }};
+      const preencheLeitura = () => {{ const inp = tela.querySelector('[data-leitura]'); if(!inp) return; if(sec.classList.contains('is-ident')){{ inp.blur(); lerBastao(); return; }} if(!inp.value.trim()) inp.value = inp.dataset.sugestao || ''; habilitaIniciar(); inp.focus(); }};
       tela.querySelectorAll('[data-leitura]').forEach(inp => {{ ['pointerdown', 'focus'].forEach(ev => inp.addEventListener(ev, preencheLeitura)); inp.addEventListener('input', habilitaIniciar); }});
       tela.querySelectorAll('[data-filtro-opcao]').forEach(inp => inp.addEventListener('input', () => {{
         const q = inp.value.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(); const pag = inp.closest('.{p}-pag');
@@ -1072,11 +1116,40 @@ def js(p='tb'):
           return '<li><i>' + (k + 1) + '</i>' + s.n + ICONE_OK + '</li>' + det;
         }}).join(''));
       }};
+      /* ---- bastão eletrônico (simulador): conectar, aproximar do brinco, piscar o LED e preencher a identificação ---- */
+      const lei = sec.querySelector('[data-lei]');
+      const estadoBastao = st => {{ tela._bst = st; tela.querySelectorAll('[data-bst]').forEach(x => x.dataset.bst = st); if(lei) lei.classList.toggle('is-ligado', st === 'ok'); }};
+      const conectaBastao = fim => {{
+        if(tela._bst === 'ok'){{ if(fim) fim(); return; }}
+        if(tela._bst === 'con') return;
+        estadoBastao('con'); setTimeout(() => {{ estadoBastao('ok'); if(fim) setTimeout(fim, 350); }}, 1400);
+      }};
+      const atualizaLeitor = dest => {{ if(lei) lei.classList.toggle('is-on', sec.classList.contains('is-ident') && dest === '7'); }};
+      const lerBastao = () => {{
+        const inp = tela.querySelector('[data-leitura]'), pg = tela.querySelector('.{p}-pag.is-ativa');
+        if(!lei || !inp || !pg || pg.dataset.pag !== '7' || lei.classList.contains('is-ocupado') || inp.value.trim()) return;
+        lei.classList.add('is-ocupado');
+        conectaBastao(() => {{
+          const r = sec.getBoundingClientRect(), k = sec.offsetWidth / r.width;
+          const pt = lei.querySelector('.{p}-lei__ponta').getBoundingClientRect(), boi = lei.querySelector('.{p}-lei__boi').getBoundingClientRect();
+          const brinco = {{x: boi.left + boi.width*0.137, y: boi.top + boi.height*0.359}};
+          lei.style.setProperty('--lei-dx', ((brinco.x - pt.left) * k - sec.offsetWidth*.012) + 'px');
+          lei.style.setProperty('--lei-dy', ((brinco.y - pt.top) * k + sec.offsetHeight*.02) + 'px');
+          lei.style.setProperty('--onda-x', (brinco.x - r.left) * k + 'px'); lei.style.setProperty('--onda-y', (brinco.y - r.top) * k + 'px');
+          lei.classList.add('is-no-boi');
+          setTimeout(() => lei.classList.add('is-lendo'), 1000);
+          setTimeout(() => {{ inp.value = '9820004' + String(Math.floor(Math.random()*1e8)).padStart(8, '0'); habilitaIniciar(); }}, 1500);
+          setTimeout(() => lei.classList.remove('is-lendo', 'is-no-boi'), 2600);
+          setTimeout(() => lei.classList.remove('is-ocupado'), 3500);
+        }});
+      }};
+      if(lei) lei.querySelector('[data-lei-bastao]').addEventListener('click', e => {{ e.stopPropagation(); lerBastao(); }});
       const novoAnimal = () => {{ const inp = tela.querySelector('[data-leitura]'); if(!inp) return; tela._animalN = (tela._animalN || 100) + 1 + Math.floor(Math.random() * 37);
         inp.dataset.sugestao = 'MB-' + String(tela._animalN).padStart(3, '0'); }};
       const executa = (titulo, nomes) => {{   // monta a sequência de telas da rotina e abre a leitura do animal
         const EXEC = JSON.parse(tela.querySelector('[data-exec-pags]').textContent);
         const seq = nomes.filter(n => EXEC[n]).map(n => ({{n, p: String(EXEC[n])}})); tela._resNomes = nomes.filter(n => EXEC[n] !== undefined);
+        tela._semPergunta = titulo === 'Venda com peso'; tela._vendas = 0;
         tela._seq = seq; tela._etapaDe = {{'7': 0, '14': seq.length + 1}}; seq.forEach((s, k) => tela._etapaDe[s.p] = k + 1);
         sec.querySelectorAll('[data-etapas]').forEach(ul => {{ ul.innerHTML = ['Leitura do Animal'].concat(seq.map(s => s.n), ['Resumo da Rotina']).map(n => '<li><i></i>' + n + '</li>').join(''); ul.classList.toggle('is-compacta', seq.length > 5); }});
         sec.querySelectorAll('[data-rotina-titulo]').forEach(x => x.textContent = '\u201c' + titulo + '\u201d:');
@@ -1093,7 +1166,8 @@ def js(p='tb'):
         if(!prox || prox === atual || tela.dataset.animando) return;
         tela.dataset.animando = '1'; mostraTexto(prox); fechaPopups();
         if(dest === '14') montaResumo();
-        if(!volta) prox.querySelectorAll('.{p}-modal[data-popup="entrada"]').forEach(m => m.classList.add('is-aberto'));
+        atualizaLeitor(dest);
+        if(!volta && !(tela._semPergunta && dest === '29')) prox.querySelectorAll('.{p}-modal[data-popup="entrada"]').forEach(m => m.classList.add('is-aberto'));
         prox.classList.add('is-ativa', volta ? '{p}-pag--entra-esq' : '{p}-pag--entra-dir');
         atual.classList.add(volta ? '{p}-pag--sai-dir' : '{p}-pag--sai-esq');
         setTimeout(() => {{
@@ -1118,7 +1192,7 @@ def js(p='tb'):
       }};
       const adicionaSlot = (lista, campos, n, cfg) => {{
         if(lista.querySelector('.{p}-slot[data-nome="' + CSS.escape(n) + '"]')) return;
-        const c = (cfg && campos[n + '@cfg']) || campos[n] || campos['*'];
+        const c = (cfg && (campos[cfg + '|' + n] || campos[n + '@cfg'])) || campos[n] || campos['*'];
         lista.insertAdjacentHTML('beforeend', '<div class="{p}-slot" data-nome="' + n + '"><div class="{p}-slot__alca">' + ICONE_ALCA + '</div><div class="{p}-slot__conteudo">'
           + '<div class="{p}-slot__cab"><span data-ordem>1°</span> ' + n + (c.info ? ' <i class="{p}-info-v">i</i>' : '') + '<button class="{p}-slot__lixo" type="button" data-acao="slot-excluir" aria-label="Excluir evento">' + ICONE_LIXO + '</button></div>'
           + c.html + '</div></div>');
@@ -1412,13 +1486,15 @@ def js(p='tb'):
           const c = b.closest('.{p}-campo'); c.classList.add('is-preenchido'); c.querySelectorAll('span').forEach(s => {{ s.textContent = acao.slice(10); s.classList.remove('{p}-ph'); }}); return;
         }}
         if(acao === 'tocar-leitura'){{ preencheLeitura(); return; }}
-        if(acao === 'iniciar'){{ const idv = (tela.querySelector('[data-leitura]') || {{}}).value || 'MB-001';
+        if(acao === 'iniciar'){{ const li = tela.querySelector('[data-leitura]') || {{dataset: {{}}}}, idv = (sec.classList.contains('is-ident') ? li.dataset.sugestao : li.value) || 'MB-001';
           tela.querySelectorAll('[data-exec-id]').forEach(x => x.textContent = idv); tela.querySelectorAll('input[data-exec-input]').forEach(x => x.value = idv);
-          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || '27/10/2026');
+          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || (tela.dataset.lista === 'tavares' ? '07/12/2026' : '27/10/2026'));
           const seq = tela._seq || []; irPara(seq[0] ? seq[0].p : '14', false); return; }}
         if(acao === 'leitura-opcao'){{   // escolhe o tipo de leitura e volta para a tela de leitura
           b.parentElement.querySelectorAll('.{p}-opcao').forEach(x => x.classList.toggle('is-sel', x === b));
           tela.querySelectorAll('[data-leitura-rotulo]').forEach(x => x.textContent = b.dataset.nome);
+          const ident = b.dataset.nome === 'Identificação Eletrônica'; sec.classList.toggle('is-ident', ident);
+          tela.querySelectorAll('[data-leitura]').forEach(x => {{ x.value = ''; x.placeholder = ident ? 'Aproxime o bastão do brinco...' : 'Digite aqui...'; }}); habilitaIniciar();
           irPara('7', true); return;
         }}
         if(acao === 'check-toggle'){{ b.classList.toggle('is-marcado'); const alvo = b.dataset.mostra ? tela.querySelector(b.dataset.mostra) : null; if(alvo) alvo.style.display = b.classList.contains('is-marcado') ? '' : 'none'; return; }}
@@ -1441,6 +1517,9 @@ def js(p='tb'):
           tela.querySelectorAll('[data-cal-data]').forEach(s => {{ s.textContent = 'Selecione a data...'; s.classList.add('{p}-ph'); s.classList.remove('is-preenchido'); }});
           tela.querySelectorAll('[data-passos] [data-ph]').forEach(s => {{ s.dataset.valor = ''; s.textContent = s.dataset.ph; s.classList.add('{p}-ph'); }});
           const inp = tela.querySelector('[data-leitura]'); if(inp){{ inp.value = ''; novoAnimal(); habilitaIniciar(); }}
+          if((tela._seq || []).some(s => s.n === 'Venda de Animais')){{ tela._vendas = (tela._vendas || 0) + 1;
+            if(tela._vendas % 2 === 0) setTimeout(() => {{ const ts = tela.querySelector('[data-toast-emb]'); if(ts){{ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 2600); }} }}, 450); }}
+          if(lei && sec.classList.contains('is-ident')){{ lei.classList.add('is-troca'); setTimeout(() => lei.classList.remove('is-troca'), 700); }}
           tela._hist = []; irPara('7', true); return;
         }}
         if(acao === 'rotina-editar'){{   // abre a edição com o título e os eventos da rotina escolhida
@@ -1450,9 +1529,10 @@ def js(p='tb'):
           tela.querySelectorAll('.{p}-evt').forEach(e => e.classList.toggle('is-marcado', nomes.includes(e.dataset.nome))); atualizaContinuar();
           tela.querySelector('[data-titulo-rotina]').value = titulo; tela.querySelectorAll('[data-acao="rotina-salvar"]').forEach(x => x.disabled = false);
           const lista = tela.querySelector('[data-slots]'), campos = JSON.parse(tela.querySelector('[data-slot-campos]').textContent);
-          if(card._slotsHtml) lista.innerHTML = card._slotsHtml; else nomes.forEach(n => adicionaSlot(lista, campos, n, true)); renumera();
+          if(card._slotsHtml) lista.innerHTML = card._slotsHtml; else nomes.forEach(n => adicionaSlot(lista, campos, n, titulo)); renumera();
           irPara('5', false); return;
         }}
+        if(acao === 'bastao-conectar'){{ conectaBastao(); return; }}
         if(acao === 'focar'){{ const inp = b.parentElement.querySelector('input'); if(inp) inp.focus(); return; }}
         if(acao === 'reconectar'){{   // Identificação Eletrônica: liga o LED, leva o bastão ao brinco, o boi estranha, lê e preenche o campo
           const cena = sec.querySelector('.{p}-cena'), nota = b.closest('.{p}-nota'), campo = app.querySelector('[data-ident]');

@@ -21,6 +21,8 @@ LISTAS = {
  'advertencia': ['ANIMAIS COM REAÇÃO', 'ANIMAL PERDEU CHIP', 'ANIMAL PERDEU O NÚMERO VISUAL', 'ANIMAL SEM ID USUAL', 'BOI SEM ORELHAS',
                  'CONFERIR CHIP ELETRÔNICO', 'CONFERIR SEXO', 'CONFIRMAR LOCALIDADE', 'DESCARTE', 'VERIFICAR DIAS DE GESTAÇÃO'],
  'vacina': ['POLIGUARD FC', 'DECTOMAX', 'AFTOSA', 'BRUCELOSE B19', 'CLOSTRIDIOSE', 'RAIVA', 'IVOMEC GOLD'],
+ 'embarque': ['EMBARQUE', 'EMBARQUE 2'],
+ 'destino': ['FRIGORÍFICO BOM CORTE', 'FRIGORÍFICO SÃO BENTO', 'FAZENDA MB'],
  'responsavel': [RESP1, RESP2, 'MARCOS VIEIRA', 'JOÃO PEDRO LIMA', 'ANA PAULA REIS'],
  'causa_morte': ['ABATE PARA CONSUMO NA PROPRIEDADE', 'ACIDENTE', 'ACIDENTE OFÍDICO', 'AFOGAMENTO/ATOLAMENTO', 'ANAPLASMOSE/BABESIOSE', 'ATAQUE DE ONÇA', 'BOTULISMO',
                  'BRUCELOSE', 'CHOQUE ELÉTRICO', 'CLOSTRIDIOSE', 'DESIDRATAÇÃO', 'INTOXICAÇÃO POR PLANTA', 'PNEUMONIA', 'RAIO', 'TIMPANISMO', 'TRISTEZA PARASITÁRIA'],
@@ -41,7 +43,7 @@ LISTAS = {
 # eventos da rotina de recepção -> página do tablet
 EXEC_NOVOS = {'Alteração de Animais': 25, 'Movimentação entre Lote Avaliação': 26, 'Movimentação entre Lote Finalidade': 27,
               'Movimentação entre Lote Alimentar': 28, 'Pesagem': 29, 'Pesagens': 29, 'Apartação': 30, 'Medições': 31,
-              'Inventário': 32, 'Advertência': 33, 'Vacinação': 34, 'Parto': 35}
+              'Inventário': 32, 'Advertência': 33, 'Vacinação': 34, 'Parto': 35, 'Venda de Animais': 38}
 
 ROTINA_POS_RECEPCAO = ('Pós Recepção', ' &gt; '.join(['Identificação Pós Recepção', 'Alteração de Animais', 'Movimentação entre Lote Avaliação', 'Movimentação entre Lote Finalidade',
                    'Movimentação entre Lote Alimentar', 'Pesagem', 'Apartação', 'Medições', 'Inventário', 'Advertência', 'Vacinação']))
@@ -246,11 +248,20 @@ def tela_perda_implante(p):
     h = app(p, FAZ, ('execucao', '<span data-exec-data>07/12/2026</span>'), corpo, lado_h, gaveta=True, vaca='nav:3')
     return _volta(p, h)
 
+def tela_venda_exec(p):
+    """evento Venda de Animais (vídeo MBCURRAL - VENDA COM PESO): dados fixos da rotina, embarque lido e confirmação do animal mamando."""
+    m = confirma(p, 'avancar', 'Este animal está com a situação <b>Mamando</b>. Deseja realmente vendê-lo?', 'exec-next', 'fechar')
+    c = (campo(p, 'Data', '07/12/2026', True, True) + campo(p, 'Documento', '07122026', False, True, bt=None)
+         + sel(p, 'Destino', 'destino', True, valor='FRIGORÍFICO BOM CORTE', det='Destino: {v}')
+         + sel(p, 'Embarque', 'embarque', True, det='Embarque: {v}') + avancar(p, 'confirma-avancar'))
+    return _evento(p, 'Venda de Animais', c, m, peso='07/12/2026 (0m)<br>286.00 Kg<br>GMD: 0.38')
+
 def paginas(p):
     """páginas 22 a 34 do protótipo: data-texto="manter" preserva o texto do slide (seletor e ficha)."""
     pags = [(22, tela_picker(p), ' data-texto="manter"'), (23, tela_ficha(p), ' data-texto="manter"'), (24, tela_tipo_acao(p), ''),
             (25, tela_alteracao(p), ' data-texto="rotina"'), (26, tela_lote_aval(p), ' data-texto="rotina"'), (27, tela_lote_final(p), ' data-texto="rotina"'),
             (28, tela_lote_alim(p), ' data-texto="rotina"'), (29, tela_pesagem_rec(p), ' data-texto="rotina"'), (30, tela_apartacao(p), ' data-texto="rotina"'),
             (31, tela_medicao(p), ' data-texto="rotina"'), (32, tela_inventario_rec(p), ' data-texto="rotina"'), (33, tela_advertencia(p), ' data-texto="rotina"'),
-            (34, tela_vacinacao_rec(p), ' data-texto="rotina"'), (35, tela_parto(p), ' data-texto="rotina"'), (36, tela_cria(p), ' data-texto="manter"'), (37, tela_perda_implante(p), ' data-texto="rotina"')]
+            (34, tela_vacinacao_rec(p), ' data-texto="rotina"'), (35, tela_parto(p), ' data-texto="rotina"'), (36, tela_cria(p), ' data-texto="manter"'), (37, tela_perda_implante(p), ' data-texto="rotina"'),
+            (38, tela_venda_exec(p), ' data-texto="rotina"')]
     return listas_json() + ''.join(f'<div class="{p}-pag" data-pag="{n}"{a}>{h}</div>' for n, h, a in pags)
