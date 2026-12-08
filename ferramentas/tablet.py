@@ -441,6 +441,28 @@ def css(p='tb'):
   @keyframes {p}giro{{to{{rotate:360deg;}}}}
   .{p}-bst__ok{{align-items:center;gap:1.2cqw;color:#3f8a2f;font-weight:600;}}
   .{p}-bst__ok svg{{width:3.2cqw;height:3.2cqw;}}
+  .{p}-bst--exec{{margin:1cqh 0 3cqh;}}
+  .{p}-lado-ident{{margin:-1.2cqh 0 1.4cqh;color:#fff;font-size:1.7cqw;letter-spacing:.03em;}}
+  .{p}-lado-ident:empty{{display:none;}}
+  .{p}-lei.is-exec .{p}-lei__boi{{left:88.5%;top:52%;}}
+  .{p}-toast--ordem{{bottom:16cqh;width:80%;text-align:left;font-size:2cqw;line-height:1.4;z-index:30;}}
+  .{p}-disp--toque > div:not(:first-child){{cursor:pointer;}}
+  .{p}-disp--toque > div:not(:first-child):hover{{background:#f2f7ef;}}
+  .{p}-disp--toque [data-disp-tipo]{{font-size:2.1cqw;color:#333;letter-spacing:.02em;}}
+  .{p}-dica{{position:absolute;left:4cqw;right:4cqw;top:52cqh;background:#2f2f2f;color:#fff;font-size:2cqw;line-height:1.45;padding:1.6cqh 2.4cqw;border-radius:.6cqw;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:30;}}
+  .{p}-dica.is-visivel{{opacity:1;}}
+  .{p}-pag[data-pag="39"] .{p}-carga-fs{{margin:0 0 1.4cqh;padding:.6cqh 2.4cqw 1.4cqh;}}
+  .{p}-pag[data-pag="39"] .{p}-carga-fs legend{{font-size:2.8cqw;}}
+  .{p}-pag[data-pag="39"] .{p}-bt-pergunta{{margin:0 0 .8cqh;}}
+  .{p}-pag[data-pag="39"] .{p}-seg{{height:4.6cqh;}}
+  .{p}-pag[data-pag="39"] .{p}-seg button{{font-size:2.2cqw;}}
+  .{p}-pag[data-pag="39"] .{p}-campo{{margin-bottom:1.2cqh;}}
+  .{p}-pag[data-pag="39"] .{p}-check{{font-size:2.3cqw;}}
+  .{p}-pag[data-pag="39"] .{p}-carga-t{{margin:.4cqh 0 .8cqh;}}
+  .{p}-pag[data-pag="39"] .{p}-disp > div{{padding:.9cqh 2cqw;}}
+  .{p}-dialogo--tipo{{top:24cqh;left:24cqw;width:52cqw;}}
+  .{p}-dialogo--tipo section{{margin:0 0 1.6cqh;}}
+  .{p}-dialogo--tipo .{p}-opcao{{border-bottom:0;height:5.6cqh;font-size:2.2cqw;}}
   .{p}-toast--emb{{bottom:auto;top:18cqh;width:76%;text-align:center;font-size:2.4cqw;z-index:30;}}
 
   /* ===== protótipo: barra do app mais alta (≈ +20px em 1080p), logo e ícones maiores ===== */
@@ -936,7 +958,7 @@ def app(p, fazenda, sub, corpo, lado_html='', modal='', attrs='', gaveta=False, 
             f'<div class="{cl}">{lado_html}<div class="{p}-form">{corpo}</div></div>{modal}</div>')
 
 # ======================================================================= slide
-ACOES = ('ir:', 'nav:', 'nav-volta:', 'popup:', 'focar', 'evt-toggle', 'evt-continuar', 'slot-excluir', 'slot-excluir-sim', 'rotina-salvar', 'rotina-salvar-sim', 'rotina-editar', 'rotina-nova', 'rotina-executar', 'tocar-leitura', 'iniciar', 'exec-next', 'preencher:', 'leitura-opcao', 'check-toggle', 'protocolo-preencher', 'lote-preencher', 'proximo-animal', 'gaveta', 'gaveta-fechar', 'gaveta-inicio', 'gaveta-ir:', 'acordeao', 'vendas-detalhe', 'fechar', 'remover', 'abrir-cria', 'fechar-cria', 'salvar-cria', 'tocar-peso', 'reconectar', 'picker', 'limpar-campo', 'limpar-data', 'remover-linha', 'tap-fill', 'confirma-avancar', 'ficha', 'acao-tipo:', 'acao-ok', 'calendario', 'dia', 'cal-selecionar', 'carga-salvar', 'rotina-iniciar', 'cal-mes:', 'picker-animal', 'cria-nova', 'cria-salvar', 'cria-salvar-ok', 'parto-avancar', 'rotina-salvar-nao', 'rotina-voltar', 'acao-ler-ok', 'bastao-conectar')
+ACOES = ('ir:', 'nav:', 'nav-volta:', 'popup:', 'focar', 'evt-toggle', 'evt-continuar', 'slot-excluir', 'slot-excluir-sim', 'rotina-salvar', 'rotina-salvar-sim', 'rotina-editar', 'rotina-nova', 'rotina-executar', 'tocar-leitura', 'iniciar', 'exec-next', 'preencher:', 'leitura-opcao', 'check-toggle', 'protocolo-preencher', 'lote-preencher', 'proximo-animal', 'gaveta', 'gaveta-fechar', 'gaveta-inicio', 'gaveta-ir:', 'acordeao', 'vendas-detalhe', 'fechar', 'remover', 'abrir-cria', 'fechar-cria', 'salvar-cria', 'tocar-peso', 'reconectar', 'picker', 'limpar-campo', 'limpar-data', 'remover-linha', 'tap-fill', 'confirma-avancar', 'ficha', 'acao-tipo:', 'acao-ok', 'calendario', 'dia', 'cal-selecionar', 'carga-salvar', 'rotina-iniciar', 'cal-mes:', 'picker-animal', 'cria-nova', 'cria-salvar', 'cria-salvar-ok', 'parto-avancar', 'rotina-salvar-nao', 'rotina-voltar', 'acao-ler-ok', 'bastao-conectar', 'ler-bastao', 'disp-tipo', 'disp-op', 'disp-salvar', 'config-salvar')
 
 def desativa_sem_acao(tela_html):
     """Botões da tela do app sem comportamento programado ficam disabled: não piscam, não mostram a mãozinha
@@ -1124,10 +1146,17 @@ def js(p='tb'):
         if(tela._bst === 'con') return;
         estadoBastao('con'); setTimeout(() => {{ estadoBastao('ok'); if(fim) setTimeout(fim, 350); }}, 1400);
       }};
-      const atualizaLeitor = dest => {{ if(lei) lei.classList.toggle('is-on', sec.classList.contains('is-ident') && dest === '7'); }};
+      const atualizaLeitor = dest => {{ if(!lei) return; const pd = tela.querySelector('.{p}-pag[data-pag="' + dest + '"]');
+        const ex = !!(pd && pd.querySelector('[data-ident-exec]')); lei.classList.toggle('is-exec', ex);
+        lei.classList.toggle('is-on', (sec.classList.contains('is-ident') && dest === '7') || ex); }};
       const lerBastao = () => {{
-        const inp = tela.querySelector('[data-leitura]'), pg = tela.querySelector('.{p}-pag.is-ativa');
-        if(!lei || !inp || !pg || pg.dataset.pag !== '7' || lei.classList.contains('is-ocupado') || inp.value.trim()) return;
+        const pg = tela.querySelector('.{p}-pag.is-ativa'); if(!lei || !pg || lei.classList.contains('is-ocupado')) return;
+        let preenche;
+        if(pg.dataset.pag === '7'){{ const inp = pg.querySelector('[data-leitura]'); if(!sec.classList.contains('is-ident') || !inp || inp.value.trim()) return;
+          preenche = n => {{ inp.value = n; habilitaIniciar(); }}; }}
+        else {{ const c = pg.querySelector('[data-ident-exec]'); if(!c || c.dataset.lido) return;
+          preenche = n => {{ c.dataset.lido = '1'; c.classList.remove('{p}-input--off'); c.querySelector('span').textContent = n;
+            pg.querySelectorAll('[data-ident-avancar]').forEach(x => x.disabled = false); tela.querySelectorAll('[data-exec-ident]').forEach(x => x.textContent = n); }}; }}
         lei.classList.add('is-ocupado');
         conectaBastao(() => {{
           const r = sec.getBoundingClientRect(), k = sec.offsetWidth / r.width;
@@ -1138,7 +1167,7 @@ def js(p='tb'):
           lei.style.setProperty('--onda-x', (brinco.x - r.left) * k + 'px'); lei.style.setProperty('--onda-y', (brinco.y - r.top) * k + 'px');
           lei.classList.add('is-no-boi');
           setTimeout(() => lei.classList.add('is-lendo'), 1000);
-          setTimeout(() => {{ inp.value = '9820004' + String(Math.floor(Math.random()*1e8)).padStart(8, '0'); habilitaIniciar(); }}, 1500);
+          setTimeout(() => preenche('9820004' + String(Math.floor(Math.random()*1e8)).padStart(8, '0')), 1500);
           setTimeout(() => lei.classList.remove('is-lendo', 'is-no-boi'), 2600);
           setTimeout(() => lei.classList.remove('is-ocupado'), 3500);
         }});
@@ -1148,7 +1177,9 @@ def js(p='tb'):
         inp.dataset.sugestao = 'MB-' + String(tela._animalN).padStart(3, '0'); }};
       const executa = (titulo, nomes) => {{   // monta a sequência de telas da rotina e abre a leitura do animal
         const EXEC = JSON.parse(tela.querySelector('[data-exec-pags]').textContent);
-        const seq = nomes.filter(n => EXEC[n]).map(n => ({{n, p: String(EXEC[n])}})); tela._resNomes = nomes.filter(n => EXEC[n] !== undefined);
+        const L = tela.dataset.lista || 'padrao', pgDe = n => EXEC[L + '|' + n] !== undefined ? EXEC[L + '|' + n] : EXEC[n];
+        const seq = nomes.filter(n => pgDe(n)).map(n => ({{n, p: String(pgDe(n))}})); tela._resNomes = nomes.filter(n => pgDe(n) !== undefined);
+        if(!sec.classList.contains('is-ident')) tela.querySelectorAll('[data-leitura-rotulo]').forEach(x => x.textContent = L === 'rioverde' ? 'ID Usual' : 'Nome Usual');
         tela._semPergunta = titulo === 'Venda com peso'; tela._vendas = 0;
         tela._seq = seq; tela._etapaDe = {{'7': 0, '14': seq.length + 1}}; seq.forEach((s, k) => tela._etapaDe[s.p] = k + 1);
         sec.querySelectorAll('[data-etapas]').forEach(ul => {{ ul.innerHTML = ['Leitura do Animal'].concat(seq.map(s => s.n), ['Resumo da Rotina']).map(n => '<li><i></i>' + n + '</li>').join(''); ul.classList.toggle('is-compacta', seq.length > 5); }});
@@ -1257,6 +1288,7 @@ def js(p='tb'):
         const segm = b.closest('.{p}-seg');
         if(segm){{   // seletor (Fêmea/Macho, Sim/Não, ...)
           segm.querySelectorAll('button').forEach(x => x.classList.toggle('is-sel', x === b));
+          if(segm.hasAttribute('data-dica-seg') && b === segm.firstElementChild){{ const d = app.querySelector('[data-dica]'); if(d){{ d.classList.add('is-visivel'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('is-visivel'), 5000); }} }}
           if(segm.hasAttribute('data-sexo')) app.dataset.sexo = [...segm.children].indexOf(b) === 0 ? 'f' : 'm';
           if(segm.hasAttribute('data-escolha')) app.querySelectorAll('.{p}-var[data-var]').forEach(x => x.classList.toggle('is-ativa', x.dataset.var === b.dataset.var));
           return;
@@ -1345,7 +1377,10 @@ def js(p='tb'):
           app.querySelector('.{p}-modal[data-popup="excluir"]').classList.remove('is-aberto');
           const ts = app.querySelector('[data-toast]'); if(ts){{ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 1800); }} return;
         }}
-        if(acao === 'rotina-salvar'){{ salvaRotina(); limpaRotina(); atualizaListaRotinas(); tela._hist = []; irPara('2', true); return; }}
+        if(acao === 'rotina-salvar'){{
+          const ord = [...tela.querySelectorAll('[data-slots] .{p}-slot')].map(s => s.dataset.nome), ip = ord.indexOf('Pesagem'), im = ord.indexOf('Movimentação entre Pastos');
+          if(ip > -1 && im > -1 && ip > im){{ const ts = app.querySelector('[data-toast-ordem]'); if(ts){{ ts.classList.add('is-visivel'); clearTimeout(ts._t); ts._t = setTimeout(() => ts.classList.remove('is-visivel'), 3200); }} return; }}
+          salvaRotina(); limpaRotina(); atualizaListaRotinas(); tela._hist = []; irPara('2', true); return; }}
         if(acao === 'rotina-salvar-sim' || acao === 'rotina-salvar-nao'){{   // confirmação ao Iniciar ou Voltar sem salvar
           app.querySelector('.{p}-modal[data-popup="salvar"]').classList.remove('is-aberto');
           const salvar = acao === 'rotina-salvar-sim', apos = tela._aposSalvar;
@@ -1488,7 +1523,7 @@ def js(p='tb'):
         if(acao === 'tocar-leitura'){{ preencheLeitura(); return; }}
         if(acao === 'iniciar'){{ const li = tela.querySelector('[data-leitura]') || {{dataset: {{}}}}, idv = (sec.classList.contains('is-ident') ? li.dataset.sugestao : li.value) || 'MB-001';
           tela.querySelectorAll('[data-exec-id]').forEach(x => x.textContent = idv); tela.querySelectorAll('input[data-exec-input]').forEach(x => x.value = idv);
-          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || (tela.dataset.lista === 'tavares' ? '07/12/2026' : '27/10/2026'));
+          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || (['tavares', 'rioverde'].includes(tela.dataset.lista) ? '07/12/2026' : '27/10/2026'));
           const seq = tela._seq || []; irPara(seq[0] ? seq[0].p : '14', false); return; }}
         if(acao === 'leitura-opcao'){{   // escolhe o tipo de leitura e volta para a tela de leitura
           b.parentElement.querySelectorAll('.{p}-opcao').forEach(x => x.classList.toggle('is-sel', x === b));
@@ -1519,6 +1554,8 @@ def js(p='tb'):
           const inp = tela.querySelector('[data-leitura]'); if(inp){{ inp.value = ''; novoAnimal(); habilitaIniciar(); }}
           if((tela._seq || []).some(s => s.n === 'Venda de Animais')){{ tela._vendas = (tela._vendas || 0) + 1;
             if(tela._vendas % 2 === 0) setTimeout(() => {{ const ts = tela.querySelector('[data-toast-emb]'); if(ts){{ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 2600); }} }}, 450); }}
+          tela.querySelectorAll('[data-ident-exec]').forEach(c => {{ delete c.dataset.lido; c.classList.add('{p}-input--off'); c.querySelector('span').textContent = ''; }});
+          tela.querySelectorAll('[data-ident-avancar]').forEach(x => x.disabled = true); tela.querySelectorAll('[data-exec-ident]').forEach(x => x.textContent = '');
           if(lei && sec.classList.contains('is-ident')){{ lei.classList.add('is-troca'); setTimeout(() => lei.classList.remove('is-troca'), 700); }}
           tela._hist = []; irPara('7', true); return;
         }}
@@ -1533,6 +1570,14 @@ def js(p='tb'):
           irPara('5', false); return;
         }}
         if(acao === 'bastao-conectar'){{ conectaBastao(); return; }}
+        if(acao === 'ler-bastao'){{ lerBastao(); return; }}
+        if(acao === 'disp-tipo'){{   // dispositivo pareado: escolher o modelo do bastão/balança
+          tela._disp = b; const m = app.querySelector('.{p}-modal[data-popup="disp"]'), atual = b.querySelector('[data-disp-tipo]').textContent;
+          m.querySelectorAll('[data-acao="disp-op"]').forEach(x => x.classList.toggle('is-sel', x.textContent === atual)); m.classList.add('is-aberto'); return;
+        }}
+        if(acao === 'disp-op'){{ b.parentElement.querySelectorAll('.{p}-opcao').forEach(x => x.classList.toggle('is-sel', x === b)); return; }}
+        if(acao === 'disp-salvar'){{ const m = b.closest('.{p}-modal'), s = m.querySelector('.{p}-opcao.is-sel'); if(s && tela._disp) tela._disp.querySelector('[data-disp-tipo]').textContent = s.textContent; m.classList.remove('is-aberto'); return; }}
+        if(acao === 'config-salvar'){{ const ts = app.querySelector('[data-toast-cfg]'); if(ts){{ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 1800); }} return; }}
         if(acao === 'focar'){{ const inp = b.parentElement.querySelector('input'); if(inp) inp.focus(); return; }}
         if(acao === 'reconectar'){{   // Identificação Eletrônica: liga o LED, leva o bastão ao brinco, o boi estranha, lê e preenche o campo
           const cena = sec.querySelector('.{p}-cena'), nota = b.closest('.{p}-nota'), campo = app.querySelector('[data-ident]');

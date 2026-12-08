@@ -22,6 +22,9 @@ LISTAS = {
                  'CONFERIR CHIP ELETRÔNICO', 'CONFERIR SEXO', 'CONFIRMAR LOCALIDADE', 'DESCARTE', 'VERIFICAR DIAS DE GESTAÇÃO'],
  'vacina': ['POLIGUARD FC', 'DECTOMAX', 'AFTOSA', 'BRUCELOSE B19', 'CLOSTRIDIOSE', 'RAIVA', 'IVOMEC GOLD'],
  'embarque': ['EMBARQUE', 'EMBARQUE 2'],
+ 'ordem': ['BEZERRA', 'NOVILHA', 'PRIMÍPARA', 'SECUNDÍPARA', 'MULTÍPARA'],
+ 'pasto': ['CURRAL A1', 'CURRAL A1 FORMA', 'CURRAL A2', 'CURRAL A3', 'CURRAL A4', 'CURRAL B1', 'CURRAL B1 FORMA', 'CURRAL B2', 'CURRAL B2 FORMA', 'CURRAL B3', 'CURRAL B3 FORMA',
+           'PASTO 1', 'PASTO 2', 'PASTO MORRO', 'PASTO TREVO', 'RECRIA'],
  'destino': ['FRIGORÍFICO BOM CORTE', 'FRIGORÍFICO SÃO BENTO', 'FAZENDA MB'],
  'responsavel': [RESP1, RESP2, 'MARCOS VIEIRA', 'JOÃO PEDRO LIMA', 'ANA PAULA REIS'],
  'causa_morte': ['ABATE PARA CONSUMO NA PROPRIEDADE', 'ACIDENTE', 'ACIDENTE OFÍDICO', 'AFOGAMENTO/ATOLAMENTO', 'ANAPLASMOSE/BABESIOSE', 'ATAQUE DE ONÇA', 'BOTULISMO',
@@ -43,7 +46,10 @@ LISTAS = {
 # eventos da rotina de recepção -> página do tablet
 EXEC_NOVOS = {'Alteração de Animais': 25, 'Movimentação entre Lote Avaliação': 26, 'Movimentação entre Lote Finalidade': 27,
               'Movimentação entre Lote Alimentar': 28, 'Pesagem': 29, 'Pesagens': 29, 'Apartação': 30, 'Medições': 31,
-              'Inventário': 32, 'Advertência': 33, 'Vacinação': 34, 'Parto': 35, 'Venda de Animais': 38}
+              'Inventário': 32, 'Advertência': 33, 'Vacinação': 34, 'Parto': 35, 'Venda de Animais': 38,
+              'Identificação Eletrônica': 41, 'Movimentação entre Pastos': 43,
+              # Fazenda Rio Verde (cadastro de animais): telas próprias do vídeo
+              'rioverde|Entrada de Animais': 40, 'rioverde|Pesagem': 42}
 
 ROTINA_POS_RECEPCAO = ('Pós Recepção', ' &gt; '.join(['Identificação Pós Recepção', 'Alteração de Animais', 'Movimentação entre Lote Avaliação', 'Movimentação entre Lote Finalidade',
                    'Movimentação entre Lote Alimentar', 'Pesagem', 'Apartação', 'Medições', 'Inventário', 'Advertência', 'Vacinação']))
@@ -256,6 +262,64 @@ def tela_venda_exec(p):
          + sel(p, 'Embarque', 'embarque', True, det='Embarque: {v}') + avancar(p, 'confirma-avancar'))
     return _evento(p, 'Venda de Animais', c, m, peso='07/12/2026 (0m)<br>286.00 Kg<br>GMD: 0.38')
 
+SYNC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8M20 20v-4.5h-4.5"/></svg>'
+# ---------------------------------------------------------------- configuração do bastão e cadastro de animais (vídeo MBCURRAL - CONF BASTAO E CADASTRO)
+CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+TIPOS_DISP = ['Bastão ALLFLEX RS420', 'Bastão TRUTEST XRP2', 'Leitor UHF PAINEL RFID ALLTAGS 8', 'Bastão ANIMALLTAG AT05', 'Bastão RT100 V8']
+DISPOSITIVOS = [('KP-LE703', '02:3B:6E:91:A4:7C'), ('RS420', '00:04:3E:5A:C2:9E'), ('QCY-APP', '4C:7F:21:3D:88:10'),
+                ('MULTSOFT-TAB01', 'DC:21:48:2D:B1:E8'), ('Watch 10', '2A:07:C9:41:5E:D3'), ('REDMI Buds 8 Active(BLE)', 'F4:6A:09:B2:17:4C')]
+
+def tela_config_geral(p):
+    """Configurações Gerais: integração com bastão, balança e leitor; o toque no dispositivo pareado escolhe o modelo."""
+    ck = lambda r: f'<button class="{p}-check {p}-check--esq" type="button" data-acao="check-toggle"><i>{CK}</i>{r}</button>'
+    fs = lambda leg, perg, extra='', attr='': (f'<fieldset class="{p}-carga-fs"><legend>{leg}</legend><p class="{p}-bt-pergunta">{perg}</p>'
+                                              + seg(p, '', ['Sim', 'Não'], 1).replace(f'class="{p}-seg" role="group"', f'class="{p}-seg" role="group"{attr}') + extra + '</fieldset>')
+    corpo = (fs('Bastão', 'Fazer Integração com Bastão Eletrônico?', f'<div class="{p}-cg" style="margin:0"><div>{ck("Ler a Cria no Parto")}</div><div>{ck("Obrigatório")}</div></div>', ' data-dica-seg')
+             + fs('Balança', 'Fazer Integração com Balança Eletrônica?')
+             + fs('Leitor Eletrônico', 'Fazer Integração com Leitor Eletrônico?', f'<div class="{p}-cg" style="margin:0"><div>{ck("Ler a Cria no Parto")}</div></div>')
+             + f'<p class="{p}-carga-t">Dispositivos Pareados</p><div class="{p}-disp {p}-disp--toque"><div>Lista de Dispositivos</div>'
+             + ''.join(f'<div data-acao="disp-tipo"><span>{n}<small>{mac}</small></span><span data-disp-tipo></span></div>' for n, mac in DISPOSITIVOS)
+             + f'</div><div style="height:12cqh;flex:0 0 auto"></div>')
+    ops = ''.join(f'<button class="{p}-opcao {p}-opcao--simples" type="button" data-acao="disp-op"><i></i>{t}</button>' for t in TIPOS_DISP)
+    modal = (f'<div class="{p}-dica" data-dica>Veja a lista de dispositivos pareados e identifique pelo modelo do bastão/balança. Se não estiver na lista, acesse em seu dispositivo as '
+             f'"Configurações Bluetooth" e efetue o pareamento. Ao identificar o bastão na lista, toque no item e selecione o modelo desejado.</div>'
+             f'<div class="{p}-toast" data-toast-cfg>Salvo com sucesso!</div>'
+             f'<div class="{p}-modal" data-popup="disp" data-acao="fechar"><div class="{p}-dialogo {p}-dialogo--tipo" data-acao=""><h4>Selecione o tipo</h4><section>{ops}</section>'
+             f'<div><button type="button" data-acao="fechar">CANCELAR</button><button type="button" data-acao="disp-salvar">SALVAR</button></div></div></div>'
+             f'<div class="{p}-fixo"><button type="button" data-acao="config-salvar">{ICO["check"]} Salvar</button></div>')
+    acoes = f'<span class="{p}-subacoes"><button type="button">{ICO["check"]} Limpar</button></span>'
+    h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('titulo', 'Configuração', acoes), corpo, modal=modal, attrs=' data-proto', gaveta=True, vaca='nav:3')
+    return _volta(p, h)
+
+def _evento_rv(p, titulo, corpo, peso='Não identificado', modal=''):
+    """eventos do cadastro na Fazenda Rio Verde: novilha recém-cadastrada; o número do brinco aparece sob o ID depois da leitura."""
+    lado_h = lado(p, '<span data-exec-id>MB-001</span>', [('Sexo / Tipo', 'Fêmea / Reprodução'), ('Raça / G. Sangue', 'NELORE /'), ('Data nascimento (Idade)', '07/08/2025 (1a4m)'),
+                                                           ('Ordem', 'Novilha'), ('Situação / Estado', 'Vazia / Solteira'), ('Pasto', 'Não Informado')], [('Último Peso', peso, 'amarela')], ficha=True)
+    lado_h = lado_h.replace('</p>', f'</p><p class="{p}-lado-ident" data-exec-ident></p>', 1)
+    h = app(p, FAZ, ('execucao', '<span data-exec-data>07/12/2026</span>'), tit(p, titulo, info=False) + obs(p) + corpo, lado_h, modal=modal, gaveta=True, vaca='nav:3')
+    return _volta(p, h)
+
+def tela_entrada_rv(p):
+    c = (seg(p, 'Sexo', ['Fêmea', 'Macho'], 0, True) + sel(p, 'Tipo', 'tipo', True, valor='Reprodução') + sel(p, 'Ordem', 'ordem', True, valor='Novilha')
+         + txt(p, 'Idade (Meses)', '16', True) + campo(p, 'Estado Inicial', 'Solteira', False) + sel(p, 'Raça', 'raca', True, valor='NELORE')
+         + campo(p, 'Produtor', 'CARLOS BRANDÃO', False) + avancar(p))
+    return _evento_rv(p, 'Entrada de Animal', c)
+
+def tela_ident_exec(p):
+    """Identificação eletrônica na execução: o bastão da cena conecta e lê o brinco; AVANÇAR só depois da leitura."""
+    c = (f'<div class="{p}-campo {p}-ident"><label>Identificação eletrônica <b>*</b></label><div class="{p}-input {p}-input--off" data-ident-exec><span></span>'
+         f'<button class="{p}-toque" type="button" data-acao="ler-bastao" aria-label="Ler o brinco"></button></div></div>'
+         f'<div class="{p}-bst {p}-bst--exec" data-bst="off"><button class="{p}-bst__off" type="button" data-acao="bastao-conectar"><b>Bastão desconectado</b><u>Clique aqui para reconectar</u></button>'
+         f'<span class="{p}-bst__con"><i class="{p}-bst__giro"></i>Conectando, aguarde...</span><span class="{p}-bst__ok">{SYNC} Bastão conectado</span></div>'
+         f'<button class="{p}-avancar" type="button" data-acao="exec-next" data-ident-avancar disabled>AVANÇAR</button>')
+    return _evento_rv(p, 'Identificação eletrônica', c)
+
+def tela_pesagem_rv(p):
+    return _evento_rv(p, 'Pesagem', txt(p, 'Peso', '330', True, det='Peso: {v} KG') + avancar(p))
+
+def tela_mov_pastos(p):
+    return _evento_rv(p, 'Movimentação entre Pastos', sel(p, 'Pasto', 'pasto', True, det='Destino: {v}') + avancar(p), peso='07/12/2026 (0m)<br>330.00 Kg<br>GMD: Não Identificado')
+
 def paginas(p):
     """páginas 22 a 34 do protótipo: data-texto="manter" preserva o texto do slide (seletor e ficha)."""
     pags = [(22, tela_picker(p), ' data-texto="manter"'), (23, tela_ficha(p), ' data-texto="manter"'), (24, tela_tipo_acao(p), ''),
@@ -263,5 +327,6 @@ def paginas(p):
             (28, tela_lote_alim(p), ' data-texto="rotina"'), (29, tela_pesagem_rec(p), ' data-texto="rotina"'), (30, tela_apartacao(p), ' data-texto="rotina"'),
             (31, tela_medicao(p), ' data-texto="rotina"'), (32, tela_inventario_rec(p), ' data-texto="rotina"'), (33, tela_advertencia(p), ' data-texto="rotina"'),
             (34, tela_vacinacao_rec(p), ' data-texto="rotina"'), (35, tela_parto(p), ' data-texto="rotina"'), (36, tela_cria(p), ' data-texto="manter"'), (37, tela_perda_implante(p), ' data-texto="rotina"'),
-            (38, tela_venda_exec(p), ' data-texto="rotina"')]
+            (38, tela_venda_exec(p), ' data-texto="rotina"'), (39, tela_config_geral(p), ''), (40, tela_entrada_rv(p), ' data-texto="rotina"'),
+            (41, tela_ident_exec(p), ' data-texto="rotina"'), (42, tela_pesagem_rv(p), ' data-texto="rotina"'), (43, tela_mov_pastos(p), ' data-texto="rotina"')]
     return listas_json() + ''.join(f'<div class="{p}-pag" data-pag="{n}"{a}>{h}</div>' for n, h, a in pags)

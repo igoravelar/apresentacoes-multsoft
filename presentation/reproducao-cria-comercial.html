@@ -1259,6 +1259,28 @@
   @keyframes tbgiro{to{rotate:360deg;}}
   .tb-bst__ok{align-items:center;gap:1.2cqw;color:#3f8a2f;font-weight:600;}
   .tb-bst__ok svg{width:3.2cqw;height:3.2cqw;}
+  .tb-bst--exec{margin:1cqh 0 3cqh;}
+  .tb-lado-ident{margin:-1.2cqh 0 1.4cqh;color:#fff;font-size:1.7cqw;letter-spacing:.03em;}
+  .tb-lado-ident:empty{display:none;}
+  .tb-lei.is-exec .tb-lei__boi{left:88.5%;top:52%;}
+  .tb-toast--ordem{bottom:16cqh;width:80%;text-align:left;font-size:2cqw;line-height:1.4;z-index:30;}
+  .tb-disp--toque > div:not(:first-child){cursor:pointer;}
+  .tb-disp--toque > div:not(:first-child):hover{background:#f2f7ef;}
+  .tb-disp--toque [data-disp-tipo]{font-size:2.1cqw;color:#333;letter-spacing:.02em;}
+  .tb-dica{position:absolute;left:4cqw;right:4cqw;top:52cqh;background:#2f2f2f;color:#fff;font-size:2cqw;line-height:1.45;padding:1.6cqh 2.4cqw;border-radius:.6cqw;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:30;}
+  .tb-dica.is-visivel{opacity:1;}
+  .tb-pag[data-pag="39"] .tb-carga-fs{margin:0 0 1.4cqh;padding:.6cqh 2.4cqw 1.4cqh;}
+  .tb-pag[data-pag="39"] .tb-carga-fs legend{font-size:2.8cqw;}
+  .tb-pag[data-pag="39"] .tb-bt-pergunta{margin:0 0 .8cqh;}
+  .tb-pag[data-pag="39"] .tb-seg{height:4.6cqh;}
+  .tb-pag[data-pag="39"] .tb-seg button{font-size:2.2cqw;}
+  .tb-pag[data-pag="39"] .tb-campo{margin-bottom:1.2cqh;}
+  .tb-pag[data-pag="39"] .tb-check{font-size:2.3cqw;}
+  .tb-pag[data-pag="39"] .tb-carga-t{margin:.4cqh 0 .8cqh;}
+  .tb-pag[data-pag="39"] .tb-disp > div{padding:.9cqh 2cqw;}
+  .tb-dialogo--tipo{top:24cqh;left:24cqw;width:52cqw;}
+  .tb-dialogo--tipo section{margin:0 0 1.6cqh;}
+  .tb-dialogo--tipo .tb-opcao{border-bottom:0;height:5.6cqh;font-size:2.2cqw;}
   .tb-toast--emb{bottom:auto;top:18cqh;width:76%;text-align:center;font-size:2.4cqw;z-index:30;}
 
   /* ===== protótipo: barra do app mais alta (≈ +20px em 1080p), logo e ícones maiores ===== */
@@ -4417,10 +4439,17 @@
         if(tela._bst === 'con') return;
         estadoBastao('con'); setTimeout(() => { estadoBastao('ok'); if(fim) setTimeout(fim, 350); }, 1400);
       };
-      const atualizaLeitor = dest => { if(lei) lei.classList.toggle('is-on', sec.classList.contains('is-ident') && dest === '7'); };
+      const atualizaLeitor = dest => { if(!lei) return; const pd = tela.querySelector('.tb-pag[data-pag="' + dest + '"]');
+        const ex = !!(pd && pd.querySelector('[data-ident-exec]')); lei.classList.toggle('is-exec', ex);
+        lei.classList.toggle('is-on', (sec.classList.contains('is-ident') && dest === '7') || ex); };
       const lerBastao = () => {
-        const inp = tela.querySelector('[data-leitura]'), pg = tela.querySelector('.tb-pag.is-ativa');
-        if(!lei || !inp || !pg || pg.dataset.pag !== '7' || lei.classList.contains('is-ocupado') || inp.value.trim()) return;
+        const pg = tela.querySelector('.tb-pag.is-ativa'); if(!lei || !pg || lei.classList.contains('is-ocupado')) return;
+        let preenche;
+        if(pg.dataset.pag === '7'){ const inp = pg.querySelector('[data-leitura]'); if(!sec.classList.contains('is-ident') || !inp || inp.value.trim()) return;
+          preenche = n => { inp.value = n; habilitaIniciar(); }; }
+        else { const c = pg.querySelector('[data-ident-exec]'); if(!c || c.dataset.lido) return;
+          preenche = n => { c.dataset.lido = '1'; c.classList.remove('tb-input--off'); c.querySelector('span').textContent = n;
+            pg.querySelectorAll('[data-ident-avancar]').forEach(x => x.disabled = false); tela.querySelectorAll('[data-exec-ident]').forEach(x => x.textContent = n); }; }
         lei.classList.add('is-ocupado');
         conectaBastao(() => {
           const r = sec.getBoundingClientRect(), k = sec.offsetWidth / r.width;
@@ -4431,7 +4460,7 @@
           lei.style.setProperty('--onda-x', (brinco.x - r.left) * k + 'px'); lei.style.setProperty('--onda-y', (brinco.y - r.top) * k + 'px');
           lei.classList.add('is-no-boi');
           setTimeout(() => lei.classList.add('is-lendo'), 1000);
-          setTimeout(() => { inp.value = '9820004' + String(Math.floor(Math.random()*1e8)).padStart(8, '0'); habilitaIniciar(); }, 1500);
+          setTimeout(() => preenche('9820004' + String(Math.floor(Math.random()*1e8)).padStart(8, '0')), 1500);
           setTimeout(() => lei.classList.remove('is-lendo', 'is-no-boi'), 2600);
           setTimeout(() => lei.classList.remove('is-ocupado'), 3500);
         });
@@ -4441,7 +4470,9 @@
         inp.dataset.sugestao = 'MB-' + String(tela._animalN).padStart(3, '0'); };
       const executa = (titulo, nomes) => {   // monta a sequência de telas da rotina e abre a leitura do animal
         const EXEC = JSON.parse(tela.querySelector('[data-exec-pags]').textContent);
-        const seq = nomes.filter(n => EXEC[n]).map(n => ({n, p: String(EXEC[n])})); tela._resNomes = nomes.filter(n => EXEC[n] !== undefined);
+        const L = tela.dataset.lista || 'padrao', pgDe = n => EXEC[L + '|' + n] !== undefined ? EXEC[L + '|' + n] : EXEC[n];
+        const seq = nomes.filter(n => pgDe(n)).map(n => ({n, p: String(pgDe(n))})); tela._resNomes = nomes.filter(n => pgDe(n) !== undefined);
+        if(!sec.classList.contains('is-ident')) tela.querySelectorAll('[data-leitura-rotulo]').forEach(x => x.textContent = L === 'rioverde' ? 'ID Usual' : 'Nome Usual');
         tela._semPergunta = titulo === 'Venda com peso'; tela._vendas = 0;
         tela._seq = seq; tela._etapaDe = {'7': 0, '14': seq.length + 1}; seq.forEach((s, k) => tela._etapaDe[s.p] = k + 1);
         sec.querySelectorAll('[data-etapas]').forEach(ul => { ul.innerHTML = ['Leitura do Animal'].concat(seq.map(s => s.n), ['Resumo da Rotina']).map(n => '<li><i></i>' + n + '</li>').join(''); ul.classList.toggle('is-compacta', seq.length > 5); });
@@ -4550,6 +4581,7 @@
         const segm = b.closest('.tb-seg');
         if(segm){   // seletor (Fêmea/Macho, Sim/Não, ...)
           segm.querySelectorAll('button').forEach(x => x.classList.toggle('is-sel', x === b));
+          if(segm.hasAttribute('data-dica-seg') && b === segm.firstElementChild){ const d = app.querySelector('[data-dica]'); if(d){ d.classList.add('is-visivel'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('is-visivel'), 5000); } }
           if(segm.hasAttribute('data-sexo')) app.dataset.sexo = [...segm.children].indexOf(b) === 0 ? 'f' : 'm';
           if(segm.hasAttribute('data-escolha')) app.querySelectorAll('.tb-var[data-var]').forEach(x => x.classList.toggle('is-ativa', x.dataset.var === b.dataset.var));
           return;
@@ -4638,7 +4670,10 @@
           app.querySelector('.tb-modal[data-popup="excluir"]').classList.remove('is-aberto');
           const ts = app.querySelector('[data-toast]'); if(ts){ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 1800); } return;
         }
-        if(acao === 'rotina-salvar'){ salvaRotina(); limpaRotina(); atualizaListaRotinas(); tela._hist = []; irPara('2', true); return; }
+        if(acao === 'rotina-salvar'){
+          const ord = [...tela.querySelectorAll('[data-slots] .tb-slot')].map(s => s.dataset.nome), ip = ord.indexOf('Pesagem'), im = ord.indexOf('Movimentação entre Pastos');
+          if(ip > -1 && im > -1 && ip > im){ const ts = app.querySelector('[data-toast-ordem]'); if(ts){ ts.classList.add('is-visivel'); clearTimeout(ts._t); ts._t = setTimeout(() => ts.classList.remove('is-visivel'), 3200); } return; }
+          salvaRotina(); limpaRotina(); atualizaListaRotinas(); tela._hist = []; irPara('2', true); return; }
         if(acao === 'rotina-salvar-sim' || acao === 'rotina-salvar-nao'){   // confirmação ao Iniciar ou Voltar sem salvar
           app.querySelector('.tb-modal[data-popup="salvar"]').classList.remove('is-aberto');
           const salvar = acao === 'rotina-salvar-sim', apos = tela._aposSalvar;
@@ -4781,7 +4816,7 @@
         if(acao === 'tocar-leitura'){ preencheLeitura(); return; }
         if(acao === 'iniciar'){ const li = tela.querySelector('[data-leitura]') || {dataset: {}}, idv = (sec.classList.contains('is-ident') ? li.dataset.sugestao : li.value) || 'MB-001';
           tela.querySelectorAll('[data-exec-id]').forEach(x => x.textContent = idv); tela.querySelectorAll('input[data-exec-input]').forEach(x => x.value = idv);
-          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || (tela.dataset.lista === 'tavares' ? '07/12/2026' : '27/10/2026'));
+          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || (['tavares', 'rioverde'].includes(tela.dataset.lista) ? '07/12/2026' : '27/10/2026'));
           const seq = tela._seq || []; irPara(seq[0] ? seq[0].p : '14', false); return; }
         if(acao === 'leitura-opcao'){   // escolhe o tipo de leitura e volta para a tela de leitura
           b.parentElement.querySelectorAll('.tb-opcao').forEach(x => x.classList.toggle('is-sel', x === b));
@@ -4812,6 +4847,8 @@
           const inp = tela.querySelector('[data-leitura]'); if(inp){ inp.value = ''; novoAnimal(); habilitaIniciar(); }
           if((tela._seq || []).some(s => s.n === 'Venda de Animais')){ tela._vendas = (tela._vendas || 0) + 1;
             if(tela._vendas % 2 === 0) setTimeout(() => { const ts = tela.querySelector('[data-toast-emb]'); if(ts){ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 2600); } }, 450); }
+          tela.querySelectorAll('[data-ident-exec]').forEach(c => { delete c.dataset.lido; c.classList.add('tb-input--off'); c.querySelector('span').textContent = ''; });
+          tela.querySelectorAll('[data-ident-avancar]').forEach(x => x.disabled = true); tela.querySelectorAll('[data-exec-ident]').forEach(x => x.textContent = '');
           if(lei && sec.classList.contains('is-ident')){ lei.classList.add('is-troca'); setTimeout(() => lei.classList.remove('is-troca'), 700); }
           tela._hist = []; irPara('7', true); return;
         }
@@ -4826,6 +4863,14 @@
           irPara('5', false); return;
         }
         if(acao === 'bastao-conectar'){ conectaBastao(); return; }
+        if(acao === 'ler-bastao'){ lerBastao(); return; }
+        if(acao === 'disp-tipo'){   // dispositivo pareado: escolher o modelo do bastão/balança
+          tela._disp = b; const m = app.querySelector('.tb-modal[data-popup="disp"]'), atual = b.querySelector('[data-disp-tipo]').textContent;
+          m.querySelectorAll('[data-acao="disp-op"]').forEach(x => x.classList.toggle('is-sel', x.textContent === atual)); m.classList.add('is-aberto'); return;
+        }
+        if(acao === 'disp-op'){ b.parentElement.querySelectorAll('.tb-opcao').forEach(x => x.classList.toggle('is-sel', x === b)); return; }
+        if(acao === 'disp-salvar'){ const m = b.closest('.tb-modal'), s = m.querySelector('.tb-opcao.is-sel'); if(s && tela._disp) tela._disp.querySelector('[data-disp-tipo]').textContent = s.textContent; m.classList.remove('is-aberto'); return; }
+        if(acao === 'config-salvar'){ const ts = app.querySelector('[data-toast-cfg]'); if(ts){ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 1800); } return; }
         if(acao === 'focar'){ const inp = b.parentElement.querySelector('input'); if(inp) inp.focus(); return; }
         if(acao === 'reconectar'){   // Identificação Eletrônica: liga o LED, leva o bastão ao brinco, o boi estranha, lê e preenche o campo
           const cena = sec.querySelector('.tb-cena'), nota = b.closest('.tb-nota'), campo = app.querySelector('[data-ident]');

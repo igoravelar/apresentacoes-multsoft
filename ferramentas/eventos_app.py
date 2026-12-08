@@ -418,16 +418,19 @@ ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais 
            ('DG Final com Apartação', 'Diagnóstico de Gestação &gt; Apartação &gt; Movimentação entre Localidades'),
            ('Pesagem com Desmame', 'Pesagem &gt; Desmame'),
            ('Venda de Animais', 'Venda de Animais')]
+# Fazenda Rio Verde: só o cadastro de animais (vídeo MBCURRAL - CONF BASTAO E CADASTRO); Três Barras fica sem rotinas
+ROTINAS_RIOVERDE = [('Cadastro Animal', 'Entrada de Animais &gt; Identificação Eletrônica &gt; Pesagem &gt; Movimentação entre Pastos')]
 # Fazenda Tavares: somente as rotinas pedidas (Pós Recepção do vídeo MBCURRAL1; D0 = início do protocolo de IATF)
 ROTINAS_TAVARES = [PC.ROTINA_RECEPCAO, PC.ROTINA_POS_RECEPCAO, ('D0', 'Aplicação Protocolo IATF &gt; Inserção no Lote de IATF &gt; Score Corpóreo'),
                    ('D8', 'Conferência Lote de Estação de Monta &gt; Perda de Implante'),
                    ROTINAS[4], ROTINAS[5], ROTINAS[2], ('Morte', 'Morte'), ('Venda com peso', 'Pesagem &gt; Venda de Animais')]
 
 LISTA_TAV = ' data-lista="tavares"'
+LISTA_RV = ' data-lista="rioverde"'
 
 def tela_prototipo(p):
     """Protótipo do App MB Curral: escolha da fazenda -> rotinas salvas (deslize lateral entre as telas)."""
-    faz = ''.join(f'<button class="{p}-faz" type="button" data-acao="nav:2" data-nome="{f}"{" data-vazia" if f == "FAZENDA GADO MANSO" else ""}{LISTA_TAV if f == "FAZENDA TAVARES" else ""}><span>{f}</span>{ICO["play"]}</button>' for f in FAZENDAS)
+    faz = ''.join(f'<button class="{p}-faz" type="button" data-acao="nav:2" data-nome="{f}"{" data-vazia" if f in ("FAZENDA GADO MANSO", "FAZENDA TRÊS BARRAS") else ""}{LISTA_TAV if f == "FAZENDA TAVARES" else ""}{LISTA_RV if f == "FAZENDA RIO VERDE" else ""}><span>{f}</span>{ICO["play"]}</button>' for f in FAZENDAS)
     corpo1 = (f'<p class="{p}-pergunta">Qual fazenda você irá atender?</p>'
               f'<div class="{p}-busca"><input type="text" placeholder="Digite o nome da fazenda" aria-label="Buscar fazenda" data-filtro autocomplete="off">{ICO["lupa"]}'
               f'<button class="{p}-toque" type="button" data-acao="focar" aria-label="Buscar fazenda"></button></div>'
@@ -439,7 +442,7 @@ def tela_prototipo(p):
                    f'<button class="{p}-rot__ic" type="button"{play(n)} aria-label="Executar">{ICO["play"]}</button></div><div class="{p}-rot__cad">{c}</div></div>' for n, c in L)
     rots = rot_html(ROTINAS)
     caixa = ('<svg viewBox="0 0 120 100" fill="currentColor"><path d="M60 48 30 34l-26 8 28 16zM60 48l30-14 26 8-28 16zM32 20l28 12 28-12-28-10zM30 60v30l28 10V74zM90 60v30L62 100V74z"/></svg>')
-    corpo2 = (f'<p class="{p}-pergunta" data-rotinas-rotulo>Rotinas Salvas:</p><div data-rotinas="padrao">{rots}</div><div data-rotinas="vazia" style="display:none"></div><div data-rotinas="tavares" style="display:none">{rot_html(ROTINAS_TAVARES)}</div>'
+    corpo2 = (f'<p class="{p}-pergunta" data-rotinas-rotulo>Rotinas Salvas:</p><div data-rotinas="padrao">{rots}</div><div data-rotinas="vazia" style="display:none"></div><div data-rotinas="tavares" style="display:none">{rot_html(ROTINAS_TAVARES)}</div><div data-rotinas="rioverde" style="display:none">{rot_html(ROTINAS_RIOVERDE)}</div>'
               f'<div class="{p}-vazio-rot" data-rotinas-vazio style="display:none"><p>Não existe rotina de manejo para esta fazenda.</p>{caixa}<button class="{p}-criar" type="button" data-acao="rotina-nova">Criar rotina</button></div>'
               f'<div style="height:12cqh;flex:0 0 auto"></div>')
     fab = f'<button class="{p}-fab" type="button" data-acao="rotina-nova" aria-label="Nova rotina">{ICO["maisb"]}</button>'
@@ -447,7 +450,7 @@ def tela_prototipo(p):
     pag2 = pag2.replace(f'<button class="{p}-volta" type="button" aria-label="Voltar">', f'<button class="{p}-volta" type="button" data-acao="nav-volta:1" aria-label="Voltar">')
     itens = [('g-inicio', 'Início', 'gaveta-inicio'), ('g-lotes', 'Lotes de IATF', 'gaveta-ir:6'), ('g-vaca', 'Animais Faltantes', 'gaveta-ir:3'), ('g-pastos', 'Conferência de Pastos', None),
              ('g-enviar', 'Enviar Dados', None), ('g-envios', 'Envios', None), ('g-venda', 'Venda de Animais', 'gaveta-ir:19'), ('g-carga', 'Carga Inicial', 'gaveta-ir:17'),
-             ('g-config', 'Configurações Avançadas', 'gaveta-ir:20'), ('g-bluetooth', 'Configurações Bluetooth', 'gaveta-ir:18'), ('g-erros', 'Erros de Sincronização', None),
+             ('g-config', 'Configurações Gerais', 'gaveta-ir:39'), ('g-config', 'Configurações Avançadas', 'gaveta-ir:20'), ('g-bluetooth', 'Configurações Bluetooth', 'gaveta-ir:18'), ('g-erros', 'Erros de Sincronização', None),
              ('g-quebras', 'Quebras de Relacionamento', None), ('g-historico', 'Histórico', None), ('g-ajuda', 'Ajuda', None)]
     acao_attr = lambda a: f' data-acao="{a}"' if a else ''
     gav = ''.join(f'<button class="{p}-gaveta__item" type="button"{acao_attr(a)}>{ICO[i]}{r}</button>' for i, r, a in itens)
@@ -567,6 +570,14 @@ def campos_slot(p):
       'Venda de Animais': dict(html=f'<div class="{p}-slot__grade {p}-slot__grade--3">' + _chip(p, 'Tipo Venda', 'VENDA - ABATE') + _chip(p, 'Data', '07/12/2026') + _chip(p, 'Documento', '07122026')
                                + _chip(p, 'Sexo', 'Ambos') + _chip(p, 'Produtor Origem', '', 'vazio') + _chip(p, 'Destino', 'FRIGORÍFICO BOM CORTE')
                                + _chip(p, 'Embarque', 'Ler', 'amarelo') + _chip(p, 'Qtd Animais', '2') + '</div>'),
+      # Cadastro Animal (Fazenda Rio Verde)
+      'Cadastro Animal|Entrada de Animais': dict(info=True, html=f'<div class="{p}-slot__grade {p}-slot__grade--4">' + (_chip(p, 'ID Usual', 'ID Usual') + _chip(p, 'Tipo de Identificação', 'ID Usual')).replace('data-acao="chip-config"', 'data-acao="chip-config" style="grid-column:span 2"')
+                                 + _chip(p, 'Sexo', 'Ler (Fêmea)', 'amarelo') + _chip(p, 'Tipo', 'Ler (Reproduç...', 'amarelo') + _chip(p, 'Ordem', 'Ler (Novilha)', 'amarelo') + _chip(p, 'Idade (Meses)', 'Ler', 'amarelo')
+                                 + _chip(p, 'Estado Inicial', 'Solteira') + _chip(p, 'Raça', 'Ler (NELORE)', 'amarelo') + _chip(p, 'Grau de sangue', '', 'vazio') + _chip(p, 'Pelagem', '', 'vazio')
+                                 + _chip(p, 'Produtor', 'CARLOS BRAN...') + _chip(p, 'Rebanho', '', 'vazio') + f'</div><span class="{p}-slot__link">Outros Parâmetros</span><span class="{p}-slot__link" style="margin-left:2.4cqw">Configurações avançadas</span>'),
+      'Cadastro Animal|Identificação Eletrônica': dict(html=g(_chip(p, 'Identificação eletrônica', 'Ler', 'amarelo', largo=True))),
+      'Cadastro Animal|Pesagem': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo'), _chip(p, 'Perguntar a cada leitura', 'Não'))),
+      'Cadastro Animal|Movimentação entre Pastos': dict(info=True, html=g(_chip(p, 'Tipo', 'Pasto'), _chip(p, 'Pasto', 'Ler', 'amarelo'))),
       # Venda com peso (vídeo MBCURRAL - VENDA COM PESO): a pesagem não pergunta a cada leitura
       'Venda com peso|Pesagem': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo'), _chip(p, 'Perguntar a cada leitura', 'Não'))),
       'Conferência Lote de E.M.': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'Lote EM 2023/24', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
@@ -615,7 +626,8 @@ def tela_edicao_rotina(p):
     fixo = (f'<div class="{p}-fixo"><button type="button" data-acao="nav:4">{ICO["maisb"]} Evento</button><button type="button" data-acao="rotina-salvar" disabled>{ICO["check"]} Salvar</button></div>')
     confirma = (f'<div class="{p}-modal" data-popup="salvar" data-acao="fechar"><div class="{p}-dialogo {p}-dialogo--grande" data-acao=""><h4>Confirmação</h4><p>As alterações da rotina não foram salvas. Deseja salvar?</p>'
                 f'<div><button type="button" data-acao="rotina-salvar-sim">Sim</button><button type="button" data-acao="rotina-salvar-nao">Não</button></div></div></div>')
-    dialogo = (f'<div class="{p}-toast" data-toast>Exclusão realizada com sucesso!</div><div class="{p}-modal" data-popup="excluir" data-acao="fechar"><div class="{p}-dialogo" data-acao=""><h4>Confirmação</h4><p>Confirma a exclusão do registro?</p>'
+    dialogo = (f'<div class="{p}-toast {p}-toast--ordem" data-toast-ordem>O evento de Pesagem deve ser executado antes do evento de Movimentação entre Pasto. Reordene para continuar.</div>'
+               f'<div class="{p}-toast" data-toast>Exclusão realizada com sucesso!</div><div class="{p}-modal" data-popup="excluir" data-acao="fechar"><div class="{p}-dialogo" data-acao=""><h4>Confirmação</h4><p>Confirma a exclusão do registro?</p>'
                f'<div><button type="button" data-acao="slot-excluir-sim">SIM</button><button type="button" data-acao="fechar">NÃO</button></div></div></div>')
     acoes = f'<span class="{p}-subacoes"><button type="button">{ICO["lixo"]} Excluir</button><button type="button" class="is-escuro" data-acao="rotina-iniciar">{ICO["bandeira"]} Iniciar</button></span>'
     h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('titulo', 'Edição de Rotina', acoes), corpo, modal=fixo + dialogo + confirma, gaveta=True, vaca='nav:3')
@@ -645,7 +657,7 @@ def tela_lotes_iatf(p):
     h = app(p, '<span data-fazenda-nome>FAZENDA BOA FORTUNA</span>', ('titulo', 'Animais Por Lotes de IATF', ''), corpo, gaveta=True, vaca='nav:3')
     return h.replace(f'<button class="{p}-volta" type="button" aria-label="Voltar">', f'<button class="{p}-volta" type="button" data-acao="nav-volta:" aria-label="Voltar">')
 
-SYNC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8M20 20v-4.5h-4.5"/></svg>'
+SYNC = PC.SYNC
 BARRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V5h3M17 5h3v2M20 17v2h-3M7 19H4v-2M7 9v6M10 9v6M13 9v6M16 9v6"/></svg>'
 
 def tela_leitura(p):
