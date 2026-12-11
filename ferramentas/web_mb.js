@@ -336,12 +336,13 @@
 
       /* ---------------- dashboard Produção (dados fictícios) ---------------- */
       const nice = v => { if(v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+      const pillPg = (txt, pg) => '<div class="wb-botoes"><button type="button" class="wb-pill" data-wb="pagina" data-pg="' + pg + '">' + txt + '</button></div>';
       const pillP = (txt, msg) => '<div class="wb-botoes"><button type="button" class="wb-pill" data-wb="toast" data-msg="' + msg + '">' + txt + '</button></div>';
       const bxPEst = () => { const f = st.fil.pest || {}, kb = K() * (f.sis && f.sis !== 'Todos' ? .55 : 1), k = kb * (f.mult || 1), ini = Math.round(2335 * kb), e = Math.round(3 * k), s = Math.round(565 * k), m = Math.round(4 * k);
         return box('pest', '', 'Estoque de Animais', (f.per || 'De 01/11/2026 até 27/11/2026') + ' - ' + (f.sis && f.sis !== 'Todos' ? f.sis.toLowerCase() : 'geral'), '7 d', ['ref', 'fil', 'men', 'zoom'],
           '<table class="wb-tab"><thead><tr><th>Itens</th><th style="width:22%">Quantidade</th></tr></thead><tbody>'
           + [['Inicial', 'estoque', 0, ini], ['Entrada', 'entradapop', 1, e], ['Saídas', 'saidapop', 1, s], ['Mortes', 'morte', 0, m]].map(l => '<tr><td>' + lk(l[0], l[1], l[2], l[3]) + '</td><td>' + c(l[3]) + '</td></tr>').join('')
-          + '<tr class="wb-total"><td>Saldo</td><td>' + c(ini + e - s - m, 'v2') + '</td></tr></tbody></table>' + pillP('Demonstrativo de Movimentação de Gado', 'Abrindo «Demonstrativo de Movimentação de Gado»'), 'pest:db'); };
+          + '<tr class="wb-total"><td>Saldo</td><td>' + c(ini + e - s - m, 'v2') + '</td></tr></tbody></table>' + pillPg('Demonstrativo de Movimentação de Gado', 'demov'), 'pest:db'); };
       const bxPLot = () => { const f = st.fil.plot || {}, mx = Math.max(.2, parseFloat(String(f.max || '1').replace(',', '.')) || 1), upa = (f.pesos || 'Por UPA') === 'Por UPA';
         const at = +(0.54 * Math.min(1.8, Math.max(.4, K())) * (upa ? 1 : 1.06)).toFixed(2), md = +(at / 1.22).toFixed(2), vr = Math.round(100 * (at - md) / md);
         const cx = 200, cy = 196, R1 = 150, R0 = 76, P = (fr, r) => [cx - r * Math.cos(Math.PI * fr), cy - r * Math.sin(Math.PI * fr)];
@@ -354,8 +355,7 @@
         return box('plot', '', 'Taxa de Lotação', (f.area || 'Pecuária') + ' (27/11/2026)', '', ['ref', 'gear'], s
           + '<div class="wb-lot"><span>Atual:</span><b>' + at.toFixed(2) + ' UA/ha</b><em class="' + (vr >= 0 ? 'is-sobe' : 'is-desce') + '"><i></i>' + Math.abs(vr) + '%</em></div>'
           + '<div class="wb-lot-pe"><span>Animais sem localidade:</span><b>' + Math.max(0, Math.round(2 * K())) + '</b><span>Média:</span><b>' + br(md, 2) + ' UA/ha</b><i>De ' + (f.ini || '09/11/2025') + '<br>até ' + (f.fim || '27/11/2026') + '</i></div>', 'plot:db'); };
-      const bxPCons = () => { const f = st.fil.pcons || {}, k = K(), L = [['CONFINAMENTO', 1018, 11198, 11.0, 2.4, 4.85], ['RETIRO SEDE', 1119, 89.5, .08, -1.2, .92]].concat(f.sem ? [['RETIRO SÃO JOÃO', 0, 0, 0, 0, 0], ['RETIRO BEIRA RIO', 0, 0, 0, 0, 0]] : [])
-          .map(l => [l[0], Math.round(l[1] * k), l[2] * k, l[3], l[4], l[5] * k]); const T = L.reduce((a, l) => [a[0] + l[1], a[1] + l[2]], [0, 0]);
+      const bxPCons = () => { const L = consL(); const T = L.reduce((a, l) => [a[0] + l[1], a[1] + l[2]], [0, 0]);
         return box('pcons', '', 'Consumo por Retiro Pasto', 'De 01/01/2026 até 27/11/2026', '38 d', ['ref', 'fil', 'dl', 'men'],
           '<table class="wb-tab wb-tab--linhas wb-tab--grade"><thead><tr><th rowspan="2">Setor</th><th rowspan="2">Qtde animais<br>' + I('pcons:qtde') + '</th><th colspan="3">Oferta nutricional</th><th rowspan="2">UA/ha ' + I('pcons:ua') + '</th></tr><tr class="wb-sub2"><th>Qtde (Kg) ' + I('pcons:kg') + '</th><th>Cab/dia ' + I('pcons:cab') + '</th><th>%Var ' + I('pcons:var') + '</th></tr></thead><tbody>'
           + L.map(l => '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td>' + (l[2] ? br(l[2], 2) : '') + '</td><td>' + (l[3] ? br(l[3], 2) : '') + '</td><td>' + (l[4] ? br(l[4], 1) : '') + '</td><td>' + (l[5] ? br(l[5], 2) : '') + '</td></tr>').join('')
@@ -374,14 +374,14 @@
         const g = grafB({cats: BINS, vals: v, ymin: 0, ymax: top, passo: top / 5, fy: x => br(x, top < 5 ? 1 : 0), ex: '', ey: 'Quantidade de cabeças', alt: 250,
           tip: (q, i) => 'Qtde animais: ' + q + '<br>Peso médio: ' + (q ? (lo[i] + (i ? 15 : 120) + (i * 7) % 11).toFixed(2) : '0.00'), tipCls: 'claro',
           marca: (x, y0, yv, q, i, cw) => { const w = cw * .8; return '<rect x="' + (x - w / 2) + '" y="' + yv + '" width="' + w + '" height="' + Math.max(0, y0 - yv) + '" fill="#06380f"/><text x="' + x + '" y="' + (q ? yv - 5 : y0 - 6) + '" font-size="14" text-anchor="middle" fill="#222">' + q + '</text>'; }});
-        const pill = '<button type="button" class="wb-pill" data-wb="toast" data-msg="Abrindo «Previsão de vendas»">Previsão de vendas</button>';
+        const pill = '<button type="button" class="wb-pill" data-wb="pagina" data-pg="vsetor">Previsão de vendas</button>';
         return box('pfaixag', 'wb-box--2', 'Estoque por Faixa de Peso', '27/11/2026' + (dias ? ' + ' + dias + ' dias (projeção)' : '') + ' - animais de engorda', '', ['ref', 'fim'], g + legC([['#06380f', 'Faixas de pesos']]), 'pfaixag:db').replace('<div class="wb-ferr">', '<div class="wb-ferr">' + pill); };
       const bxPPes = () => { const k = K(), m = Math.round(350 * k), fe = Math.round(1431 * k);
         return box('ppes', '', 'Últimas Pesagens', 'De 01/07/2026 até 27/11/2026', '7 d', ['ref', 'fil', 'men', 'zoom'],
           '<table class="wb-tab"><thead><tr><th>Reprodução</th><th style="width:16%">Machos</th><th style="width:16%">Fêmeas</th></tr></thead><tbody>'
           + '<tr><td><button type="button" class="wb-lk" data-wb="pesados">Animais pesados</button></td><td>' + c('<button type="button" class="wb-lk" data-wb="plista" data-t="entrada" data-n="' + m + '" data-tit="MACHOS PESADOS | TOTAL">' + m + '</button>') + '</td><td>' + c('<button type="button" class="wb-lk" data-wb="plista" data-t="entrada" data-n="' + fe + '" data-tit="FÊMEAS PESADAS | TOTAL">' + fe + '</button>') + '</td></tr>'
           + [['Peso médio', 402.97, 418.83], ['GMD', .85, .39], ['GPD', .95, .55]].map(l => '<tr><td>' + l[0] + '</td><td>' + c(br(l[1], 2)) + '</td><td>' + c(br(l[2], 2)) + '</td></tr>').join('') + '</tbody></table>'
-          + pillP('Estoque e Produção por Localidade', 'Abrindo «Estoque e Produção por Localidade»'), 'ppes:db'); };
+          + pillPg('Estoque e Produção por Localidade', 'eploc'), 'ppes:db'); };
       const CAMPO = {q: 'Quantidade', cp: 'Com peso', pm: 'Peso médio', gmd: 'GMD', gpd: 'GPD'};
       const tabMensal = (rows, campos, tl) => { const k = K(), med = (a, b, cpo) => { const w = a.cp + b.cp; return w ? (a[cpo] * a.cp + b[cpo] * b.cp) / w : (a[cpo] || b[cpo] || 0); };
         const R = rows.map(r => { const g = [r[1], r[2]].map(a => { const o = {}; campos.forEach((cpo, j) => o[cpo] = cpo === 'q' || cpo === 'cp' ? Math.round(a[j] * k) : a[j]); return o; });
@@ -428,6 +428,210 @@
           + R.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + br(r[3], 2) + '</td><td>' + br(r[4], 2) + '</td><td>' + br(r[5], 2) + '</td></tr>').join('')
           + '<tr class="wb-tot"><td><b>Totais</b></td><td><b>' + tm + '</b></td><td><b>' + tf + '</b></td><td></td><td></td><td></td></tr><tr class="wb-tot"><td><b>Média</b></td><td></td><td></td><td><b>' + br(md(3), 2) + '</b></td><td><b>' + br(md(4), 2) + '</b></td><td><b>' + br(md(5), 2) + '</b></td></tr></tbody></table>'
           + '<div class="wb-pag"><button type="button" class="wb-seta-pag">«</button><button type="button" class="wb-seta-pag">‹</button><button type="button" class="is-sel">1</button><button type="button" class="wb-seta-pag">›</button><button type="button" class="wb-seta-pag">»</button></div><p class="wb-pag-n">' + R.length + ' registros</p></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>'); };
+
+      /* ---------------- Produção: telas internas, formulários e relatórios (dados fictícios) ---------------- */
+      const SETORES = ['RETIRO SEDE', 'CONFINAMENTO', 'RETIRO SÃO JOÃO'];
+      const LOCS = {'RETIRO SEDE': [...Array(12)].map((_, i) => 'RS-' + String(i + 1).padStart(2, '0')), 'CONFINAMENTO': CURRAIS, 'RETIRO SÃO JOÃO': ['SJ-01', 'SJ-02', 'SJ-04', 'SJ-05', 'SJ-07', 'SJ-08', 'SJ-10']};
+      const RESP_TRATO = 'RAFAEL MOURA', PRODUTO_TRATO = 'RAÇÃO 1% PV PROTEINADA', HOJE = '27/11/2026';
+      const reparte = (tot, pesos) => { const s = pesos.reduce((a, b) => a + b, 0) || 1, b = pesos.map(p => tot * p / s), f = b.map(Math.floor); let r = tot - f.reduce((a, x) => a + x, 0);
+        b.map((x, i) => [x - Math.floor(x), i]).sort((a, c) => c[0] - a[0]).forEach(([, i]) => { if(r > 0){ f[i]++; r--; } }); return f; };
+      const dd = s => { const [d, m, a] = s.split('/').map(Number); return Date.UTC(a, m - 1, d) / 864e5; };
+      const ii = '<i class="wb-ii">i</i>';
+      const pcard = (tit, html) => '<section class="wb-pcard"><h5>' + tit + '</h5><div class="wb-pcard-c"><div class="wb-hrol">' + html + '</div></div></section>';
+      const z0 = v => v ? v : '';
+      /* Vendas no período > Setor > Localidades (previsão de vendas por quinzena) */
+      const VSET = [['RETIRO SEDE', [4, 0, 2, 2, 2, 0]], ['CONFINAMENTO', [1117, 529, 405, 431, 468, 432]], ['RETIRO SÃO JOÃO', [44, 1, 0, 0, 0, 1]]], VMES = ['12/2026', '01/2027', '02/2027'];
+      const vsetDados = () => { const k = K(); return VSET.map(([s, v]) => [s, v.map(x => Math.round(x * k))]); };
+      const tabQ = (rot1, rot2, L, lnk) => { const T = [0, 1, 2, 3, 4, 5].map(j => L.reduce((a, l) => a + l[1][j], 0));
+        return '<table class="wb-qtab"><thead><tr><th>' + rot1 + '</th>' + VMES.map(m => '<th colspan="2">' + m + '</th>').join('') + '</tr></thead><tbody><tr class="wb-qsub"><td>' + rot2 + '</td>' + VMES.map(() => '<td>Q1</td><td>Q2</td>').join('') + '</tr>'
+          + L.map(l => '<tr><td>' + (lnk ? lnk(l[0]) : l[0]) + '</td>' + l[1].map(v => '<td>' + z0(v) + '</td>').join('') + '</tr>').join('')
+          + '<tr class="wb-total"><td>Total</td>' + T.map(v => '<td>' + z0(v) + '</td>').join('') + '</tr></tbody></table>'; };
+      const pgVSetor = () => tabQ('Setores', 'Setor', vsetDados().filter(l => { const fs = (st.fil.pg_vsetor || {}).setor; return !fs || fs === 'Todos' || l[0] === fs; }), s => '<button type="button" class="wb-lk2" data-wb="vlocal" data-s="' + s + '">' + s + '</button>');
+      const pgVLocal = () => { const D = vsetDados(), S = D.find(l => l[0] === st.vset) || D[1], locs = LOCS[S[0]], r = semente('vl' + S[0]);
+        const cols = S[1].map((t, j) => reparte(t, locs.map((_, i) => r(i * 7 + j) ** 2 + .05)));
+        return tabQ('Pastos', 'Pasto', locs.map((l, i) => [l, cols.map(c => c[i])])); };
+      /* Relatório de Estoque e Produção por Localidade */
+      const EPL = [['RS-02', 'BRACHIARIA', 42.5, '23/08/2026', 'F', 231.40, 83, '23/11/2026', 290.13], ['RS-03', 'MOMBAÇA', 38.0, '02/09/2026', 'F', 236.80, 132, '20/11/2026', 293.19], ['RS-04', 'MARANDU', 51.2, '25/08/2026', 'F', 228.50, 148, '13/11/2026', 297.31],
+        ['RS-06', 'MOMBAÇA', 27.4, '01/07/2026', 'F , M', 301.20, 57, '16/11/2026', 390.42], ['RS-09', 'BRACHIARIA', 18.0, '23/07/2026', 'F', 210.00, 1, '10/11/2026', 274.00]];
+      const PROJ = '27/02/2027';
+      const pgEPLoc = () => { const k = Math.min(Math.max(K(), .5), 1.6), L = EPL.map(e => { const q = Math.max(1, Math.round(e[6] * k)), dp = dd(PROJ) - dd(e[3]), pp = e[8] + .8 * (dd(PROJ) - dd(e[7])), gmd = (e[8] - e[5]) / Math.max(1, dd(e[7]) - dd(e[3])), ua = q * pp / 450 / e[2];
+          return {p: e[0], v: e[1], a: e[2], ua, ent: e[3] + ' - ' + e[3], sx: e[4], pe: e[5], q, dp, pp, ul: e[7] + ' - ' + e[7], pu: e[8], gmd, pt: dp}; });
+        const Q = L.reduce((a, l) => a + l.q, 0), md = c => L.reduce((a, l) => a + l[c] * l.q, 0) / Q, A = L.reduce((a, l) => a + l.a, 0);
+        const head = '<thead><tr><th colspan="4" class="is-vz"></th><th colspan="3" class="g">Dados de Entrada</th><th colspan="4" class="g">Estoque em ' + PROJ + '</th><th colspan="4" class="g">Última Pesagem</th><th rowspan="2" class="g">Perm Total ' + ii + '</th></tr>'
+          + '<tr><th>Pasto</th><th>Variedade</th><th>Área (Ha)</th><th>Taxa de lotação ' + ii + '</th><th class="g">Período de entrada ' + ii + '</th><th>Sexo ' + ii + '</th><th>Peso ' + ii + '</th><th class="g">Qtd ' + ii + '</th><th>Dias Perm ' + ii + '</th><th>Peso Proj ' + ii + '</th><th>GPD ' + ii + '</th><th class="g">Data ' + ii + '</th><th>Qtd ' + ii + '</th><th>Peso ' + ii + '</th><th>GMD ' + ii + '</th></tr></thead>';
+        const lin = l => '<tr><td>' + l.p + '</td><td>' + l.v + '</td><td>' + br(l.a, 2) + '</td><td>' + br(l.ua, 2) + '</td><td class="g">' + l.ent + '</td><td>' + l.sx + '</td><td>' + br(l.pe, 2) + '</td><td class="g wb-cq">' + l.q + '</td><td>' + l.dp + '</td><td>' + br(l.pp, 2) + '</td><td>0,8000</td><td class="g">' + l.ul + '</td><td>' + l.q + '</td><td>' + br(l.pu, 2) + '</td><td>' + br(l.gmd, 4) + '</td><td class="g">' + br(l.pt, 2) + '</td></tr>';
+        const tot = '<tr class="wb-total"><td>Total</td><td></td><td>' + br(A, 2) + '</td><td>' + br(Q * md('pp') / 450 / A, 2) + '</td><td class="g">01/07/2026 - 02/09/2026</td><td>F , M</td><td>' + br(md('pe'), 2) + '</td><td class="g">' + Q + '</td><td>' + Math.round(md('dp')) + '</td><td>' + br(md('pp'), 2) + '</td><td>0,8000</td><td class="g">10/11/2026 - 23/11/2026</td><td>' + Q + '</td><td>' + br(md('pu'), 2) + '</td><td>' + br(md('gmd'), 4) + '</td><td class="g">' + br(md('pt'), 2) + '</td></tr>';
+        return pcard('RETIRO SEDE', '<table class="wb-rtab">' + head + '<tbody>' + L.map(lin).join('') + tot + '</tbody></table>'); };
+      /* Movimentação de estoque por categoria (fecha com o box Estoque de Animais) */
+      const CATS = ['0 - 04 MESES', '05 - 12 MESES', '13 - 24 MESES', '25 - 36 MESES', '+36 MESES'], PMC = [128.4, 214.7, 318.2, 402.5, 468.9, 136.2, 231.5, 356.8, 472.3, 538.6];
+      const movCat = () => { const f = st.fil.pest || {}, kb = K() * (f.sis && f.sis !== 'Todos' ? .55 : 1), k = kb * (f.mult || 1), ini = Math.round(2335 * kb), e = Math.round(3 * k), s = Math.round(565 * k), m = Math.round(4 * k);
+        const ant = reparte(ini, [.06, .07, .10, .08, .21, .06, .07, .14, .15, .06]), sv = Math.round(s * .86), stf = Math.round(s * .1);
+        const venda = reparte(sv, [0, 0, 0, 0, .15, 0, 0, 0, .6, .25]), transf = reparte(stf, [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]), div = reparte(s - sv - stf, [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]);
+        const morte = reparte(m, [.3, 0, 0, 0, .2, .3, 0, .2, 0, 0]), compras = reparte(e, [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]);
+        const tro = ant.map((a, i) => i % 5 === 4 ? 0 : Math.round(a * .035)), tri = tro.map((_, i) => i % 5 === 0 ? 0 : tro[i - 1]);
+        return ant.map((a, i) => { const en = [tri[i], 0, 0, compras[i], 0, 0], sa = [tro[i], transf[i], morte[i], venda[i], 0, div[i]];
+          return {cat: (i < 5 ? 'FEMEAS ' : 'MACHOS ') + CATS[i % 5], a, en, sa, sd: a + en.reduce((x, y) => x + y, 0) - sa.reduce((x, y) => x + y, 0), pm: PMC[i]}; }); };
+      const somaL = (L, cat) => { const o = L.reduce((a, l) => ({cat, a: a.a + l.a, en: a.en.map((x, j) => x + l.en[j]), sa: a.sa.map((x, j) => x + l.sa[j]), sd: a.sd + l.sd, pt: a.pt + l.sd * l.pm}), {cat, a: 0, en: [0, 0, 0, 0, 0, 0], sa: [0, 0, 0, 0, 0, 0], sd: 0, pt: 0}); o.pm = o.sd ? o.pt / o.sd : 0; o.g = 1; return o; };
+      const blocoCat = L => { const F = L.slice(0, 5), M = L.slice(5), NI = {cat: 'NÃO IDENTIFICADO', a: 0, en: [0, 0, 0, 0, 0, 0], sa: [0, 0, 0, 0, 0, 0], sd: 0, pm: 0, ni: 1};
+        return [somaL(F, 'FÊMEAS'), ...F, somaL(M, 'MACHOS'), ...M, NI, somaL(L, 'TOTAL')]; };
+      const clsL = l => l.g ? ' class="wb-mg"' : l.ni ? ' class="wb-mni"' : '';
+      const pgMovCat = () => { const R = blocoCat(movCat());
+        const head = '<thead><tr><th colspan="2" class="wb-mper">Período: 01/11/2026 até ' + HOJE + '</th><th colspan="6" class="g">Entradas</th><th colspan="6" class="g">Saídas</th><th colspan="3" class="g"></th></tr><tr class="wb-msub"><th>Categoria</th><th>Anterior</th>'
+          + ['Tr.Era', 'Transf', 'Nasc.', 'Compras', 'Ajuste', 'Diversos'].map((h, j) => '<th' + (j ? '' : ' class="g"') + '>' + h + '</th>').join('') + ['Tr.Era', 'Transf', 'Morte', 'Venda', 'Ajuste', 'Diversos'].map((h, j) => '<th' + (j ? '' : ' class="g"') + '>' + h + '</th>').join('') + '<th class="g">Saldo</th><th>Peso Médio</th><th>Peso Total</th></tr></thead>';
+        return '<table class="wb-mtab">' + head + '<tbody>' + R.map(l => '<tr' + clsL(l) + '><td>' + l.cat + '</td><td>' + l.a + '</td>' + l.en.map((v, j) => '<td' + (j ? '' : ' class="g"') + '>' + v + '</td>').join('') + l.sa.map((v, j) => '<td' + (j ? '' : ' class="g"') + '>' + v + '</td>').join('')
+          + '<td class="g">' + l.sd + '</td><td>' + br(l.pm, 2) + '</td><td>' + br(l.sd * l.pm, 2) + '</td></tr>').join('') + '</tbody></table>'; };
+      const SEGS = [['RECRIA 2025', .38], ['ENGORDA LOTE 12', .34], ['MATRIZES SEDE', .28]];
+      const pgMovSeg = () => { const L = movCat();
+        const head = '<thead><tr><th colspan="3" class="wb-mper">Período: 11/2026</th><th colspan="7" class="g">Entradas</th><th colspan="6" class="g">Saídas</th><th class="g"></th></tr><tr class="wb-msub"><th>Segmentos</th><th>Categorias</th><th>Anterior</th>'
+          + ['Nasc.', 'Nasc. Retr.', 'Diversos', 'Compras', 'Transf+', 'Transf. Seg.', 'Tr.Era'].map((h, j) => '<th' + (j ? '' : ' class="g"') + '>' + h + ' ' + ii + '</th>').join('') + ['Tr.Era', 'Diversos', 'Morte', 'Transf-', 'Transf. Seg.', 'Venda'].map((h, j) => '<th' + (j ? '' : ' class="g"') + '>' + h + ' ' + ii + '</th>').join('') + '<th class="g">Saldo ' + ii + '</th></tr></thead>';
+        const corpoS = SEGS.map(([nome, sh], si) => { const Ls = L.map(l => { const a = Math.round(l.a * sh), en = l.en.map(v => Math.round(v * sh)), sa = l.sa.map(v => Math.round(v * sh)); return {cat: l.cat, a, en, sa, sd: a + en.reduce((x, y) => x + y, 0) - sa.reduce((x, y) => x + y, 0), pm: l.pm}; }), R = blocoCat(Ls);
+          return R.map((l, i) => '<tr' + clsL(l) + '>' + (i ? '' : '<td rowspan="' + R.length + '" class="wb-mseg"><span>' + nome + '</span></td>') + '<td>' + l.cat + '</td><td>' + l.a + '</td>' + [l.en[2], 0, l.en[5], l.en[3], l.en[1], 0, l.en[0]].map((v, j) => '<td' + (j ? '' : ' class="g"') + '>' + v + '</td>').join('')
+            + [l.sa[0], l.sa[5], l.sa[2], l.sa[1], 0, l.sa[3]].map((v, j) => '<td' + (j ? '' : ' class="g"') + '>' + v + '</td>').join('') + '<td class="g">' + l.sd + '</td></tr>').join(''); }).join('');
+        return '<table class="wb-mtab wb-mtab--seg">' + head + '<tbody>' + corpoS + '</tbody></table>'; };
+      const pgMovCus = () => { const R = blocoCat(movCat()), vc = l => l.pm / 30 * 312, rs = (q, l) => br(q * vc(l), 2);
+        const ent = ['Tr.Era', 'Transf', 'Nasc.', 'Compras', 'Ajuste', 'Diversos'], sai = ['Tr.Era', 'Transf', 'Morte', 'Venda', 'Ajuste', 'Diversos'];
+        const head = '<thead><tr><th colspan="3" class="wb-mper"></th><th colspan="12" class="g">Entradas</th><th colspan="12" class="g">Saídas</th><th colspan="2" class="g"></th></tr><tr class="wb-msub"><th>Categoria</th><th>Anterior</th><th>Valor Anterior</th>'
+          + ent.map((h, j) => '<th' + (j ? '' : ' class="g"') + '>' + h + '</th><th>Valor ' + h + '</th>').join('') + sai.map((h, j) => '<th' + (j ? '' : ' class="g"') + '>' + h + '</th><th>Valor ' + h + '</th>').join('') + '<th class="g">Saldo</th><th>Valor Saldo</th></tr></thead>';
+        return '<div class="wb-hrol"><table class="wb-mtab wb-mtab--cus">' + head + '<tbody>' + R.map(l => '<tr' + clsL(l) + '><td>' + l.cat + '</td><td>' + l.a + '</td><td>' + rs(l.a, l) + '</td>'
+          + l.en.map((v, j) => '<td' + (j ? '' : ' class="g"') + '>' + v + '</td><td>' + rs(v, l) + '</td>').join('') + l.sa.map((v, j) => '<td' + (j ? '' : ' class="g"') + '>' + v + '</td><td>' + rs(v, l) + '</td>').join('')
+          + '<td class="g">' + l.sd + '</td><td>' + rs(l.sd, l) + '</td></tr>').join('') + '</tbody></table></div>'; };
+      /* Monitoramento Diário de Tratos (suplementação a pasto) */
+      const mtDados = setor => { const locs = LOCS[setor], r = semente('mt' + setor), k = Math.min(Math.max(K(), .5), 1.5);
+        return locs.map((p, i) => { const x = r(i); if(x < .22) return {p}; const cab = Math.round((26 + r(i + 30) * 140) * k), pe = 288 + r(i + 60) * 100, dias = Math.floor(r(i + 90) * 9);
+          if(x < .32) return {p, cab, dias, pe};
+          const pp = pe + .8 * dias, pcp = pp * .01, qp = cab * pcp, qf = Math.round(qp * (.92 + r(i + 120) * .2) / 5) * 5, pcf = qf / cab, ims = [0, 1, 2].map(j => pcf * .88 / pp * 100 * (.93 + r(i * 3 + j + 150) * .14));
+          return {p, cab, dias, pe, pp, qf, pcf, qp, pcp, ims, prod: PRODUTO_TRATO, resp: RESP_TRATO}; }); };
+      const pgMTratos = () => ['RETIRO SEDE', 'RETIRO SÃO JOÃO'].filter(s => { const fs = (st.fil.pg_mtratos || {}).setor; return !fs || fs === 'Todos' || s === fs; }).map(s => { const L = mtDados(s), C = L.filter(l => l.cab), T = L.filter(l => l.qf);
+          const cab = C.reduce((a, l) => a + l.cab, 0), qf = T.reduce((a, l) => a + l.qf, 0), qp = T.reduce((a, l) => a + l.qp, 0), ct = T.reduce((a, l) => a + l.cab, 0) || 1, mI = j => T.reduce((a, l) => a + l.ims[j], 0) / (T.length || 1);
+          const pe = C.reduce((a, l) => a + l.pe * l.cab, 0) / (cab || 1), pp = T.reduce((a, l) => a + l.pp * l.cab, 0) / ct;
+          const head = '<thead><tr><th colspan="4">Dados do Pasto</th><th colspan="7" class="g">Produtos Fornecidos</th><th colspan="4" class="g">IMS % PV ' + ii + '</th><th rowspan="2" class="g">Peso entrada ' + ii + '</th><th rowspan="2">Peso previsto ' + ii + '</th><th rowspan="2">GPD ' + ii + '</th><th rowspan="2">Responsável</th></tr>'
+            + '<tr><th>Pasto ' + ii + '</th><th>Cabeças ' + ii + '</th><th>Sexo ' + ii + '</th><th>Dias pasto ' + ii + '</th><th class="g">Produto ' + ii + '</th><th>Qtd. fornecida ' + ii + '</th><th>Por cab. ' + ii + '</th><th>Qtd. prevista ' + ii + '</th><th>Por cab. ' + ii + '</th><th>Variação (Kg) ' + ii + '</th><th>Variação (%) ' + ii + '</th><th class="g">26/11</th><th>25/11</th><th>24/11</th><th>Média</th></tr></thead>';
+          const lin = l => !l.cab ? '<tr><td>' + l.p + '</td><td></td><td></td><td></td><td class="g" colspan="7"></td><td class="g" colspan="4"></td><td class="g" colspan="4"></td></tr>'
+            : !l.qf ? '<tr><td>' + l.p + '</td><td>' + l.cab + '</td><td>Machos</td><td>' + l.dias + '</td><td class="g" colspan="7"></td><td class="g" colspan="4"></td><td class="g">' + br(l.pe, 2) + '</td><td></td><td></td><td></td></tr>'
+            : '<tr><td>' + l.p + '</td><td>' + l.cab + '</td><td>Machos</td><td>' + l.dias + '</td><td class="g wb-tl">' + l.prod + '</td><td>' + br(l.qf, 2) + '</td><td>' + br(l.pcf, 2) + '</td><td>' + br(l.qp, 2) + '</td><td>' + br(l.pcp, 2) + '</td><td>' + br(l.qf - l.qp, 2) + '</td><td>' + br(100 * (l.qf / l.qp - 1), 2) + '</td>'
+              + l.ims.map((v, j) => '<td' + (j ? '' : ' class="g"') + '>' + br(v, 2) + '</td>').join('') + '<td>' + br((l.ims[0] + l.ims[1] + l.ims[2]) / 3, 2) + '</td><td class="g">' + br(l.pe, 2) + '</td><td>' + br(l.pp, 2) + '</td><td>0,80</td><td>' + l.resp + '</td></tr>';
+          const tot = '<tr class="wb-total"><td>Total</td><td>' + cab + '</td><td></td><td>' + Math.round(C.reduce((a, l) => a + l.dias, 0) / (C.length || 1)) + '</td><td class="g"></td><td>' + br(qf, 2) + '</td><td>' + br(qf / ct, 2) + '</td><td>' + br(qp, 2) + '</td><td>' + br(qp / ct, 2) + '</td><td>' + br(qf - qp, 2) + '</td><td>' + br(100 * (qf / (qp || 1) - 1), 2) + '</td>'
+            + [0, 1, 2].map(j => '<td' + (j ? '' : ' class="g"') + '>' + br(mI(j), 2) + '</td>').join('') + '<td>' + br((mI(0) + mI(1) + mI(2)) / 3, 2) + '</td><td class="g">' + br(pe, 2) + '</td><td>' + br(pp, 2) + '</td><td>0,80</td><td></td></tr>';
+          return pcard(s, '<table class="wb-rtab wb-rtab--trato">' + head + '<tbody>' + L.map(lin).join('') + tot + '</tbody></table>'); }).join('');
+      /* Produção e Custos por Pastos */
+      const pcDados = setor => { const r = semente('pc' + setor), k = Math.min(Math.max(K(), .5), 1.5);
+        return LOCS[setor].map((p, i) => { const q = Math.max(1, Math.round((50 + r(i) * 140) * k)), pe = r(i + 20) < .15 ? 0 : 205 + r(i + 40) * 120, perm = Math.round(28 + r(i + 60) * 90), pd = 2.8 + r(i + 80) * 1.2, tot = q * pd * perm, permF = perm + Math.round(r(i + 100) * 18), totF = tot * (1 + r(i + 120) * .08);
+          const ce = 3880 + r(i + 140) * 760, cp = 340 + r(i + 160) * 560; return {p, q, pe, pp: (pe || 230) + .8 * perm * .9, tot, ms: tot * .918, pd, perm, totF, pdF: totF / (q * permF), permF, ce, cp}; }); };
+      const pgPCPastos = () => ['RETIRO SEDE', 'RETIRO SÃO JOÃO'].map(s => { const L = pcDados(s), Q = L.reduce((a, l) => a + l.q, 0), md = c => L.reduce((a, l) => a + l[c] * l.q, 0) / Q, sm = c => L.reduce((a, l) => a + l[c], 0);
+          const head = '<thead><tr><th class="is-vz"></th><th colspan="4" class="g">Estoque em ' + HOJE + '</th><th colspan="4" class="g">Consumo/Animal - Pasto (Kg) ' + ii + '</th><th colspan="3" class="g">Consumo/Animal - Fazenda (Kg) ' + ii + '</th><th colspan="3" class="g">Custo/Animal - Fazenda ' + ii + '</th></tr>'
+            + '<tr><th>Pasto ' + ii + '</th><th class="g">Qtd ' + ii + '</th><th>Peso Entrada</th><th>Peso proj. ' + ii + '</th><th>GPD ' + ii + '</th><th class="g">Total</th><th>Total MS</th><th>Por dia</th><th>Perm.(dias) ' + ii + '</th><th class="g">Total</th><th>Por dia</th><th>Perm.(dias)</th><th class="g">Entrada ' + ii + '</th><th>Produção ' + ii + '</th><th>Total ' + ii + '</th></tr></thead>';
+          const lin = l => '<tr><td>' + l.p + '</td><td class="g">' + l.q + '</td><td>' + br(l.pe, 2) + '</td><td>' + br(l.pp, 2) + '</td><td>0,80</td><td class="g">' + br(l.tot, 2) + '</td><td>' + br(l.ms, 2) + '</td><td>' + br(l.pd, 2) + '</td><td>' + l.perm + '</td><td class="g">' + br(l.totF, 2) + '</td><td>' + br(l.pdF, 2) + '</td><td>' + l.permF + '</td><td class="g">' + br(l.ce, 2) + '</td><td class="wb-cprod">' + br(l.cp, 2) + '</td><td>' + br(l.ce + l.cp, 2) + '</td></tr>';
+          const tot = '<tr class="wb-total"><td>Total / Média</td><td class="g">' + Q + '</td><td>' + br(md('pe'), 2) + '</td><td>' + br(md('pp'), 2) + '</td><td>0,80</td><td class="g">' + br(sm('tot'), 2) + '</td><td>' + br(sm('ms'), 2) + '</td><td>' + br(md('pd'), 2) + '</td><td>' + Math.round(md('perm')) + '</td><td class="g">' + br(sm('totF'), 2) + '</td><td>' + br(md('pdF'), 2) + '</td><td>' + Math.round(md('permF')) + '</td><td class="g">' + br(md('ce'), 2) + '</td><td class="wb-cprod">' + br(md('cp'), 2) + '</td><td>' + br(md('ce') + md('cp'), 2) + '</td></tr>';
+          return pcard(s, '<table class="wb-rtab">' + head + '<tbody>' + L.map(lin).join('') + tot + '</tbody></table>'); }).join('');
+      /* formulários dos relatórios */
+      const fAt = o => (o && o.f ? ' data-ff="' + o.f + '"' : '');
+      const fIn = (rot, v, o) => '<div class="wb-fc' + (o && o.cls ? ' ' + o.cls : '') + '"><label>' + rot + '</label>' + (o && o.cal ? '<div class="wb-fcal"><input type="text" value="' + (v || '') + '"' + fAt(o) + '><span>' + IC.cal + '</span></div>' : '<input type="text" value="' + (v || '') + '"' + fAt(o) + '>') + '</div>';
+      const fSel = (rot, ops, v, o) => '<div class="wb-fc' + (o && o.cls ? ' ' + o.cls : '') + '"><label>' + rot + '</label><select' + fAt(o) + '>' + ops.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></div>';
+      const fRad = (rot, ops, sel, g) => '<div class="wb-fc wb-fc--rad"><label>' + rot + '</label><div class="wb-radios wb-radios--f"' + (g ? ' data-grupo="' + g + '"' : '') + '>' + ops.map((x, i) => '<button type="button" data-wb="radio"' + (i === (sel || 0) ? ' class="is-sel"' : '') + '><i></i>' + x + '</button>').join('') + '</div></div>';
+      const fCk = (rot, on, f) => '<label class="wb-fck"><input type="checkbox"' + (on ? ' checked' : '') + (f ? ' data-ff="' + f + '"' : '') + '> ' + rot + '</label>';
+      const fSec = t => '<h5 class="wb-fsec">' + t + '</h5>';
+      const fRow = (...c) => '<div class="wb-frow">' + c.join('') + '</div>';
+      const fFmt = (rel, ops) => '<hr class="wb-fhr">' + fRad('Formato do envio do relatório ' + ii, ops || ['Arquivo PDF', 'Arquivo Excel', 'Enviar para o e-mail do cliente'], 0, 'formato') + '<button type="button" class="wb-gerar" data-wb="gerar" data-rel="' + rel + '">Gerar Relatório</button>';
+      const fForm = (aba, html) => (aba ? '<span class="wb-form-aba">' + aba + '</span>' : '') + '<div class="wb-form wb-fm">' + html + '</div>';
+      const propSel = () => fSel('Propriedade *', FAZ.map(f => f.n), FAZ[st.faz].n, {cls: 'wb-fc--larga'});
+      const LG = {cls: 'wb-fc--larga'};
+      const pgDemov = () => fForm('Formulário', fRow(fIn('Período (De) *', '01/11/2026', {cal: 1, f: 'de'}), fIn('Período (Até) *', HOJE, {cal: 1, f: 'ate'})) + fCk('Considerar somente Entradas cadastradas em: ' + ii)
+        + fSec('Opções') + fSel('Exibir *', ['Por evento', 'Por categoria', 'Por era'], 'Por evento', {f: 'exibir'}) + fCk('Agrupar por Fazenda', 0, 'agrupa')
+        + fSec('Filtros') + fIn('Proprietário', '', LG) + fRow(fSel('Setor', ['', ...SETORES], ''), fSel('Raça', ['', 'NELORE', 'ANGUS', 'BRANGUS'], '')) + fRow(fSel('Grau de sangue', ['', 'PO', 'PC', 'MESTIÇO'], ''), fSel('Rebanho', ['', 'COMERCIAL', 'ELITE'], '')) + fFmt('demov'));
+      const pgPCAnimal = () => fForm('', fRad('Selecione uma forma de visualização', ['Somente Animais em Estoque', 'Entradas de Animais', 'Vendas e Outras Saídas'], 0, 'vis') + fIn('Data Estoque', HOJE, {cal: 1, f: 'data'}) + propSel()
+        + fRad('Sistema de Produção ' + ii, ['Pasto', 'Confinamento', 'Ambos'], 2, 'sis') + fRad('Considerar Entrada ' + ii, ['Propriedade Inicial', 'Propriedade Atual'], 0)
+        + fSec('Filtros Adicionais') + fSel('Sexo', ['AMBOS', 'MACHOS', 'FÊMEAS'], 'AMBOS', {cls: 'wb-fc--larga', f: 'sexo'}) + fRow(fIn('Tipo do Animal'), fIn('Tipo de entrada')) + fRow(fIn('Fornecedor'), fIn('Rebanho')) + fRow(fIn('Localidade', '', {f: 'loc'}), fIn('Lote Finalidade')) + fIn('Proprietário/Cliente')
+        + fCk('Exibir somente custos da propriedade selecionada') + fFmt('pcanimal'));
+      const pgPlFor = () => fForm('', fIn('Data do Trato', HOJE, {cal: 1, f: 'data'}) + fSel('Setor', ['', 'RETIRO SEDE', 'RETIRO SÃO JOÃO'], '', {cls: 'wb-fc--larga', f: 'setor'}) + fIn('Pasto', '', LG) + propSel() + fFmt('plfor', ['Arquivo PDF', 'Enviar para o e-mail do cliente']));
+      const pgAnVend = () => fForm('', propSel() + fRow(fIn('Período de Venda (De)', '01/11/2026', {cal: 1, f: 'de'}), fIn('Período de Venda (Até)', HOJE, {cal: 1, f: 'ate'})) + fIn('Tipo da venda', '', LG) + fIn('Documento da Venda ' + ii, '', LG) + fIn('Cliente / Frigorífico', '', LG)
+        + fCk('Desconsiderar vendas com transferência') + fSec('Cálculo de Ganho de Peso ' + ii) + fRad('Considerar Entrada ' + ii, ['Propriedade de Venda', 'Propriedade Inicial'], 0, 'entrada') + fRad('Método de Cálculo de GPD ' + ii, ['Média GPD Individual', 'Média GPD Ponderada'], 0, 'gpd')
+        + fSec('Dados dos animais') + fIn('Raça', '', LG) + fSel('Sexo', ['AMBOS', 'MACHOS', 'FÊMEAS'], 'AMBOS', LG) + fIn('Fornecedor', '', LG) + fIn('Localidade', '', LG) + fIn('Lote Avaliação', '', LG) + fIn('Lote Finalidade', '', LG) + fIn('Proprietário/Cliente', '', LG) + fFmt('anvend'));
+      const pgRelVend = () => fForm('Informações Gerais', fRow(fIn('Período (De)', '01/11/2026', {cal: 1, f: 'de'}), fIn('Período (Até)', HOJE, {cal: 1, f: 'ate'})) + fRow(fIn('Data Saída (De)', '', {cal: 1}), fIn('Data Saída (Até)', '', {cal: 1}))
+        + fRow(fSel('Tipo de venda *', ['VENDA - ABATE', 'VENDA - RECRIA', 'VENDA - REPRODUÇÃO'], 'VENDA - ABATE', {f: 'tipo'}), fRad('Layout ' + ii, ['Sintético', 'Analítico'], 0, 'layout'))
+        + fSel('Proprietário/Cliente', ['', FAZ[st.faz].n], '', LG) + fSel('Cliente', ['', ...DESTINOS], '', LG) + fSel('Propriedade de Destino', ['', ...FAZ.map(f => f.n)], '', LG) + fFmt('relvend'));
+      const abreAtencao = () => modal('wb-dlg--alerta', '<div class="wb-alerta"><div class="wb-alerta-ic">!</div><h4>Atenção!</h4><p>Selecione ao menos uma localidade. Para todas as localidades, a emissão pode demorar.</p><p class="wb-alerta-q">Continuar assim mesmo?</p>'
+        + '<div class="wb-alerta-bt"><button type="button" class="wb-al-nao" data-wb="fmodal">Não</button><button type="button" class="wb-al-sim" data-wb="atencao-sim">Sim</button></div></div>');
+      /* relatórios em PDF (visualizador sobre o MB Web) */
+      const relData = () => { const h = new Date(), d = n => String(n).padStart(2, '0'); return d(h.getDate()) + '/' + d(h.getMonth() + 1) + '/' + h.getFullYear() + ' ' + d(h.getHours()) + ':' + d(h.getMinutes()); };
+      const relPg2 = (o, n, tot) => '<div class="wb-rel-pg wb-rel-pg2"><div class="wb-rel-cab"><div><h3>' + o.tit + '</h3><p>' + o.per + '</p></div><img class="wb-rel-logo" src="assets/reproducao/logo-multbovinos-h.webp?v=1" alt="MultBovinos"></div>'
+        + '<div class="wb-rel-prop">' + o.props.map(p => '<div><small>' + p[0] + '</small><b>' + p[1] + '</b></div>').join('') + '<i>Para filtros adicionais,<br>veja o final do relatório.</i></div>' + o.corpo
+        + (o.filtros ? '<div class="wb-rel-fil"><h5>' + (o.filTit || 'Filtros') + '</h5><div>' + o.filtros.map(f => '<p><small>' + f[0] + '</small>' + f[1] + '</p>').join('') + '</div></div>' : '')
+        + '<div class="wb-rel-rod"><span></span><span>' + n + ' / ' + tot + '</span><span>Relatório gerado em ' + REL_DATA + '</span></div></div>';
+      const abrePdf = (nome, pags) => { REL_DATA = relData(); const v = $('[data-wb-pdf]'); v.querySelector('.wb-pdf-pags').innerHTML = pags.map((o, i) => relPg2(o, i + 1, pags.length)).join('');
+        v.querySelector('[data-pdf-nome]').textContent = nome; v.querySelector('[data-pdf-tot]').textContent = pags.length; v._zoom = 1; v.style.setProperty('--z', 1); v.querySelector('[data-pdf-z]').textContent = '100%';
+        v.querySelector('[data-pdf-pg]').textContent = '1'; v.classList.add('is-aberto'); v.querySelector('.wb-pdf-area').scrollTop = 0; };
+      const tr2 = (cab, linhas, tot, grupos, cls) => '<table class="wb-rel-tab' + (cls ? ' ' + cls : '') + '">' + (grupos ? '<thead><tr>' + grupos.map(g => '<th colspan="' + g[1] + '"' + (g[0] ? '' : ' class="is-vz"') + '>' + g[0] + '</th>').join('') + '</tr>' : '<thead>')
+        + '<tr>' + cab.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + linhas.map(l => '<tr>' + l.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('') + (tot ? '<tr class="is-tot">' + tot.map(v => '<td>' + v + '</td>').join('') + '</tr>' : '') + '</tbody></table>';
+      const consL = () => { const f = st.fil.pcons || {}, k = K(); return [['CONFINAMENTO', 1018, 11198, 11.0, 2.4, 4.85], ['RETIRO SEDE', 1119, 89.5, .08, -1.2, .92]].concat(f.sem ? [['RETIRO SÃO JOÃO', 0, 0, 0, 0, 0], ['RETIRO BEIRA RIO', 0, 0, 0, 0, 0]] : [])
+          .map(l => [l[0], Math.round(l[1] * k), l[2] * k, l[3], l[4], l[5] * k]); };
+      const VENDAS_REL = {'VENDA - ABATE': [['04/11/2026', '22932', 0, 219, 118495, 55.4], ['12/11/2026', '22943', 0, 466, 263385, 56.1], ['25/11/2026', '22968', 3, 258, 149732, 54.8]],
+        'VENDA - RECRIA': [['18/11/2026', '22951', 1, 64, 18560, 0]], 'VENDA - REPRODUÇÃO': [['09/11/2026', '22938', 2, 12, 5940, 0]]};
+      const fv = (fm, f) => { const x = fm && fm.querySelector('[data-ff="' + f + '"]'); return x ? (x.type === 'checkbox' ? x.checked : x.value) : ''; };
+      const fr = (fm, g) => { const x = fm && fm.querySelector('[data-grupo="' + g + '"] .is-sel'); return x ? x.textContent.trim() : ''; };
+      const abrePdfRel = (rel, fm) => { const FZ = FAZ[st.faz].n, de = fv(fm, 'de') || '01/11/2026', ate = fv(fm, 'ate') || HOJE;
+        if(rel === 'demov'){ const L = movCat(), F = somaL(L.slice(0, 5), ''), M = somaL(L.slice(5), ''), lin = (ev, m, f, pm) => [ev, m, f, m + f, br(pm, 2), br((m + f) * pm, 2)];
+          const ev = [lin('SALDO INICIAL', M.a, F.a, (M.a * 380 + F.a * 340) / Math.max(1, M.a + F.a)), lin('ENTRADA - COMPRA', M.en[3], F.en[3], 352), lin('ENTRADA - NASCIMENTO', 0, 0, 0), lin('ENTRADA - TRANSFERÊNCIA', 0, 0, 0),
+            lin('SAÍDA - VENDA', M.sa[3], F.sa[3], 512.4), lin('SAÍDA - TRANSFERÊNCIA', M.sa[1], F.sa[1], 361.2), lin('SAÍDA - OUTRAS', M.sa[5], F.sa[5], 455.0), lin('MORTE', M.sa[2], F.sa[2], 289.5)];
+          const fin = lin('SALDO FINAL', M.sd, F.sd, (M.pt + F.pt) / Math.max(1, M.sd + F.sd));
+          const cat = blocoCat(L).filter(l => !l.ni).map(l => [l.cat, l.a, l.en.reduce((a, b) => a + b, 0), l.sa.reduce((a, b) => a + b, 0), l.sd]);
+          abrePdf('Demonstrativo_Movimentacao_Gado.pdf', [{tit: 'Demonstrativo de Movimentação de Gado', per: 'Período ' + de + ' a ' + ate, props: [['Propriedade', FZ], ['Exibir', (fv(fm, 'exibir') || 'Por evento').toUpperCase()], ['Agrupar por fazenda', fv(fm, 'agrupa') ? 'SIM' : 'NÃO']],
+            corpo: '<h5 class="wb-rel-sub">MOVIMENTAÇÃO POR EVENTO</h5>' + tr2(['Evento', 'Machos', 'Fêmeas', 'Total', 'Peso médio (Kg)', 'Peso total (Kg)'], ev, fin)
+              + '<h5 class="wb-rel-sub">RESUMO POR CATEGORIA</h5>' + tr2(['Categoria', 'Anterior', 'Entradas', 'Saídas', 'Saldo'], cat.slice(0, -1), cat[cat.length - 1]),
+            filtros: [['Proprietário', 'TODOS'], ['Setor', 'TODOS'], ['Raça', 'TODAS'], ['Grau de sangue', 'TODOS'], ['Rebanho', 'TODOS']]}]); return; }
+        if(rel === 'consumo'){ const L = consL(), T = L.reduce((a, l) => [a[0] + l[1], a[1] + l[2]], [0, 0]);
+          abrePdf('DB_Consumo_por_Retiro.pdf', [{tit: 'DB Consumo por Retiro', per: 'Período 01/01/2026 a ' + HOJE, props: [['Estoque em', HOJE], ['Exibir retiros sem animais', (st.fil.pcons || {}).sem ? 'Sim' : 'Não']],
+            corpo: tr2(['Retiro', 'Qtde Animais', 'Qtde (Kg)', 'Cab/dia', '% Variação', 'UA/ha'], L.map(l => [l[0], l[1], l[2] ? br(l[2], 2) : '', l[3] ? br(l[3], 2) : '', l[4] ? br(l[4], 1) : '', l[5] ? br(l[5], 2) : '']), ['Total', T[0], br(T[1], 2), '', '', ''], [['', 2], ['Oferta nutricional', 3], ['', 1]]),
+            filTit: 'Filtros adicionais', filtros: [['Produto', 'TODOS']]}]); return; }
+        if(rel === 'pcanimal'){ const r = semente('pca' + st.faz), loc = fv(fm, 'loc'), sexo = fv(fm, 'sexo') || 'AMBOS', locs = loc ? [loc.toUpperCase()] : LOCS['RETIRO SEDE'].slice(0, 6);
+          const L = [...Array(24)].map((_, i) => { const fem = sexo === 'FÊMEAS' || (sexo === 'AMBOS' && i % 3 === 0), pe = 210 + r(i) * 90, dias = 80 + Math.round(r(i + 30) * 120), gpd = .55 + r(i + 60) * .4, pa = pe + gpd * dias, ce = 3900 + r(i + 90) * 700, cp = dias * (2.4 + r(i + 120) * 1.6);
+            return ['BF ' + (15210 + Math.floor(r(i + 150) * 2300)), fem ? 'F' : 'M', ['NELORE', 'NELORE', 'ANGUS', 'BRANGUS'][i % 4], locs[i % locs.length], dias, br(pe, 2), br(pa, 2), br(gpd, 3), br(ce, 2), br(cp, 2), br(ce + cp, 2), br(cp / Math.max(1, (pa - pe) / 30), 2), [ce, cp, pa - pe]]; });
+          const S = L.reduce((a, l) => [a[0] + l[12][0], a[1] + l[12][1], a[2] + l[12][2]], [0, 0, 0]), n = L.length;
+          abrePdf('Producao_Custos_por_Animal.pdf', [{tit: 'Produção e Custos por Animal', per: 'Estoque em ' + (fv(fm, 'data') || HOJE), props: [['Propriedade', FZ], ['Visualização', (fr(fm, 'vis') || 'Somente Animais em Estoque').toUpperCase()], ['Sistema de produção', (fr(fm, 'sis') || 'Ambos').toUpperCase()]],
+            corpo: tr2(['ID Usual', 'Sexo', 'Raça', 'Localidade', 'Dias', 'Peso entrada', 'Peso atual', 'GPD', 'Custo entrada', 'Custo produção', 'Custo total', 'Custo/@ prod.'], L.map(l => l.slice(0, 12)),
+              ['Média (' + n + ' animais)', '', '', '', '', '', '', '', br(S[0] / n, 2), br(S[1] / n, 2), br((S[0] + S[1]) / n, 2), br(S[1] / Math.max(1, S[2] / 30), 2)], null, 'wb-rel-tab--min'),
+            filTit: 'Filtros adicionais', filtros: [['Sexo', sexo], ['Localidade', loc ? loc.toUpperCase() : 'TODAS'], ['Tipo do animal', 'TODOS'], ['Fornecedor', 'TODOS']]}]); return; }
+        if(rel === 'plfor'){ const set = fv(fm, 'setor'), S = set ? [set] : ['RETIRO SEDE', 'RETIRO SÃO JOÃO'], corpo = S.map(s => { const L = mtDados(s).filter(l => l.cab);
+            return '<h5 class="wb-rel-sub">' + s + '</h5>' + tr2(['Pasto', 'Cabeças', 'Produto', 'Previsto (Kg)', 'Por cab. (Kg)', 'Fornecido (Kg)', 'Horário', 'Observação'], L.map(l => [l.p, l.cab, l.prod || PRODUTO_TRATO, br(l.qp || l.cab * l.pe * .01, 2), br(l.pcp || l.pe * .01, 2), '<span class="wb-rel-esc"></span>', '<span class="wb-rel-esc"></span>', '<span class="wb-rel-esc wb-rel-esc--g"></span>']), null, null, 'wb-rel-tab--min'); }).join('');
+          abrePdf('Planilha_Fornecimento_Trato.pdf', [{tit: 'Planilha de Fornecimento de Trato', per: 'Data do Trato ' + (fv(fm, 'data') || HOJE), props: [['Propriedade', FZ], ['Setor', set || 'TODOS'], ['Responsável', RESP_TRATO]], corpo, filtros: [['Pasto', 'TODOS']]}]); return; }
+        if(rel === 'anvend'){ const V = VENDAS_REL['VENDA - ABATE'], L = V.map((v, i) => { const q = v[3], ps = v[4] / q, pe = 296 + i * 21, dias = 132 + i * 17, gpd = (ps - pe) / dias, arr = v[4] * v[5] / 100 / 15, val = arr * 312, cus = q * (4120 + i * 160) + q * dias * 3.1;
+            return [v[0], v[1], DESTINOS[v[2]], q, br(pe, 2), br(ps, 2), dias, br(gpd, 3), br(arr, 2), br(val, 2), br(cus, 2), br(val - cus, 2), br((val - cus) / q, 2), [q, arr, val, cus]]; });
+          const S = L.reduce((a, l) => a.map((x, j) => x + l[13][j]), [0, 0, 0, 0]);
+          abrePdf('Analise_Resultado_Vendas.pdf', [{tit: 'Análise de Resultado de Vendas', per: 'Período ' + de + ' a ' + ate, props: [['Propriedade', FZ], ['Considerar entrada', (fr(fm, 'entrada') || 'Propriedade de Venda').toUpperCase()], ['Cálculo de GPD', (fr(fm, 'gpd') || 'Média GPD Individual').toUpperCase()]],
+            corpo: tr2(['Data', 'Documento', 'Cliente/Frigorífico', 'Qtd', 'Peso entrada', 'Peso venda', 'Dias', 'GPD', '@ vendidas', 'Valor venda', 'Custo total', 'Resultado', 'Resultado/cab'], L.map(l => l.slice(0, 13)),
+              ['TOTAL', '', '', S[0], '', '', '', '', br(S[1], 2), br(S[2], 2), br(S[3], 2), br(S[2] - S[3], 2), br((S[2] - S[3]) / S[0], 2)], null, 'wb-rel-tab--min')
+              + '<div class="wb-rel-kpis"><div><small>Animais vendidos</small><b>' + S[0] + '</b></div><div><small>Receita total</small><b>R$ ' + br(S[2], 2) + '</b></div><div><small>Resultado total</small><b>R$ ' + br(S[2] - S[3], 2) + '</b></div><div><small>Resultado por @</small><b>R$ ' + br((S[2] - S[3]) / S[1], 2) + '</b></div></div>',
+            filtros: [['Tipo da venda', 'TODOS'], ['Cliente / Frigorífico', 'TODOS'], ['Sexo', 'AMBOS'], ['Localidade', 'TODAS']]}]); return; }
+        if(rel === 'relvend'){ const tipo = fv(fm, 'tipo') || 'VENDA - ABATE', ana = fr(fm, 'layout') === 'Analítico', V = VENDAS_REL[tipo] || [];
+          const L = V.map(v => { const q = v[3], carc = v[4] * v[5] / 100, arr = carc / 15, val = v[5] ? arr * 312 : v[4] * 14.2; return [v[0], '', tipo, v[1], DESTINOS[v[2]], q, 'M', br(v[4], 2), v[5] ? br(v[5], 3) : '', br(val, 2), br(val, 2), br(val / q, 2), v[5] ? br(312, 2) : '', [q, v[4], val]]; });
+          const S = L.reduce((a, l) => a.map((x, j) => x + l[13][j]), [0, 0, 0]);
+          const anal = ana ? L.map((l, i) => { const r = semente('rv' + l[3]); return '<h5 class="wb-rel-sub">' + l[0] + ' · DOC. ' + l[3] + ' · ' + l[4] + '</h5>' + tr2(['ID Usual', 'Raça', 'Categoria', 'Peso saída (Kg)', 'Últ. localidade'], [...Array(6)].map((_, j) => ['BF ' + (15300 + Math.floor(r(j) * 2200)), ['NELORE', 'NELORE', 'ANGUS'][j % 3], j % 2 ? 'BOI' : 'NOVILHO', br(V[i][4] / V[i][3] * (.94 + r(j + 9) * .12), 2), CURRAIS[(i * 3 + j) % CURRAIS.length]]), null, null, 'wb-rel-tab--min') + '<p class="wb-rel-mais">… e mais ' + Math.max(0, l[5] - 6) + ' animais</p>'; }).join('') : '';
+          abrePdf('Vendas_de_Animais.pdf', [{tit: 'Vendas de Animais (' + (ana ? 'Analítico' : 'Sintético') + ')', per: 'Período ' + de + ' a ' + ate, props: [['Propriedade', FZ], ['Tipo de venda', tipo], ['Sexo', 'TODOS'], ['Categoria', 'TODOS']],
+            corpo: tr2(['Data', 'Data saída', 'Tipo da venda', 'Documento', 'Cliente/Frigorífico', 'Quantidade', 'Sexo', 'Peso Total', '(%) Aprov. Carcaça', 'Valor Total', 'Valor Líquido', 'Valor/Cabeça', 'Valor/@'], L.map(l => l.slice(0, 13)), null, null, 'wb-rel-tab--min')
+              + '<div class="wb-rel-totbox">' + tr2(['Tipo da venda', 'Quantidade', 'Fêmeas', 'Machos', 'Peso', 'Valor'], [[tipo, br(S[0], 2), '0,00', br(S[0], 2), br(S[1], 2), 'R$ ' + br(S[2], 2)]], ['TOTAL', br(S[0], 2), '0,00', br(S[0], 2), br(S[1], 2), 'R$ ' + br(S[2], 2)], [['Total', 6]]) + '</div>'
+              + anal + '<p class="wb-rel-nreg">Total ' + L.length + ' Registros</p>',
+            filtros: [['Cliente', 'TODOS'], ['Propriedade de Destino', 'TODOS'], ['Data de saída (De)', '-'], ['Data de saída (Até)', '-'], ['Proprietário/Cliente', 'TODOS']]}]); return; }
+      };
+      const PG_PROD = {vsetor: pgVSetor, vlocal: pgVLocal, eploc: pgEPLoc, movcat: pgMovCat, movseg: pgMovSeg, movcus: pgMovCus, mtratos: pgMTratos, pcpastos: pgPCPastos, demov: pgDemov, pcanimal: pgPCAnimal, plfor: pgPlFor, anvend: pgAnVend, relvend: pgRelVend};
+      const MIG_PROD = {vsetor: 'Vendas no período<span>&gt;</span>Setor', vlocal: () => 'Vendas no período<span>&gt;</span><button type="button" data-wb="pagina" data-pg="vsetor">Setor</button><span>&gt;</span>Localidades · ' + (st.vset || ''),
+        eploc: 'Relatório de Estoque e Produção por Localidade', movcat: 'Movimentação de Estoque por Categoria', movseg: 'Dashboard de estoque por segmentos e categorias', movcus: 'Movimentação de Estoque por Categoria e Custos',
+        mtratos: 'Monitoramento Diário de Tratos<span>&gt;</span>' + HOJE, pcpastos: 'Produção e Custos por Pastos', demov: 'Demonstrativo de Movimentação de Gado<span>&gt;</span>Exportar', pcanimal: 'Produção e Custos por Animal',
+        plfor: 'Planilha de Fornecimento de Trato', anvend: 'Análise de Resultado de Vendas', relvend: 'Relatório Venda de Animais<span>&gt;</span>Manutenção'};
+      const FERR_PROD = {vsetor: 'fa', vlocal: 'fa', eploc: 'fea', movcat: 'fea', movseg: 'fea', movcus: 'fa', mtratos: 'fea', pcpastos: 'dfa'};
+      const migProd = () => { const t = FERR_PROD[st.pag]; if(!t) return ''; const bt = (ic, txt, extra) => '<button type="button" class="wb-migtool" ' + extra + '>' + ic + txt + '</button>';
+        return '<span class="wb-migesp"></span>' + (t.includes('d') ? '<span class="wb-migd">85 d</span>' : '') + (t.includes('f') ? bt(IC.fil, 'Filtro', 'data-wb="fil" data-box="pg_' + st.pag + '"') : '') + (t.includes('e') ? bt(IC.dl, 'Exportar', 'data-wb="toast" data-msg="Arquivo Excel gerado"') : '')
+          + bt('', '? Ajuda', 'data-wb="ajuda" data-aj="pg_' + st.pag + '"'); };
+      const MENU_PG = {'Por categoria': 'movcat', 'Por categoria e segmentos': 'movseg', 'Por categoria e custos': 'movcus', 'Monitoramento Diário de Tratos': 'mtratos', 'Produção e Custos por Pastos': 'pcpastos',
+        'Produção e Custos Por Animal': 'pcanimal', 'Planilha de Fornecimento de Trato': 'plfor', 'Análise de Resultado de Vendas': 'anvend', 'Relatório Venda de Animais': 'relvend'};
+      const AJ_PROD = {pg_vsetor: '<h6>Vendas no período (previsão)</h6>Quantidade de animais com previsão de venda por setor, em cada quinzena (Q1: dias 1 a 15; Q2: dias 16 ao fim do mês), calculada pelo peso projetado e pelo GPD de cada animal. Clique no setor para abrir as localidades.',
+        pg_vlocal: '<h6>Vendas no período por localidade</h6>Previsão de vendas por quinzena aberta por pasto ou curral do setor selecionado.',
+        pg_eploc: '<h6>Estoque e Produção por Localidade</h6>Por pasto: área, lotação (UA/ha), dados de entrada, estoque projetado para a data informada (peso projetado pelo GPD), última pesagem com GMD e permanência total.',
+        pg_movcat: '<h6>Movimentação de Estoque por Categoria</h6>Estoque anterior, entradas (troca de era, transferências, nascimentos, compras, ajustes e diversos), saídas (troca de era, transferências, mortes, vendas, ajustes e diversos) e saldo de cada categoria por sexo e faixa de idade.',
+        pg_movseg: '<h6>Estoque por segmentos e categorias</h6>A mesma movimentação por categoria, separada pelos segmentos (lotes de finalidade) cadastrados na fazenda.',
+        pg_movcus: '<h6>Movimentação por Categoria e Custos</h6>Movimentação do estoque com o valor de cada evento, calculado pelo peso médio da categoria e pelo valor da arroba.',
+        pg_mtratos: '<h6>Monitoramento Diário de Tratos</h6>Suplemento fornecido em cada pasto no dia, comparado ao previsto (kg e %), consumo em % do peso vivo (IMS) nos últimos três dias, pesos de entrada e previsto, GPD e responsável pelo trato.',
+        pg_pcpastos: '<h6>Produção e Custos por Pastos</h6>Estoque, consumo por animal no pasto e na fazenda (total, matéria seca, por dia e permanência) e custo por animal (entrada, produção e total).'};
+      const FIL_PROD = {pg_vsetor: f => '<label>Período</label><div class="wb-duas">' + dat('De', '01/12/2026') + dat('Até', '28/02/2027') + '</div><label>Setor</label>' + sel('setor', ['Todos', ...SETORES], f.setor),
+        pg_mtratos: f => '<label>Data do trato</label><input type="text" value="' + HOJE + '"><label>Setor</label>' + sel('setor', ['Todos', 'RETIRO SEDE', 'RETIRO SÃO JOÃO'], f.setor)};
 
       /* ---------------- dashboard Zoossanitário (dados fictícios) ---------------- */
       const FX_ID = ['0 a 4 meses', '5 a 12 meses', '13 a 24 meses', '25 a 36 meses', 'Acima de 36 meses'];
@@ -558,10 +762,10 @@
       const pgLote = () => { const {l, pren, G} = loteDados(), ta = G[0].a.reduce((x, y) => x + y, 0), tb = G[0].b.reduce((x, y) => x + y, 0), med = ta ? 100 * tb / ta : 0; st._lmed = med;
         return '<div class="wb-grade2 wb-lote">' + G.map((g, i) => box('lc' + g.k, 'wb-box--mc', 'Tx. ' + (pren ? 'Prenhez' : 'Concepção') + ' por ' + g.t, '', '', [],
           grafCombo({cats: g.cats, a: g.a, b: g.b, media: med, pren, eixo: g.t, rot: g.cats.length > 3 || g.cats.some(c => c.length > 12), alt: g.cats.length > 3 ? 330 : 290, topo: i === 0 ? cleg(ta, null) : ''}), 'lote:' + g.k)).join('') + '</div>'; };
-      const migExtra = () => st.pag === 'estmonta' ? '<span class="wb-migesp"></span><button type="button" class="wb-migbt" data-wb="toast" data-msg="Abrindo Análise Avançada da Estação de Monta">' + ICLOTE + ' Análise Avançada</button>'
+      const migExtra = () => FERR_PROD[st.pag] ? migProd() : st.pag === 'estmonta' ? '<span class="wb-migesp"></span><button type="button" class="wb-migbt" data-wb="toast" data-msg="Abrindo Análise Avançada da Estação de Monta">' + ICLOTE + ' Análise Avançada</button>'
         : st.pag === 'lote' ? '<span class="wb-mmed">Média Tx de ' + (st.lmodo === 'pren' ? 'Prenhez' : 'Concepção') + ': ' + p2(st._lmed || 0) + '</span><nav class="wb-lmodo"><button type="button" data-wb="lmodo" data-m="conc"' + (st.lmodo === 'conc' ? ' class="is-ativo"' : '') + '>✱ Taxa de Concepção</button><button type="button" data-wb="lmodo" data-m="pren"' + (st.lmodo === 'pren' ? ' class="is-ativo"' : '') + '>⚲ Taxa de Prenhez</button></nav>'
           + '<button type="button" class="wb-migic" data-wb="lref" title="Atualizar">' + IC.ref + '</button><button type="button" class="wb-migic" data-wb="fil" data-box="lote" title="Filtro">' + IC.fil + '</button><button type="button" class="wb-migic" data-wb="ajuda" data-aj="lote:db" title="Ajuda">?</button>' : '';
-      const migTexto = () => st.pag === 'lote' ? '<button type="button" data-wb="pagina" data-pg="estmonta">Estação Monta</button><span>&gt;</span>' + st.lote.charAt(0) + st.lote.slice(1).toLowerCase() : MIG[st.pag];
+      const migTexto = () => st.pag === 'lote' ? '<button type="button" data-wb="pagina" data-pg="estmonta">Estação Monta</button><span>&gt;</span>' + st.lote.charAt(0) + st.lote.slice(1).toLowerCase() : MIG_PROD[st.pag] ? (typeof MIG_PROD[st.pag] === 'function' ? MIG_PROD[st.pag]() : MIG_PROD[st.pag]) : MIG[st.pag];
       const abreTouros = () => { const k = K() * RF('atouro'), TR = TOUROS_EM.map(t => { const ias = Math.round(t[1] * k), sdg = Math.round(t[2] * k), pr = Math.min(ias - sdg, Math.round(t[3] * k)); return [t[0], ias, sdg, ias - sdg, pr]; }).sort((a, b) => b[1] - a[1]);
         modal('wb-dlg--medio', '<header>Análise Touro<button type="button" class="wb-exp" data-wb="toast" data-msg="Arquivo Excel gerado">' + IC.dl + ' Exportar Excel</button><button type="button" class="wb-x" data-wb="fmodal" aria-label="Fechar">×</button></header><div class="wb-dlg-corpo"><table class="wb-tab wb-tab--lista"><thead><tr><th>#</th><th>Id Usual</th><th>Raça</th><th>% Concep</th><th>Nº IA\'S</th><th>Nº IA\'S S/ DG</th><th>IAS c/ DG</th><th>Fêmeas Prenhas</th><th>Crias Vivas</th></tr></thead><tbody>'
           + TR.map((t, i) => '<tr><td>' + (i + 1) + '</td><td>' + t[0] + '</td><td>NELORE</td><td>' + p2(t[3] ? 100 * t[4] / t[3] : 0) + '%</td><td>' + t[1] + '</td><td>' + t[2] + '</td><td>' + t[3] + '</td><td>' + t[4] + '</td><td>0</td></tr>').join('') + '</tbody></table><p class="wb-pag-n">' + TR.length + ' registros</p></div><footer><button type="button" class="wb-fechar" data-wb="fmodal">FECHAR</button></footer>'); };
@@ -608,7 +812,7 @@
           + '<h6>RESULTADOS DIAGNÓSTICO FINAL</h6><p><b>S/DG</b> – Sem diagnóstico no período do DG Final.</p><p><b>PERDAS</b> – DG negativo após DG positivo, aborto, morte embrionária e morte de gestante no período do DG Final.</p><p><b>PRENHES</b> – Diagnóstico positivo no período do DG Final (exceção: parto com vivo, natimorto ou descartado).</p></div>';
         return [relPag(1, ['RESULTADOS DIAGNÓSTICO INICIAL'], p1, per), relPag(2, ['TAXA PRENHEZ/TAXA CONCEPÇÃO', 'PERÍODO TOTAL'], p2h, per), relPag(3, null, p3, per), relPag(4, null, p4, per), relPag(5, ['RESULTADOS DIAGNÓSTICO FINAL'], p5, per), relPag(6, null, p6, per)].join(''); };
       const abreRelatorio = () => { const h = new Date(); REL_DATA = p2d(h.getDate()) + '/' + p2d(h.getMonth() + 1) + '/' + h.getFullYear() + ' ' + p2d(h.getHours()) + ':' + p2d(h.getMinutes());
-        const v = $('[data-wb-pdf]'); v.querySelector('.wb-pdf-pags').innerHTML = relHtml(); v._zoom = 1; v.style.setProperty('--z', 1); v.querySelector('[data-pdf-z]').textContent = '100%';
+        const v = $('[data-wb-pdf]'); v.querySelector('.wb-pdf-pags').innerHTML = relHtml(); v.querySelector('[data-pdf-nome]').textContent = 'Resumo_Estacao_Monta.pdf'; v.querySelector('[data-pdf-tot]').textContent = '6'; v._zoom = 1; v.style.setProperty('--z', 1); v.querySelector('[data-pdf-z]').textContent = '100%';
         v.querySelector('[data-pdf-pg]').textContent = '1'; v.classList.add('is-aberto'); v.querySelector('.wb-pdf-area').scrollTop = 0; };
       const p2d = n => String(n).padStart(2, '0');
       const carregaTela = (fn, ms) => { const c = $('[data-wb-load]'); c.classList.add('is-on'); setTimeout(() => { c.classList.remove('is-on'); fn(); }, ms || 800); };
@@ -637,7 +841,7 @@
         $$('[data-wb-escopo]').forEach(b => b.classList.toggle('is-ativa', b.dataset.wbEscopo === st.escopo));
         $('[data-wb-faz]').textContent = FAZ[st.faz].n;
         tela.classList.toggle('is-pagina', st.pag !== 'dash');
-        if(st.pag !== 'dash'){ const PG = {resumoEM: pgResumoEM, aptas: pgAptas, estmonta: pgEstMonta, lote: pgLote, partos: pgPartos};
+        if(st.pag !== 'dash'){ const PG = {resumoEM: pgResumoEM, aptas: pgAptas, estmonta: pgEstMonta, lote: pgLote, partos: pgPartos, ...PG_PROD};
           const html = st.carregando ? '<div class="wb-car" style="height:30cqw"><i></i><i></i><i></i></div>' : (PG[st.pag] || pgPartos)();
           $('[data-wb-mig]').innerHTML = migTexto(); const mx = $('[data-wb-migx]'); mx.innerHTML = migExtra(); $('.wb-migalha .wb-ajudalink').style.display = mx.innerHTML ? 'none' : '';
           corpo.innerHTML = html; return; }
@@ -673,13 +877,13 @@
         pfaixa: f => '<label>Data</label><input type="text" value="31/12/2025"><label>Tipo</label>' + sel('tipo', ['Engorda e reprodução', 'Engorda', 'Reprodução'], f.tipo), ppes: f => '<div class="wb-duas">' + dat('Período (De)', '28/11/2026') + dat('Período (Até)', '28/11/2026') + '</div>',
         pvend: f => '<div class="wb-duas">' + dat('Período (De)', '01/01/2026') + dat('Período (Até)', '31/12/2026') + '</div>'};
       const abreFiltro = (bt, key) => { fecharPops(); const f = st.fil[key] || {}, pop = document.createElement('div'); pop.className = 'wb-pop wb-pop--filtro'; pop.dataset.box = key;
-        pop.innerHTML = '<header>Filtro</header><div class="wb-pc">' + (FILTROS[key] || CONF_FIL[key] || (() => '<label>Período</label><input type="text" value="Últimos 12 meses">'))(f) + '</div><footer><button type="button" class="wb-bt wb-bt--cheio" data-wb="aplicar">Aplicar</button><button type="button" class="wb-bt" data-wb="limpar">Limpar</button><button type="button" class="wb-bt" data-wb="fpop">Fechar</button></footer>';
+        pop.innerHTML = '<header>Filtro</header><div class="wb-pc">' + (FILTROS[key] || CONF_FIL[key] || FIL_PROD[key] || (() => '<label>Período</label><input type="text" value="Últimos 12 meses">'))(f) + '</div><footer><button type="button" class="wb-bt wb-bt--cheio" data-wb="aplicar">Aplicar</button><button type="button" class="wb-bt" data-wb="limpar">Limpar</button><button type="button" class="wb-bt" data-wb="fpop">Fechar</button></footer>';
         posPop(pop, bt); };
       const MENUS = {resumo: ['Lotes E.M', 'Cronograma IATF', 'Manejo de IATF', 'Planejamento da E.M', 'Estoque Sêmen', 'Resumo Produção', 'Configura E.M. – IA', 'Exportar Dados Reprodutivos (View)', 'Estação Monta MC'],
-        desmame: ['Lançamento de Desmame', 'Relatório de Desmame', 'Bezerros por Lote', 'Exportar Desmame (View)'], pest: ['Demonstrativo de Movimentação', 'Estoque por Categoria', 'Estoque por Localidade', 'Exportar Estoque (View)'],
-        pcons: ['Consumo por Retiro', 'Oferta Nutricional', 'Configurar Retiros'], ppes: ['Lançar Pesagem', 'Relatório de Pesagens', 'Curva de Crescimento'], pvend: ['Vendas Realizadas', 'Previsão de Vendas', 'Exportar Vendas (View)']};
+        desmame: ['Lançamento de Desmame', 'Relatório de Desmame', 'Bezerros por Lote', 'Exportar Desmame (View)'], pest: ['Por categoria', 'Por categoria e segmentos', 'Por categoria e custos', 'Por categoria analítico', 'Estoque por fazendas', 'Relatório de Listagem Animal', 'Gerador de Relatórios'],
+        pcons: ['Monitoramento Diário de Tratos', 'Produção e Custos por Pastos', 'Produção e Custos Por Animal', 'Planilha de Fornecimento de Trato'], ppes: ['Lançar Pesagem', 'Relatório de Pesagens', 'Curva de Crescimento'], pvend: ['Análise de Resultado de Vendas', 'Relatório Venda de Animais']};
       const abreMenuBox = (bt, key) => { fecharPops(); const pop = document.createElement('div'); pop.className = 'wb-pop wb-pop--menu';
-        pop.innerHTML = (MENUS[key] || CONF_MEN[key] || ['Exportar']).map(m => '<button type="button" data-wb="toast" data-msg="Abrindo «' + m + '»">' + m + '</button>').join(''); posPop(pop, bt); };
+        pop.innerHTML = (MENUS[key] || CONF_MEN[key] || ['Exportar']).map(m => MENU_PG[m] ? '<button type="button" data-wb="pagina" data-pg="' + MENU_PG[m] + '">' + m + '</button>' : '<button type="button" data-wb="toast" data-msg="Abrindo «' + m + '»">' + m + '</button>').join(''); posPop(pop, bt); };
       const POPS = {
         femeas: n => [['IATF', .78], ['IA Convencional', .17], ['Repasse', .05]], prenhez: n => [['Prenhez IA', .86], ['Prenhez Repasse', .14]], taxaprenhez: n => [['Novilhas', .29], ['Primíparas', .23], ['Multíparas', .48]],
         insem: n => [['Inseminadas', 1], ['Protocoladas', null]], diag: n => [['DG Positivo', .86], ['DG Negativo', .14]], descarte: n => [['DG-', .41], ['DG+ | DG-', .59], ['Morte Embrionária', 0], ['Aborto', 0]], diagini: n => [['DG Inicial', 1], ['DG Final', 0], ['Outros Resultados', 0]],
@@ -753,6 +957,7 @@
         femeas: '<h6>Fêmeas Inseminadas:</h6><b>• Previsão:</b> quantidade de fêmeas previstas para inseminar na estação de monta. Valor informado nas configurações da Estação de Monta, aba Projeção.<br><b>• Quantidade:</b> quantidade de fêmeas que foram inseminadas no período.<br><br><b>• Como comparar com o MB Desktop:</b> selecione o menu Reprodução / Coberturas / Fêmeas Servidas e informe o mesmo período do Dashboard.',
         estacao: '<h6>Estação Monta:</h6>Informações de inseminações e diagnósticos de gestação da estação de monta selecionada, separadas por serviço (1ª a 5ª IA).<br><br><b>DG Inicial:</b> primeiro diagnóstico após o serviço.<br><b>DG Final:</b> diagnóstico realizado no período configurado para o DG final.',
         partos: '<h6>Partos:</h6><b>• Partos:</b> quantidade de fêmeas paridas no período.<br><b>• Bezerros Nascidos:</b> quantidade de crias nascidas, considerando gêmeos.<br><b>• Previsão Total Nascimentos:</b> nascidos + a nascer.<br><br><b>• Como comparar com o MB Desktop:</b> selecione o menu Reprodução / Partos e informe o mesmo período.'};
+      Object.assign(AJ, AJ_PROD);
       const abreAjuda = k => { if(ajudaConf(String(k || ''))) return; k = String(k || '').replace(/pop$/, ''); k = {nascidos: 'partos', anascer: 'partos', morte: 'partos', insem: 'femeas', femprenhez: 'femeas', estoque: 'femeas', semres: 'perdas', ia: 'estacao', servicos: 'estacao', dgini: 'estacao', dgfim: 'estacao'}[k] || k; const a = $('[data-wb-ajuda]'), txt = AJ[k] || AJ[k === 'taxaprenhez' || k === 'prenhez' ? 'femeas' : k === 'partosper' ? 'partos' : ''] || '<h6>Ajuda do indicador</h6>Este indicador considera os registros da fazenda selecionada no período exibido no box. Use o filtro para alterar o período e a lupa para ver os animais.';
         a.querySelector('.wb-ajc').innerHTML = '<p><b>Comparação com o MB Desktop</b><br>Este indicador <b>não é comparável</b> com o MB Desktop.</p><p><b>Motivo:</b></p><ul><li><b>Web:</b> considera apenas os serviços de <b>fêmeas ativas na fazenda</b>.</li><li><b>Desktop:</b> considera os serviços de <b>fêmeas ativas e inativas</b>.</li></ul><hr><div class="is-destaque">' + txt + '</div><hr><p class="wb-cp">MultSoft © 2026</p>';
         a.classList.add('is-aberta'); };
@@ -790,7 +995,7 @@
         pmor: f => '<div class="wb-duas">' + dat('Período De', '01/11/2026') + dat('Até', '27/11/2026') + '</div>', brus: f => '<label>Fornecedor</label><input type="text">', brel: f => '<label>Fornecedor</label><input type="text">'});
       Object.assign(MENUS, {pest: ['Por categoria', 'Por categoria e segmentos', 'Por categoria e custos', 'Por categoria analítico', 'Estoque por fazendas', 'Relatório de Listagem Animal', 'Gerador de Relatórios'],
         pcons: ['Monitoramento Diário de Tratos', 'Produção e Custos por Pastos', 'Produção e Custos Por Animal', 'Planilha de Fornecimento de Trato'],
-        ppes: ['Relatório Últimas Pesagens', 'Estoque por animal com Pesagens', 'Relatório de Processamento de Animais'], pvend: ['Relatório de Vendas', 'Vendas por Destino', 'Exportar Vendas (View)'],
+        ppes: ['Relatório Últimas Pesagens', 'Estoque por animal com Pesagens', 'Relatório de Processamento de Animais'], pvend: ['Análise de Resultado de Vendas', 'Relatório Venda de Animais', 'Vendas por Destino', 'Exportar Vendas (View)'],
         brus: ['Entrada de Brincos', 'Baixa de Brincos', 'Relatório de Brincos'], brel: ['Entrada de Brincos Eletrônicos', 'Baixa de Brincos', 'Relatório de Brincos']});
       Object.assign(AJC, {
         pest: [['db', '<h6>DB Estoque de Animais</h6>Movimentação do rebanho no período filtrado: estoque inicial, entradas (compras, nascimentos, transferências e outras entradas), saídas (vendas, transferências e outras saídas), mortes e o saldo final.']],
@@ -904,7 +1109,14 @@
         if(a === 'gerarrel'){ carregaTela(abreRelatorio, 1400); return; }
         if(a === 'pdf-x'){ $('[data-wb-pdf]').classList.remove('is-aberto'); return; }
         if(a === 'pdf-z'){ const v = $('[data-wb-pdf]'); v._zoom = Math.min(1.6, Math.max(.6, Math.round(((v._zoom || 1) + +b.dataset.d) * 10) / 10)); v.style.setProperty('--z', v._zoom); v.querySelector('[data-pdf-z]').textContent = Math.round(v._zoom * 100) + '%'; return; }
-        if(a === 'pagina'){ carrega(() => { st.pag = b.dataset.pg; }); return; }
+        if(a === 'pagina'){ carrega(() => { st.pag = b.dataset.pg; corpo.scrollTop = 0; }); return; }
+        if(a === 'vlocal'){ carrega(() => { st.vset = b.dataset.s; st.pag = 'vlocal'; corpo.scrollTop = 0; }); return; }
+        if(a === 'gerar'){ const fm = b.closest('.wb-fm'), fmt = fr(fm, 'formato'), rel = b.dataset.rel;
+          if(/Excel/.test(fmt)){ carregaTela(() => toast('Arquivo Excel gerado'), 900); return; }
+          if(/e-mail/.test(fmt)){ carregaTela(() => toast('Relatório enviado para o e-mail do cliente'), 900); return; }
+          if(rel === 'pcanimal' && !fv(fm, 'loc').trim()){ st._fmAt = fm; abreAtencao(); return; }
+          carregaTela(() => abrePdfRel(rel, fm), 1300); return; }
+        if(a === 'atencao-sim'){ fecharModal(); const fm = st._fmAt; carregaTela(() => abrePdfRel('pcanimal', fm), 1600); return; }
         if(a === 'dash'){ carrega(() => { st.pag = 'dash'; }); return; }
         if(a === 'ajuda'){ abreAjuda(b.dataset.aj); return; }
         if(a === 'fajuda'){ $('[data-wb-ajuda]').classList.remove('is-aberta'); return; }
@@ -913,11 +1125,12 @@
           pop.querySelectorAll('[data-f]').forEach(x => { if(x.dataset.f === 'em') st.em = x.value; else if(x.dataset.f === 'prop') st.escopo = x.value === 'Todas as fazendas' ? 'todas' : 'esta'; else f[x.dataset.f] = x.type === 'checkbox' ? x.checked : x.value; });
           if(k2 === 'p60'){ fecharPops(); carregaTela(abreP60, 450); return; }
           if(k2 === 'lote' && f.lote) st.lote = f.lote;
-          if(['cinc', 'tms', 'tkg', 'thor', 'lote'].includes(k2)){ carrega(); return; }
+          if(['cinc', 'tms', 'tkg', 'thor', 'lote'].includes(k2) || k2.startsWith('pg_')){ carrega(); return; }
           if(pop._rapido){ f.mult = pop._rapido.mult; f.per = pop._rapido.per; }
           carrega(null, ['resumo', 'ia', 'aptas'].includes(k2) && pop.querySelector('[data-f="em"]') ? '' : k2); if(pop.querySelector('[data-f="em"]') || pop.querySelector('[data-f="prop"]')) carrega(); return; }
-        if(a === 'limpar'){ const k2 = b.closest('.wb-pop').dataset.box; delete st.fil[k2]; carrega(null, k2); return; }
+        if(a === 'limpar'){ const k2 = b.closest('.wb-pop').dataset.box; delete st.fil[k2]; if(k2.startsWith('pg_')) carrega(); else carrega(null, k2); return; }
         if(a === 'fpop'){ fecharPops(); return; }
+        if(a === 'dl' && key === 'pcons'){ carregaTela(() => abrePdfRel('consumo'), 1100); return; }
         if(a === 'dl'){ toast('Arquivo Excel gerado'); return; }
         if(a === 'gear' || a === 'fim'){ const ab5 = $('.wb-pop--filtro'); if(ab5 && ab5.dataset.box === key){ fecharPops(); return; } abreFiltro(b, key); return; }
         if(a === 'plista'){ fecharPops(); abreListaP(b.dataset.t, +b.dataset.n, b.dataset.tit); return; }

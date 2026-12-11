@@ -444,6 +444,31 @@ def css(p='tb'):
   .{p}-bst--exec{{margin:1cqh 0 3cqh;}}
   .{p}-lado-ident{{margin:-1.2cqh 0 1.4cqh;color:#fff;font-size:1.7cqw;letter-spacing:.03em;}}
   .{p}-lado-ident:empty{{display:none;}}
+  .{p}-touro{{border-bottom:1px solid #e0e0e0;}}
+  /* Apresentação de Animais: ficha em tela cheia */
+  .{p}-ap{{display:flex;flex-direction:column;}}
+  .{p}-ap h4{{margin:2.6cqh 0 1.4cqh;font-size:2.9cqw;font-weight:600;color:#2b2b2b;}}
+  .{p}-ap small{{display:block;font-size:1.6cqw;color:#666;margin-bottom:.3cqh;}}
+  .{p}-ap b{{display:block;font-size:1.9cqw;font-weight:400;color:#222;}}
+  .{p}-ap-topo{{display:grid;grid-template-columns:1fr 1fr 1.4fr;background:#347d27;margin:-2.4cqh -3.6cqw 0 -4.2cqw;padding:1.4cqh 4cqw;}}
+  .{p}-ap-topo small{{color:#cfe6c4;}} .{p}-ap-topo b{{color:#fff;font-size:2.2cqw;}}
+  .{p}-ap-dados{{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqh 2cqw;}}
+  .{p}-ap-pais{{display:flex;align-items:center;gap:1cqw;}}
+  .{p}-ap-pais span{{flex:1;display:flex;border:1px solid #c9c9c9;border-radius:.5cqw;background:#fff;font-size:1.9cqw;overflow:hidden;align-items:center;}}
+  .{p}-ap-pais i{{font-style:normal;background:#e9e9e9;padding:1.2cqh 1.6cqw;margin-right:1.6cqw;}}
+  .{p}-ap-pais em{{width:3cqw;height:1px;background:#aaa;}}
+  .{p}-ap-avos{{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;text-align:center;margin-top:2cqh;}}
+  .{p}-ap-avos small{{color:#333;font-size:1.7cqw;}} .{p}-ap-avos b{{font-size:1.6cqw;color:#555;}}
+  .{p}-ap table{{border-collapse:collapse;background:#fff;font-size:1.8cqw;}}
+  .{p}-ap td,.{p}-ap th{{border:1px solid #ddd;padding:.7cqh 1.4cqw;text-align:left;font-weight:400;}}
+  .{p}-ap-ind{{width:30cqw;}} .{p}-ap-ind th:last-child{{background:#cfe6c4;}}
+  .{p}-ap-sep{{height:1px;background:#d6d6d6;}}
+  .{p}-ap-nota{{font-size:1.5cqw;color:#888;margin:1cqh 0 0;}}
+  .{p}-ap-partos{{width:100%;}} .{p}-ap-partos th{{background:#f0f0f0;}}
+  .{p}-ap .{p}-avancar{{align-self:center;margin-top:4cqh;}}
+  .{p}-touro span{{font-size:2.1cqw;line-height:1.45;color:#222;}}
+  .{p}-touro b{{font-weight:600;}}
+  .{p}-pag[data-pag="44"] .{p}-seg{{margin-bottom:1.6cqh;}}
   .{p}-lei.is-exec .{p}-lei__boi{{left:88.5%;top:52%;}}
   .{p}-toast--ordem{{bottom:16cqh;width:80%;text-align:left;font-size:2cqw;line-height:1.4;z-index:30;}}
   .{p}-disp--toque > div:not(:first-child){{cursor:pointer;}}
@@ -958,7 +983,7 @@ def app(p, fazenda, sub, corpo, lado_html='', modal='', attrs='', gaveta=False, 
             f'<div class="{cl}">{lado_html}<div class="{p}-form">{corpo}</div></div>{modal}</div>')
 
 # ======================================================================= slide
-ACOES = ('ir:', 'nav:', 'nav-volta:', 'popup:', 'focar', 'evt-toggle', 'evt-continuar', 'slot-excluir', 'slot-excluir-sim', 'rotina-salvar', 'rotina-salvar-sim', 'rotina-editar', 'rotina-nova', 'rotina-executar', 'tocar-leitura', 'iniciar', 'exec-next', 'preencher:', 'leitura-opcao', 'check-toggle', 'protocolo-preencher', 'lote-preencher', 'proximo-animal', 'gaveta', 'gaveta-fechar', 'gaveta-inicio', 'gaveta-ir:', 'acordeao', 'vendas-detalhe', 'fechar', 'remover', 'abrir-cria', 'fechar-cria', 'salvar-cria', 'tocar-peso', 'reconectar', 'picker', 'limpar-campo', 'limpar-data', 'remover-linha', 'tap-fill', 'confirma-avancar', 'ficha', 'acao-tipo:', 'acao-ok', 'calendario', 'dia', 'cal-selecionar', 'carga-salvar', 'rotina-iniciar', 'cal-mes:', 'picker-animal', 'cria-nova', 'cria-salvar', 'cria-salvar-ok', 'parto-avancar', 'rotina-salvar-nao', 'rotina-voltar', 'acao-ler-ok', 'bastao-conectar', 'ler-bastao', 'disp-tipo', 'disp-op', 'disp-salvar', 'config-salvar')
+ACOES = ('ir:', 'nav:', 'nav-volta:', 'popup:', 'focar', 'evt-toggle', 'evt-continuar', 'slot-excluir', 'slot-excluir-sim', 'rotina-salvar', 'rotina-salvar-sim', 'rotina-editar', 'rotina-nova', 'rotina-executar', 'tocar-leitura', 'iniciar', 'exec-next', 'preencher:', 'leitura-opcao', 'check-toggle', 'protocolo-preencher', 'lote-preencher', 'proximo-animal', 'gaveta', 'gaveta-fechar', 'gaveta-inicio', 'gaveta-ir:', 'acordeao', 'vendas-detalhe', 'fechar', 'remover', 'abrir-cria', 'fechar-cria', 'salvar-cria', 'tocar-peso', 'reconectar', 'picker', 'limpar-campo', 'limpar-data', 'remover-linha', 'tap-fill', 'confirma-avancar', 'ficha', 'acao-tipo:', 'acao-ok', 'calendario', 'dia', 'cal-selecionar', 'carga-salvar', 'rotina-iniciar', 'cal-mes:', 'picker-animal', 'cria-nova', 'cria-salvar', 'cria-salvar-ok', 'parto-avancar', 'rotina-salvar-nao', 'rotina-voltar', 'acao-ler-ok', 'bastao-conectar', 'ler-bastao', 'disp-tipo', 'disp-op', 'disp-salvar', 'config-salvar', 'touro-op')
 
 def desativa_sem_acao(tela_html):
     """Botões da tela do app sem comportamento programado ficam disabled: não piscam, não mostram a mãozinha
@@ -1134,7 +1159,8 @@ def js(p='tb'):
           const pg = tela.querySelector('.{p}-pag[data-pag="' + s.p + '"]');
           const det = pg ? [...pg.querySelectorAll('[data-det]')].map(c => {{ const v = valorCampo(c); if(!v) return ''; const d = c.dataset.det;
             return '<li class="{p}-resumo-det">\u2714 ' + (d.indexOf('{{v}}') >= 0 ? d.replace('{{v}}', v) : d + ': ' + v) + '</li>'; }}).join('')
-            + [...pg.querySelectorAll('[data-det-item]')].map(x => '<li class="{p}-resumo-det">\u2714 ' + x.dataset.detItem + '</li>').join('') : '';
+            + [...pg.querySelectorAll('[data-det-item]')].map(x => '<li class="{p}-resumo-det">\u2714 ' + x.dataset.detItem + '</li>').join('')
+            : ((tela._detFixo || {{}})[s.n] ? '<li class="{p}-resumo-det">\u2714 ' + tela._detFixo[s.n] + '</li>' : '');
           return '<li><i>' + (k + 1) + '</i>' + s.n + ICONE_OK + '</li>' + det;
         }}).join(''));
       }};
@@ -1177,9 +1203,10 @@ def js(p='tb'):
         inp.dataset.sugestao = 'MB-' + String(tela._animalN).padStart(3, '0'); }};
       const executa = (titulo, nomes) => {{   // monta a sequência de telas da rotina e abre a leitura do animal
         const EXEC = JSON.parse(tela.querySelector('[data-exec-pags]').textContent);
-        const L = tela.dataset.lista || 'padrao', pgDe = n => EXEC[L + '|' + n] !== undefined ? EXEC[L + '|' + n] : EXEC[n];
+        const L = tela.dataset.lista || 'padrao', pgDe = n => [titulo + '|' + n, L + '|' + n, n].map(k => EXEC[k]).find(v => v !== undefined);
+        tela._rotTitulo = titulo; tela._detFixo = {{}}; nomes.forEach(n => {{ const d = EXEC['det|' + titulo + '|' + n]; if(d) tela._detFixo[n] = d; }});
         const seq = nomes.filter(n => pgDe(n)).map(n => ({{n, p: String(pgDe(n))}})); tela._resNomes = nomes.filter(n => pgDe(n) !== undefined);
-        if(!sec.classList.contains('is-ident')) tela.querySelectorAll('[data-leitura-rotulo]').forEach(x => x.textContent = L === 'rioverde' ? 'ID Usual' : 'Nome Usual');
+        if(!sec.classList.contains('is-ident')) tela.querySelectorAll('[data-leitura-rotulo]').forEach(x => x.textContent = L === 'amaral' ? 'ID Usual' : 'Nome Usual');
         tela._semPergunta = titulo === 'Venda com peso'; tela._vendas = 0;
         tela._seq = seq; tela._etapaDe = {{'7': 0, '14': seq.length + 1}}; seq.forEach((s, k) => tela._etapaDe[s.p] = k + 1);
         sec.querySelectorAll('[data-etapas]').forEach(ul => {{ ul.innerHTML = ['Leitura do Animal'].concat(seq.map(s => s.n), ['Resumo da Rotina']).map(n => '<li><i></i>' + n + '</li>').join(''); ul.classList.toggle('is-compacta', seq.length > 5); }});
@@ -1421,7 +1448,12 @@ def js(p='tb'):
           else if(tela._pickAlvo) preencheCampo(tela._pickAlvo, v);
           irPara('', true); return;
         }}
-        if(acao === 'limpar-campo'){{ limpaCampo(b.closest('[data-preenchivel]')); return; }}
+        if(acao === 'limpar-campo'){{ const c = b.closest('[data-preenchivel]'); limpaCampo(c); if(c.hasAttribute('data-touro-campo')) b.closest('.{p}-pag').querySelectorAll('[data-nome-macho]').forEach(x => x.style.display = 'none'); return; }}
+        if(acao === 'touro-op'){{   // touro escolhido: preenche o Macho (e o Nome Macho, se houver) e volta à inseminação
+          const pg = tela.querySelector('.{p}-pag[data-pag="45"]'), c = pg.querySelector('[data-touro-campo]'); preencheCampo(c, b.dataset.valor);
+          pg.querySelectorAll('[data-nome-macho]').forEach(x => {{ x.style.display = b.dataset.nome ? '' : 'none'; x.querySelectorAll('.{p}-input span').forEach(s => s.textContent = b.dataset.nome); }});
+          irPara('45', true); return;
+        }}
         if(acao === 'remover-linha'){{ b.closest('.{p}-input').remove(); return; }}
         if(acao === 'tap-fill'){{ const inp = b.parentElement.querySelector('input, textarea'); if(!inp.value.trim()) inp.value = inp.dataset.tap || ''; inp.focus(); return; }}
         if(acao === 'confirma-avancar'){{   // confirmação antes de avançar, com o valor escolhido no texto
@@ -1523,7 +1555,7 @@ def js(p='tb'):
         if(acao === 'tocar-leitura'){{ preencheLeitura(); return; }}
         if(acao === 'iniciar'){{ const li = tela.querySelector('[data-leitura]') || {{dataset: {{}}}}, idv = (sec.classList.contains('is-ident') ? li.dataset.sugestao : li.value) || 'MB-001';
           tela.querySelectorAll('[data-exec-id]').forEach(x => x.textContent = idv); tela.querySelectorAll('input[data-exec-input]').forEach(x => x.value = idv);
-          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || (['tavares', 'rioverde'].includes(tela.dataset.lista) ? '07/12/2026' : '27/10/2026'));
+          tela.querySelectorAll('[data-exec-data]').forEach(x => x.textContent = tela._dataExec || (['Apresentação de Animais', 'Avaliação e Apartação de Animais'].includes(tela._rotTitulo) ? '09/12/2026' : ['tavares', 'amaral'].includes(tela.dataset.lista) ? '07/12/2026' : '27/10/2026'));
           const seq = tela._seq || []; irPara(seq[0] ? seq[0].p : '14', false); return; }}
         if(acao === 'leitura-opcao'){{   // escolhe o tipo de leitura e volta para a tela de leitura
           b.parentElement.querySelectorAll('.{p}-opcao').forEach(x => x.classList.toggle('is-sel', x === b));
@@ -1555,6 +1587,7 @@ def js(p='tb'):
           if((tela._seq || []).some(s => s.n === 'Venda de Animais')){{ tela._vendas = (tela._vendas || 0) + 1;
             if(tela._vendas % 2 === 0) setTimeout(() => {{ const ts = tela.querySelector('[data-toast-emb]'); if(ts){{ ts.classList.add('is-visivel'); setTimeout(() => ts.classList.remove('is-visivel'), 2600); }} }}, 450); }}
           tela.querySelectorAll('[data-ident-exec]').forEach(c => {{ delete c.dataset.lido; c.classList.add('{p}-input--off'); c.querySelector('span').textContent = ''; }});
+          tela.querySelectorAll('[data-nome-macho]').forEach(x => x.style.display = 'none');
           tela.querySelectorAll('[data-ident-avancar]').forEach(x => x.disabled = true); tela.querySelectorAll('[data-exec-ident]').forEach(x => x.textContent = '');
           if(lei && sec.classList.contains('is-ident')){{ lei.classList.add('is-troca'); setTimeout(() => lei.classList.remove('is-troca'), 700); }}
           tela._hist = []; irPara('7', true); return;

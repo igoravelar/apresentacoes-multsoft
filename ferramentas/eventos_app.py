@@ -407,7 +407,7 @@ def cena_leitor(p):
             f'          <i class="{p}-lei__onda" aria-hidden="true"></i>\n'
             f'        </div>\n')
 
-FAZENDAS = ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA TAVARES', 'FAZENDA RIO VERDE', 'FAZENDA TRÊS BARRAS']
+FAZENDAS = ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA TAVARES', 'FAZENDA AMARAL', 'FAZENDA TRÊS BARRAS']
 ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais &gt; Identificação Eletrônica &gt; Movimentação entre Pastos &gt; Pesagens &gt; Vacinação'),
            ('Inventário, Pesagem e Vacinação', 'Inventário &gt; Pesagem &gt; Vacinação e Vermífugos'),
            ('Inseminação Artificial', 'Conferência de Lotes &gt; Inseminação &gt; Score Corpóreo'),
@@ -418,19 +418,22 @@ ROTINAS = [PC.ROTINA_RECEPCAO, ('Cadastramento De Animais', 'Entrada de Animais 
            ('DG Final com Apartação', 'Diagnóstico de Gestação &gt; Apartação &gt; Movimentação entre Localidades'),
            ('Pesagem com Desmame', 'Pesagem &gt; Desmame'),
            ('Venda de Animais', 'Venda de Animais')]
-# Fazenda Rio Verde: só o cadastro de animais (vídeo MBCURRAL - CONF BASTAO E CADASTRO); Três Barras fica sem rotinas
-ROTINAS_RIOVERDE = [('Cadastro Animal', 'Entrada de Animais &gt; Identificação Eletrônica &gt; Pesagem &gt; Movimentação entre Pastos')]
+# Fazenda Amaral: só o cadastro de animais (vídeo MBCURRAL - CONF BASTAO E CADASTRO); Três Barras fica sem rotinas
+ROTINAS_AMARAL = [('Cadastro Animal', 'Entrada de Animais &gt; Identificação Eletrônica &gt; Pesagem &gt; Movimentação entre Pastos'),
+                  ('Apresentação de Animais', 'Apresentação de Animais &gt; Pesagem &gt; Movimentação entre Pastos'),
+                  ('Avaliação e Apartação de Animais', 'Apresentação de Animais &gt; Pesagem &gt; Movimentação entre Pastos')]
 # Fazenda Tavares: somente as rotinas pedidas (Pós Recepção do vídeo MBCURRAL1; D0 = início do protocolo de IATF)
 ROTINAS_TAVARES = [PC.ROTINA_RECEPCAO, PC.ROTINA_POS_RECEPCAO, ('D0', 'Aplicação Protocolo IATF &gt; Inserção no Lote de IATF &gt; Score Corpóreo'),
                    ('D8', 'Conferência Lote de Estação de Monta &gt; Perda de Implante'),
-                   ROTINAS[4], ROTINAS[5], ROTINAS[2], ('Morte', 'Morte'), ('Venda com peso', 'Pesagem &gt; Venda de Animais')]
+                   ROTINAS[4], ROTINAS[5], ROTINAS[2], ('Morte', 'Morte'), ('Venda com peso', 'Pesagem &gt; Venda de Animais'),
+                   ('Inseminação', 'Conferência Lote de Estação de Monta &gt; Inseminação Artificial')]
 
 LISTA_TAV = ' data-lista="tavares"'
-LISTA_RV = ' data-lista="rioverde"'
+LISTA_AM = ' data-lista="amaral"'
 
 def tela_prototipo(p):
     """Protótipo do App MB Curral: escolha da fazenda -> rotinas salvas (deslize lateral entre as telas)."""
-    faz = ''.join(f'<button class="{p}-faz" type="button" data-acao="nav:2" data-nome="{f}"{" data-vazia" if f in ("FAZENDA GADO MANSO", "FAZENDA TRÊS BARRAS") else ""}{LISTA_TAV if f == "FAZENDA TAVARES" else ""}{LISTA_RV if f == "FAZENDA RIO VERDE" else ""}><span>{f}</span>{ICO["play"]}</button>' for f in FAZENDAS)
+    faz = ''.join(f'<button class="{p}-faz" type="button" data-acao="nav:2" data-nome="{f}"{" data-vazia" if f in ("FAZENDA GADO MANSO", "FAZENDA TRÊS BARRAS") else ""}{LISTA_TAV if f == "FAZENDA TAVARES" else ""}{LISTA_AM if f == "FAZENDA AMARAL" else ""}><span>{f}</span>{ICO["play"]}</button>' for f in FAZENDAS)
     corpo1 = (f'<p class="{p}-pergunta">Qual fazenda você irá atender?</p>'
               f'<div class="{p}-busca"><input type="text" placeholder="Digite o nome da fazenda" aria-label="Buscar fazenda" data-filtro autocomplete="off">{ICO["lupa"]}'
               f'<button class="{p}-toque" type="button" data-acao="focar" aria-label="Buscar fazenda"></button></div>'
@@ -442,7 +445,7 @@ def tela_prototipo(p):
                    f'<button class="{p}-rot__ic" type="button"{play(n)} aria-label="Executar">{ICO["play"]}</button></div><div class="{p}-rot__cad">{c}</div></div>' for n, c in L)
     rots = rot_html(ROTINAS)
     caixa = ('<svg viewBox="0 0 120 100" fill="currentColor"><path d="M60 48 30 34l-26 8 28 16zM60 48l30-14 26 8-28 16zM32 20l28 12 28-12-28-10zM30 60v30l28 10V74zM90 60v30L62 100V74z"/></svg>')
-    corpo2 = (f'<p class="{p}-pergunta" data-rotinas-rotulo>Rotinas Salvas:</p><div data-rotinas="padrao">{rots}</div><div data-rotinas="vazia" style="display:none"></div><div data-rotinas="tavares" style="display:none">{rot_html(ROTINAS_TAVARES)}</div><div data-rotinas="rioverde" style="display:none">{rot_html(ROTINAS_RIOVERDE)}</div>'
+    corpo2 = (f'<p class="{p}-pergunta" data-rotinas-rotulo>Rotinas Salvas:</p><div data-rotinas="padrao">{rots}</div><div data-rotinas="vazia" style="display:none"></div><div data-rotinas="tavares" style="display:none">{rot_html(ROTINAS_TAVARES)}</div><div data-rotinas="amaral" style="display:none">{rot_html(ROTINAS_AMARAL)}</div>'
               f'<div class="{p}-vazio-rot" data-rotinas-vazio style="display:none"><p>Não existe rotina de manejo para esta fazenda.</p>{caixa}<button class="{p}-criar" type="button" data-acao="rotina-nova">Criar rotina</button></div>'
               f'<div style="height:12cqh;flex:0 0 auto"></div>')
     fab = f'<button class="{p}-fab" type="button" data-acao="rotina-nova" aria-label="Nova rotina">{ICO["maisb"]}</button>'
@@ -518,6 +521,7 @@ GRUPOS_EVENTOS = [
                  'Inseminação Artificial', 'Perda de Implante', 'Estação de Monta', 'Cobertura', 'Acasalamentos', 'Tratamentos - Protocolo', 'Sexagem', 'Parto', 'Desmame',
                  'Score Corpóreo', 'Repasse', 'Descarte de Reprodutor']),
  ('SISBOV', ['Identificação SISBOV', 'Venda Cota Hilton']),
+ ('Elite', ['Apresentação de Animais']),
  ('Pesos e Medidas', ['Pesagem', 'Medições', 'Apartação', 'Apartação por Resultado DG', 'Circunferência Escrotal', 'Avaliação Morfológica']),
  ('Zoosanitário', ['Vacinação', 'Aplicação de Tratamento']),
 ]
@@ -570,7 +574,20 @@ def campos_slot(p):
       'Venda de Animais': dict(html=f'<div class="{p}-slot__grade {p}-slot__grade--3">' + _chip(p, 'Tipo Venda', 'VENDA - ABATE') + _chip(p, 'Data', '07/12/2026') + _chip(p, 'Documento', '07122026')
                                + _chip(p, 'Sexo', 'Ambos') + _chip(p, 'Produtor Origem', '', 'vazio') + _chip(p, 'Destino', 'FRIGORÍFICO BOM CORTE')
                                + _chip(p, 'Embarque', 'Ler', 'amarelo') + _chip(p, 'Qtd Animais', '2') + '</div>'),
-      # Cadastro Animal (Fazenda Rio Verde)
+      # Inseminação (vídeo MBCURRAL - INSEMINAÇÃO): grade de 6 colunas, campos de 1/3 e de 1/2
+      'Inseminação|Inseminação Artificial': dict(info=True, html=f'<div class="{p}-slot__grade" style="grid-template-columns:repeat(6,1fr)">' + ''.join(
+          _chip(p, r, v, c, lista=l).replace('data-acao="chip-config"', f'data-acao="chip-config" style="grid-column:span {s}"') for r, v, c, s, l in [
+            ('Cio', '', 'vazio', 2, None), ('Macho', 'Ler', 'amarelo', 2, None), ('Partida', '', 'vazio', 2, None),
+            ('Tipo do sêmen', 'Congelado', 'verde', 3, None), ('Sêmen sexado', 'Convencional', 'verde', 3, None),
+            ('Botijão', '', 'vazio', 2, None), ('Caneca', '', 'vazio', 2, None), ('Raque', '', 'vazio', 2, None),
+            ('Proprietário do Sêmen', 'CARLOS BRANDÃO', 'verde', 3, 'responsavel'), ('Responsável / Inseminador', 'Ler (CARLOS BRANDÃO)', 'amarelo', 3, 'responsavel')]) + '</div>'),
+      # Apresentação de Animais (vídeo APRESENTAÇÃO DE ANIMAIS): ficha do animal, pesagem e movimentação automática para o pasto fixo
+      'Apresentação de Animais': dict(info=True, html=f'<p class="{p}-slot__sub">Exibe dados, genealogia, índices e partos do animal.</p>'),
+      'Apresentação de Animais|Pesagem': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo'), _chip(p, 'Perguntar a cada leitura', 'Não'))),
+      'Apresentação de Animais|Movimentação entre Pastos': dict(info=True, html=g(_chip(p, 'Tipo', 'Pasto'), _chip(p, 'Pasto', 'CFTO P 01'))),
+      'Avaliação e Apartação de Animais|Pesagem': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo'), _chip(p, 'Perguntar a cada leitura', 'Não'))),
+      'Avaliação e Apartação de Animais|Movimentação entre Pastos': dict(info=True, html=g(_chip(p, 'Tipo', 'Pasto'), _chip(p, 'Pasto', 'Q1', lista='pasto'))),
+      # Cadastro Animal (Fazenda Amaral)
       'Cadastro Animal|Entrada de Animais': dict(info=True, html=f'<div class="{p}-slot__grade {p}-slot__grade--4">' + (_chip(p, 'ID Usual', 'ID Usual') + _chip(p, 'Tipo de Identificação', 'ID Usual')).replace('data-acao="chip-config"', 'data-acao="chip-config" style="grid-column:span 2"')
                                  + _chip(p, 'Sexo', 'Ler (Fêmea)', 'amarelo') + _chip(p, 'Tipo', 'Ler (Reproduç...', 'amarelo') + _chip(p, 'Ordem', 'Ler (Novilha)', 'amarelo') + _chip(p, 'Idade (Meses)', 'Ler', 'amarelo')
                                  + _chip(p, 'Estado Inicial', 'Solteira') + _chip(p, 'Raça', 'Ler (NELORE)', 'amarelo') + _chip(p, 'Grau de sangue', '', 'vazio') + _chip(p, 'Pelagem', '', 'vazio')
@@ -582,7 +599,7 @@ def campos_slot(p):
       'Venda com peso|Pesagem': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo'), _chip(p, 'Perguntar a cada leitura', 'Não'))),
       'Conferência Lote de E.M.': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'Lote EM 2023/24', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
       'Confer. Por Lote Estação de Monta': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'Lote EM 2023/24', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
-      'Conferência Lote de Estação de Monta': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'NOVILHAS 1 2027', largo=True)) + f'<span class="{p}-slot__link">Novo</span>'),
+      'Conferência Lote de Estação de Monta': dict(html=f'<p class="{p}-slot__sub">1º Lote</p>' + g(_chip(p, 'Lote de IATF', 'NOVILHAS 1 2027', largo=True, lista='lote_iatf')) + f'<span class="{p}-slot__link">Novo</span>'),
       'Perda de Implante': dict(info=True, html=g(_chip(p, 'Perdeu?', 'Ler (Não)', 'amarelo'), _chip(p, 'Responsável', 'Ler (CARLOS BRANDÃO)', 'amarelo'))),
       'Sexagem': dict(html=g(_chip(p, 'Resultado', 'Ler', 'amarelo'), _chip(p, 'Responsável', 'MULTSOFT COM. ASS. MICRO'))),
       'Desmame': dict(html=g(_chip(p, 'Peso', 'Ler', 'amarelo', largo=True))),
@@ -639,7 +656,7 @@ LOTES_IATF = {
  'FAZENDA GADO MANSO': [('LOTE 22 NOVILHAS', '08/03/26', 44, 44, 40, '61%'), ('LOTE 21 MULTÍPARAS', '01/03/26', 62, 58, 58, '55%'), ('LOTE 19 PRIMÍPARAS', '20/02/26', 28, 28, 28, '46%'),
                         ('LOTE 18 NOVILHAS', '12/02/26', 51, 47, 47, '72%')],
  'FAZENDA TAVARES': [('LOTE 12 NOVILHAS', '14/03/26', 35, 35, 0, '0%'), ('LOTE 11 MULTÍPARAS', '03/03/26', 70, 66, 66, '58%'), ('LOTE 09 PRIMÍPARAS', '18/02/26', 40, 40, 40, '52%')],
- 'FAZENDA RIO VERDE': [('LOTE 07 NOVILHAS', '09/03/26', 48, 48, 44, '63%'), ('LOTE 06 PRIMÍPARAS', '27/02/26', 33, 31, 31, '42%'), ('LOTE 05 MULTÍPARAS', '16/02/26', 80, 77, 77, '66%'),
+ 'FAZENDA AMARAL': [('LOTE 07 NOVILHAS', '09/03/26', 48, 48, 44, '63%'), ('LOTE 06 PRIMÍPARAS', '27/02/26', 33, 31, 31, '42%'), ('LOTE 05 MULTÍPARAS', '16/02/26', 80, 77, 77, '66%'),
                        ('LOTE 04 NOVILHAS', '06/02/26', 29, 29, 29, '79%')],
  'FAZENDA TRÊS BARRAS': [('LOTE 03 NOVILHAS', '11/03/26', 25, 25, 20, '45%'), ('LOTE 02 PRIMÍPARAS', '24/02/26', 41, 41, 41, '49%')],
 }

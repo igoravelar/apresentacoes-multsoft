@@ -79,7 +79,7 @@ def html_web(n=125, sub=10):
             <aside class="wb-ajuda" data-wb-ajuda><header>? Ajuda<button type="button" data-wb="fajuda" aria-label="Fechar">×</button></header><div class="wb-ajc"></div></aside>
             <div class="wb-toast" data-wb-toast></div>
             <div class="wb-load" data-wb-load><i></i></div>
-            <div class="wb-pdf" data-wb-pdf><div class="wb-pdf-bar"><span class="wb-pdf-ic">PDF</span><b>Resumo_Estacao_Monta.pdf</b><span class="wb-pdf-pgs"><span data-pdf-pg>1</span> / 6</span>
+            <div class="wb-pdf" data-wb-pdf><div class="wb-pdf-bar"><span class="wb-pdf-ic">PDF</span><b data-pdf-nome>Resumo_Estacao_Monta.pdf</b><span class="wb-pdf-pgs"><span data-pdf-pg>1</span> / <span data-pdf-tot>6</span></span>
               <span class="wb-pdf-zm"><button type="button" data-wb="pdf-z" data-d="-0.1" aria-label="Diminuir zoom">−</button><span data-pdf-z>100%</span><button type="button" data-wb="pdf-z" data-d="0.1" aria-label="Aumentar zoom">+</button></span>
               <span class="wb-pdf-acoes"><button type="button" data-wb="toast" data-msg="Download do relatório (PDF) iniciado" aria-label="Baixar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v9l3-3 1.4 1.4L12 15.8 6.6 10.4 8 9l3 3zM4 18h16v3H4z"/></svg></button><button type="button" data-wb="toast" data-msg="Enviando o relatório para a impressora" aria-label="Imprimir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v5H6zM4 9h16a2 2 0 0 1 2 2v6h-4v4H6v-4H2v-6a2 2 0 0 1 2-2zm4 7v3h8v-3z"/></svg></button><button type="button" class="wb-pdf-x" data-wb="pdf-x" aria-label="Fechar relatório">×</button></span></div>
               <div class="wb-pdf-area"><div class="wb-pdf-pags"></div></div></div>

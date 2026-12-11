@@ -22,9 +22,10 @@ LISTAS = {
                  'CONFERIR CHIP ELETRÔNICO', 'CONFERIR SEXO', 'CONFIRMAR LOCALIDADE', 'DESCARTE', 'VERIFICAR DIAS DE GESTAÇÃO'],
  'vacina': ['POLIGUARD FC', 'DECTOMAX', 'AFTOSA', 'BRUCELOSE B19', 'CLOSTRIDIOSE', 'RAIVA', 'IVOMEC GOLD'],
  'embarque': ['EMBARQUE', 'EMBARQUE 2'],
+ 'lote_iatf': ['LOTE 1 SET23', 'NELORES', 'NOVILHAS 1 2027', 'RA CARIMBO 7', 'LOTE 1 SET 23', 'LOTE 2 SET 23', 'LOTE 4 RESSINC', 'TESTE ORDEM ABORTO'],
  'ordem': ['BEZERRA', 'NOVILHA', 'PRIMÍPARA', 'SECUNDÍPARA', 'MULTÍPARA'],
  'pasto': ['CURRAL A1', 'CURRAL A1 FORMA', 'CURRAL A2', 'CURRAL A3', 'CURRAL A4', 'CURRAL B1', 'CURRAL B1 FORMA', 'CURRAL B2', 'CURRAL B2 FORMA', 'CURRAL B3', 'CURRAL B3 FORMA',
-           'PASTO 1', 'PASTO 2', 'PASTO MORRO', 'PASTO TREVO', 'RECRIA'],
+           'PASTO 1', 'PASTO 2', 'PASTO MORRO', 'PASTO TREVO', 'Q1', 'Q2', 'RECRIA', 'W1'],
  'destino': ['FRIGORÍFICO BOM CORTE', 'FRIGORÍFICO SÃO BENTO', 'FAZENDA MB'],
  'responsavel': [RESP1, RESP2, 'MARCOS VIEIRA', 'JOÃO PEDRO LIMA', 'ANA PAULA REIS'],
  'causa_morte': ['ABATE PARA CONSUMO NA PROPRIEDADE', 'ACIDENTE', 'ACIDENTE OFÍDICO', 'AFOGAMENTO/ATOLAMENTO', 'ANAPLASMOSE/BABESIOSE', 'ATAQUE DE ONÇA', 'BOTULISMO',
@@ -39,7 +40,7 @@ LISTAS = {
              'ID Usual: AC202|Sexo: Fêmea|Data nascimento: 10/01/2020|Raça: NELORE|Tipo: Reprodução',
              'ID Usual: AC204|Sexo: Fêmea|Data nascimento: 10/01/2020|Raça: NELORE|Tipo: Reprodução',
              'ID Usual: TT301|Sexo: Fêmea|Data nascimento: 02/01/2019|Raça: NELORE|Tipo: Reprodução'],
- 'fazendas': ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA TAVARES', 'FAZENDA RIO VERDE', 'FAZENDA TRÊS BARRAS',
+ 'fazendas': ['FAZENDA BOA FORTUNA', 'FAZENDA GADO MANSO', 'FAZENDA TAVARES', 'FAZENDA AMARAL', 'FAZENDA TRÊS BARRAS',
               'FAZENDA SÃO BENTO', 'FAZENDA ÁGUA LIMPA', 'FAZENDA PEDRA BRANCA', 'FAZENDA BELA VISTA', 'FAZENDA CAPÃO ALTO'],
 }
 
@@ -48,8 +49,15 @@ EXEC_NOVOS = {'Alteração de Animais': 25, 'Movimentação entre Lote Avaliaç�
               'Movimentação entre Lote Alimentar': 28, 'Pesagem': 29, 'Pesagens': 29, 'Apartação': 30, 'Medições': 31,
               'Inventário': 32, 'Advertência': 33, 'Vacinação': 34, 'Parto': 35, 'Venda de Animais': 38,
               'Identificação Eletrônica': 41, 'Movimentação entre Pastos': 43,
-              # Fazenda Rio Verde (cadastro de animais): telas próprias do vídeo
-              'rioverde|Entrada de Animais': 40, 'rioverde|Pesagem': 42}
+              # Fazenda Amaral (cadastro de animais): telas próprias do vídeo
+              'amaral|Entrada de Animais': 40, 'amaral|Pesagem': 42,
+              'Inseminação Artificial': 45, 'Inseminação artificial': 45,
+              # Apresentação de Animais (Fazenda Amaral): a movimentação vai direto para o pasto fixo, sem tela
+              'Apresentação de Animais': 46, 'Apresentação de Animais|Pesagem': 47, 'Apresentação de Animais|Movimentação entre Pastos': 0,
+              'det|Apresentação de Animais|Movimentação entre Pastos': 'Destino: CFTO P 01',
+              # Avaliação e Apartação de Animais (vídeo Avaliação de animais 3)
+              'Avaliação e Apartação de Animais|Apresentação de Animais': 48, 'Avaliação e Apartação de Animais|Pesagem': 49,
+              'Avaliação e Apartação de Animais|Movimentação entre Pastos': 50}
 
 ROTINA_POS_RECEPCAO = ('Pós Recepção', ' &gt; '.join(['Identificação Pós Recepção', 'Alteração de Animais', 'Movimentação entre Lote Avaliação', 'Movimentação entre Lote Finalidade',
                    'Movimentação entre Lote Alimentar', 'Pesagem', 'Apartação', 'Medições', 'Inventário', 'Advertência', 'Vacinação']))
@@ -292,7 +300,7 @@ def tela_config_geral(p):
     return _volta(p, h)
 
 def _evento_rv(p, titulo, corpo, peso='Não identificado', modal=''):
-    """eventos do cadastro na Fazenda Rio Verde: novilha recém-cadastrada; o número do brinco aparece sob o ID depois da leitura."""
+    """eventos do cadastro na Fazenda Amaral: novilha recém-cadastrada; o número do brinco aparece sob o ID depois da leitura."""
     lado_h = lado(p, '<span data-exec-id>MB-001</span>', [('Sexo / Tipo', 'Fêmea / Reprodução'), ('Raça / G. Sangue', 'NELORE /'), ('Data nascimento (Idade)', '07/08/2025 (1a4m)'),
                                                            ('Ordem', 'Novilha'), ('Situação / Estado', 'Vazia / Solteira'), ('Pasto', 'Não Informado')], [('Último Peso', peso, 'amarela')], ficha=True)
     lado_h = lado_h.replace('</p>', f'</p><p class="{p}-lado-ident" data-exec-ident></p>', 1)
@@ -320,6 +328,112 @@ def tela_pesagem_rv(p):
 def tela_mov_pastos(p):
     return _evento_rv(p, 'Movimentação entre Pastos', sel(p, 'Pasto', 'pasto', True, det='Destino: {v}') + avancar(p), peso='07/12/2026 (0m)<br>330.00 Kg<br>GMD: Não Identificado')
 
+# ---------------------------------------------------------------- inseminação artificial (vídeo MBCURRAL - INSEMINAÇÃO); touros fictícios
+TOUROS = [dict(nome='PZT TESTE 212', raca='NOT IDENTIFIED'), dict(rgn='20996', raca='NOT IDENTIFIED'), dict(id='00000002', raca='ABERDEEN ANGUS'),
+          dict(id='0001', nome='VALENTE 01', raca='WAGYU'), dict(id='01012020', rgn='01012020', nome='TOURO DA GAROTA 1', raca='NELORE'),
+          dict(id='01012021', rgn='010121', nome='TOURO DAS PALMEIRAS', raca='ABERDEEN ANGUS'), dict(id='010124 ESTRELA', rgn='010124', nome='TOURO DA ESTRELA', raca='ANGUS'),
+          dict(id='020202', raca='ABERDEEN ANGUS'), dict(id='TROVÃO', rgn='TROVÃO', raca='COMPOSTO'), dict(id='TROVÃO (J)', rgn='TROVÃO(J)', raca='BRAFORD'),
+          dict(id='TROVÃO - 3049', rgn='TROVÃO-3049', raca='NELORE'), dict(id='TROVÃO DA FM', rgd='TROVÃO DA FM', nome='ZH A110092', raca='NOT IDENTIFIED'),
+          dict(id='TROVÃO DA SS', raca='NELORE'), dict(id='TROVÃO DA SS 2', rgn='TROVÃO DA SS', raca='NELORE')]
+
+def _touro_bt(p, t):
+    rot = [('ID Usual', 'id'), ('RGN', 'rgn'), ('RGD', 'rgd'), ('Nome', 'nome'), ('Raça', 'raca')]
+    linhas = '<br>'.join(f'<b>{r}:</b> {t[k]}' for r, k in rot if k in t)
+    valor = t.get('id') or t.get('rgn') or t.get('nome')
+    return f'<button class="{p}-opcao {p}-opcao--multi {p}-touro" type="button" data-acao="touro-op" data-valor="{valor}" data-nome="{t.get("nome", "")}"><span>{linhas}</span></button>'
+
+def tela_touros(p):
+    """seletor de touro da inseminação: abas Todos / Recentes e filtro."""
+    abas = seg(p, '', ['Todos', 'Recentes'], 1, escolha=['todos', 'recentes'])
+    corpo = (abas + f'<div class="{p}-busca"><input type="text" placeholder="Digite para filtrar" aria-label="Filtrar touros" data-filtro-opcao autocomplete="off">{ICO["lupa"]}'
+             f'<button class="{p}-toque" type="button" data-acao="focar" aria-label="Filtrar"></button></div>'
+             f'<div class="{p}-var" data-var="todos">' + ''.join(_touro_bt(p, t) for t in TOUROS) + '</div>'
+             f'<div class="{p}-var is-ativa" data-var="recentes">' + _touro_bt(p, TOUROS[3]) + '</div><div style="height:4cqh;flex:0 0 auto"></div>')
+    return _volta(p, app(p, '', ('titulo', 'Selecione', ''), corpo, attrs=' data-proto data-sem-appbar'))
+
+def tela_inseminacao_exec(p):
+    lado_h = lado(p, '<span data-exec-id>MB-001</span>', [('Sexo / Tipo', 'Fêmea / Receptora'), ('Raça / G. Sangue', 'NELORE / NI'), ('Data nascimento (Idade)', '01/01/2015 (11a11m)'),
+                                                           ('Ordem', 'Secundípara'), ('Situação / Estado', 'Vazia / Parida'), ('Pasto', 'Não Informado')],
+                  [('Lote de IATF (Protocolo)', 'INSERÇÃO IMPLANTE (D8) em 05/12', 'verde'), ('Implante', 'Retirada: Sim. 16:23 Hs', 'verde'),
+                   ('Observação', 'Intervalo IA e Retirada Implante: 48hs', 'verde'), ('Último parto', 'Normal - 27/01/2025', 'verde'),
+                   ('Último Peso', '27/11/2026 (0m)<br>440.00 Kg<br>GMD: -0.01', 'amarela'), ('Lote atual', 'NOVILHAS 1 2027', 'verde')], ficha=True)
+    lado_h = lado_h.replace('</p>', f'</p><p class="{p}-lado-ident">982000451236874</p>', 1)
+    macho = sel(p, 'Macho', 'touro', True, det='Touro: {v}').replace('data-preenchivel', 'data-preenchivel data-touro-campo', 1).replace('data-acao="picker:touro"', 'data-acao="nav:44"')
+    obs_ = (f'<div class="{p}-campo"><label>Observação</label><div class="{p}-input {p}-input--toque {p}-input--area">'
+            f'<textarea class="{p}-entrada" rows="3" placeholder="Digite" aria-label="Observação" data-tap="Cio observado pela manhã." autocomplete="off"></textarea>'
+            f'<button class="{p}-toque" type="button" data-acao="tap-fill" aria-label="Observação"></button></div></div>')
+    corpo = (tit(p, 'Inseminação artificial') + obs(p) + macho
+             + f'<div data-nome-macho style="display:none">' + campo(p, 'Nome Macho', '', False, bt=None) + '</div>'
+             + campo(p, 'Dose', '1', False, True, bt=None) + seg(p, 'Tipo do sêmen', ['Congelado', 'Fresco'], 0) + seg(p, 'Tipo do sêmen', ['Fêmea', 'Macho', 'Convencional'], 2)
+             + campo(p, 'Proprietário do Sêmen', RESP1, False) + sel(p, 'Responsável / Inseminador', 'responsavel', True, valor=RESP1) + obs_ + avancar(p))
+    h = app(p, FAZ, ('execucao', '<span data-exec-data>07/12/2026</span>'), corpo, lado_h, gaveta=True, vaca='nav:3')
+    return _volta(p, h)
+
+# ---------------------------------------------------------------- apresentação de animais (vídeo APRESENTAÇÃO DE ANIMAIS); nomes fictícios
+INDICES = [('MGTe', '17.26'), ('MP120', '-0.55'), ('MP210', '-0.7'), ('MTP210', '3.47'), ('DP120', '5.51'), ('DP210', '8.33'), ('DP365', '10.23'), ('DP450', '8.75'),
+           ('DPE365', '0.86'), ('DPE450', '0.4'), ('DAOL', '3.02'), ('DACAB', '0.29'), ('DIPP', '-0.74'), ('DPG', '0.46'), ('DPA', '10.56'), ('DPAC', '5.03'),
+           ('DSTAY', '85.36'), ('D3P', '78.78'), ('DPN', '0.11'), ('DES', '57.53'), ('DPS', '61.29'), ('DMS', '64.09'), ('DMAR', '0.17'), ('DCAR', '0.051'),
+           ('DIMS', '-0.212'), ('DMAC', '-0.023'), ('DIPM', '-1.255')]
+PARTOS_AP = [('05/02/2026', 'AMAR 6056', '20/06/26 (4m)', '162', 'Vazia'), ('29/10/2024', 'AMAR 5380', '18/06/25 (7m)', '294', 'Saída'),
+             ('21/09/2023', 'AMAR 4956', '11/04/24 (6m)', '226', 'Saída'), ('01/12/2021', 'AMAR 4450', '11/08/22 (8m)', '245', 'Saída')]
+
+AP_TOSCANA = dict(rgn='AMAR2732', nome='TOSCANA AMARAL', dados=[('Raça', 'NELORE'), ('Grau de sangue', 'PO'), ('Data nascimento', '05/11/2018'), ('Sexo', 'Fêmea'),
+                  ('Idade', '8a1m'), ('Situação', 'Servida'), ('Previsão do Parto', '24/09/2027'), ('Peso', '522'), ('Último parto', '05/02/2026 - Normal'),
+                  ('Genotipado', 'Não Informado'), ('Classificação', 'Não possui Avaliação'), ('Movimentação entre Lote Avaliação', 'MATRIZES'), ('Lote Genético', '-')],
+                  pai='1070 DA TERRA FIRME', mae='POLIANA AMARAL', avos=['TROVÃO DS', 'HARMONIA FIV TERRA FIRME', 'IPÊ DO VALE', 'EMÍLIA DA AMARAL'],
+                  indices=INDICES, partos=PARTOS_AP,
+                  lado=[('RGN', 'AMAR2732'), ('Sexo / Tipo', 'Fêmea / Receptora'), ('Raça / G. Sangue', 'NELORE / PO'), ('Data nascimento (Idade)', '05/11/2018 (8a1m)'),
+                        ('Ordem', 'Multípara'), ('Situação / Estado', 'Servida / Solteira'), ('Pasto', 'PASTO SERINGUEIRA')],
+                  caixas=[('Última cobertura', 'MC - 03/12/2026 (6 Dias)<br>ANDES - NE<br>Previsão do Parto: 24/09/2027', 'verde'), ('Último parto', 'Normal - 05/02/2026', 'verde'),
+                          ('Último Peso', '20/07/2026 (4m)<br>522.00 Kg<br>GMD: -0.57', 'amarela')], ident='964001050005056', peso='550')
+# vídeo "Avaliação de animais 3": multípara com cria mamando; sem índices genéticos
+AP_ALVORADA = dict(rgn='AML A1243', nome='A1243 ALVORADA', dados=[('Raça', 'NELORE'), ('Grau de sangue', 'PO'), ('Data nascimento', '09/09/2020'), ('Sexo', 'Fêmea'),
+                   ('Idade', '6a3m'), ('Situação', 'Servida'), ('Previsão do Parto', '30/09/2027'), ('Peso', '508'), ('Último parto', '04/09/2026 - Normal'),
+                   ('Genotipado', 'Não Informado'), ('Classificação', 'Não possui Avaliação'), ('Movimentação entre Lote Avaliação', 'MULTÍPARAS'), ('Lote Genético', '-')],
+                   pai='BELO J MONTEIRO', mae='2472 PO ALVORADA', avos=['REI ARMADOR', '', 'YAMADA-2 TE ALVORADA', '814 PO ALVORADA'], indices=[],
+                   partos=[('04/09/2026', 'AML A8144', '', '', 'Vazia'), ('30/08/2025', 'AML A7058', '15/04/26 (7m)', '260', 'Gestante'),
+                           ('20/09/2024', 'AML A6082', '14/05/25 (7m)', '270', 'Saída'), ('10/10/2023', 'AML A5025', '22/05/24 (7m)', '219', 'Vazia'),
+                           ('27/09/2022', 'AML A3732', '19/04/23 (6m)', '215', 'Saída')],
+                   lado=[('RGN', 'AML A1243'), ('Sexo / Tipo', 'Fêmea / Receptora'), ('Raça / G. Sangue', 'NELORE / PO'), ('Data nascimento (Idade)', '09/09/2020 (6a3m)'),
+                         ('Ordem', 'Multípara'), ('Situação / Estado', 'Servida / Solteira'), ('Pasto', 'W1')],
+                   caixas=[('Última cobertura', 'TE - 04/12/2026 (5 Dias)<br>12440P FIV JMV - NE<br>Previsão do Parto: 30/09/2027', 'verde'), ('Último parto', 'Normal - 04/09/2026', 'verde'),
+                           ('Último Peso', '15/04/2026 (7m)<br>508.00 Kg<br>GMD: 0.15', 'amarela')], ident='982000473815206', peso='510', cria='AML A8144')
+
+def tela_apresentacao(p, a=None):
+    """Apresentação de Animais: ficha do animal em tela cheia (dados, genealogia, índices ANCP e partos)."""
+    a = a or AP_TOSCANA
+    dado = lambda r, v: f'<div><small>{r}</small><b>{v}</b></div>'
+    topo = (f'<div class="{p}-ap-topo">{dado("ID Usual", "<span data-exec-id>MB-001</span>")}{dado("RGN", a["rgn"])}{dado("Nome", a["nome"])}</div>')
+    dados = ''.join(dado(r, v) for r, v in a['dados'])
+    avos = ''.join(f'<div><small>{r}</small><b>{v}</b></div>' for r, v in zip(['Avô Paterno', 'Avó Paterna', 'Avô Materno', 'Avó Materna'], a['avos']))
+    gen = (f'<div class="{p}-ap-pais"><span><i>Pai</i>{a["pai"]}</span><em></em><span><i>Mãe</i>{a["mae"]}</span></div><div class="{p}-ap-avos">{avos}</div>')
+    ind = (f'<table class="{p}-ap-ind"><thead><tr><th></th><th>ANCP</th></tr></thead><tbody>' + ''.join(f'<tr><td>{k}</td><td>{v}</td></tr>' for k, v in a['indices'])
+           + f'</tbody></table><p class="{p}-ap-nota">Dados de : 15/10/2025</p>') if a['indices'] else f'<div class="{p}-ap-sep"></div>'
+    partos = (f'<table class="{p}-ap-partos"><thead><tr><th>Data</th><th>ID Usual</th><th>Desmame</th><th>Peso</th><th>Class.</th><th>Situação</th></tr></thead><tbody>'
+              + ''.join(f'<tr><td>{d}</td><td>{i}</td><td>{dm}</td><td>{ps}</td><td></td><td>{s}</td></tr>' for d, i, dm, ps, s in a['partos']) + '</tbody></table>')
+    corpo = (f'<div class="{p}-ap">{topo}<h4>Dados do Animal</h4><div class="{p}-ap-dados">{dados}</div><h4>Genealogia</h4>{gen}<h4>Índices</h4>{ind}<h4>Parto(s)</h4>{partos}'
+             f'<button class="{p}-avancar" type="button" data-acao="exec-next">AVANÇAR</button><div style="height:4cqh"></div></div>')
+    h = app(p, FAZ, ('execucao', '<span data-exec-data>09/12/2026</span>'), corpo, gaveta=True, vaca='nav:3')
+    return _volta(p, h)
+
+def _lado_ap(p, a):
+    lado_h = lado(p, '<span data-exec-id>MB-001</span>', a['lado'], a['caixas'], ficha=True)
+    return lado_h.replace('</p>', f'</p><p class="{p}-lado-ident">{a["ident"]}</p>', 1)
+
+def tela_pesagem_ap(p, a=None):
+    a = a or AP_TOSCANA
+    h = app(p, FAZ, ('execucao', '<span data-exec-data>09/12/2026</span>'), tit(p, 'Pesagem', info=False) + obs(p) + txt(p, 'Peso', a['peso'], True, det='Peso: {v} KG') + avancar(p),
+            _lado_ap(p, a), gaveta=True, vaca='nav:3')
+    return _volta(p, h)
+
+def tela_mov_apartacao(p, a=None):
+    """Movimentação entre Pastos da avaliação: pasto Q1 fixo e a pergunta sobre a cria mamando."""
+    a = a or AP_ALVORADA
+    m = confirma(p, 'entrada', f'A fêmea <b data-exec-id>MB-001</b> possui cria mamando ({a["cria"]}). Deseja movimentar junto com a mãe?', 'exec-next', 'exec-next')
+    h = app(p, FAZ, ('execucao', '<span data-exec-data>09/12/2026</span>'), tit(p, 'Movimentação entre Pastos') + obs(p)
+            + sel(p, 'Pasto', 'pasto', True, valor='Q1', det='Destino: {v}') + avancar(p), _lado_ap(p, a), modal=m, gaveta=True, vaca='nav:3')
+    return _volta(p, h)
+
 def paginas(p):
     """páginas 22 a 34 do protótipo: data-texto="manter" preserva o texto do slide (seletor e ficha)."""
     pags = [(22, tela_picker(p), ' data-texto="manter"'), (23, tela_ficha(p), ' data-texto="manter"'), (24, tela_tipo_acao(p), ''),
@@ -328,5 +442,8 @@ def paginas(p):
             (31, tela_medicao(p), ' data-texto="rotina"'), (32, tela_inventario_rec(p), ' data-texto="rotina"'), (33, tela_advertencia(p), ' data-texto="rotina"'),
             (34, tela_vacinacao_rec(p), ' data-texto="rotina"'), (35, tela_parto(p), ' data-texto="rotina"'), (36, tela_cria(p), ' data-texto="manter"'), (37, tela_perda_implante(p), ' data-texto="rotina"'),
             (38, tela_venda_exec(p), ' data-texto="rotina"'), (39, tela_config_geral(p), ''), (40, tela_entrada_rv(p), ' data-texto="rotina"'),
-            (41, tela_ident_exec(p), ' data-texto="rotina"'), (42, tela_pesagem_rv(p), ' data-texto="rotina"'), (43, tela_mov_pastos(p), ' data-texto="rotina"')]
+            (41, tela_ident_exec(p), ' data-texto="rotina"'), (42, tela_pesagem_rv(p), ' data-texto="rotina"'), (43, tela_mov_pastos(p), ' data-texto="rotina"'),
+            (44, tela_touros(p), ' data-texto="manter"'), (45, tela_inseminacao_exec(p), ' data-texto="rotina"'),
+            (46, tela_apresentacao(p), ' data-texto="rotina"'), (47, tela_pesagem_ap(p), ' data-texto="rotina"'),
+            (48, tela_apresentacao(p, AP_ALVORADA), ' data-texto="rotina"'), (49, tela_pesagem_ap(p, AP_ALVORADA), ' data-texto="rotina"'), (50, tela_mov_apartacao(p), ' data-texto="rotina"')]
     return listas_json() + ''.join(f'<div class="{p}-pag" data-pag="{n}"{a}>{h}</div>' for n, h, a in pags)
