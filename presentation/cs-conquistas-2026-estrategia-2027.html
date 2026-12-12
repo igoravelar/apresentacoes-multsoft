@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script>window.MODO_LINEAR = true;</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>CS MultSoft — Conquistas 2026 e estratégia 2027</title>
+<style>
+  /* Mesmo padrão das apresentações MultSoft (palco 16:9, tipos em cqh, faixa verde no topo,
+     fundo claro com onda, cartões brancos). Apresentação linear: sem slide de menu. */
+  :root{
+    --ms-fonte:"Montserrat",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --ms-cor:#0a6f79; --ms-track:-.05em;
+    --mb-green:#236209; --mb-olive:#94a853; --ms-teal:#038595;
+    --verde:#2f6f2f; --verde2:#4f8f35; --azul:#1d5f6e; --azul2:#2f8596; --texto:#34464a; --verde-txt:#264d27;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{background:#000;font-family:var(--ms-fonte);overflow:hidden;}
+  .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+  .deck{position:relative;width:100vw;height:56.25vw;max-width:177.7778vh;max-height:100vh;overflow:hidden;background:#fff;container-type:size;cursor:pointer;}
+
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(var(--x,0));
+    transition:opacity .42s ease, transform .52s cubic-bezier(.22,.78,.28,1);}
+  .slide.is-active{opacity:1;visibility:visible;}
+  .slide.is-saindo{visibility:visible;}
+  .slide__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .slide p,.slide h1,.slide h2,.slide h3,.slide ul{margin:0;}
+  .slide ul{padding:0;list-style:none;}
+
+  /* entrada em cascata: cada peça chega à posição com o atraso --d */
+  .an{transition:opacity .5s ease var(--d,0s), translate .58s cubic-bezier(.22,.78,.28,1) var(--d,0s);}
+  .slide:not(.is-active) .an{opacity:0;translate:0 2.4cqh;}
+  .slide:not(.is-active) .an--esq{translate:-3cqw 0;}
+  .slide:not(.is-active) .an--dir{translate:3cqw 0;}
+  .slide.is-active .an{opacity:1;translate:none;}
+  @media (prefers-reduced-motion:reduce){ .slide,.an{transition:none;} .slide .an{opacity:1;translate:none;} }
+
+  .ms-logo{position:absolute;left:86.04%;top:93.95%;width:11.95%;height:auto;display:block;}
+  .ic{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ---------- faixa verde no topo + área de conteúdo ---------- */
+  .cad-topo{position:absolute;left:1.1%;top:0;height:10.21%;display:flex;align-items:center;gap:1.5cqw;
+    color:#fff;font-size:4.3cqh;font-weight:600;letter-spacing:-.03em;white-space:nowrap;}
+  .cad-topo img{height:7.4cqh;width:auto;display:block;filter:drop-shadow(0 .3cqh .5cqh rgba(0,0,0,.25));}
+  .cad-cap{position:absolute;right:3%;top:0;height:10.21%;display:flex;align-items:center;color:rgba(255,255,255,.85);
+    font-size:1.7cqh;font-weight:700;letter-spacing:.22em;text-transform:uppercase;}
+  .area{position:absolute;left:4.7%;right:4.7%;top:14.5%;bottom:10.5%;display:flex;flex-direction:column;justify-content:center;}
+  .area--g > *{zoom:1.22;}
+  .sub{color:#446146;font-size:3cqh;font-weight:500;line-height:1.3;letter-spacing:-.015em;}
+  .sub b{font-weight:700;}
+
+  /* ---------- capa e encerramento ---------- */
+  .capa{background:#0d2f17;color:#fff;}
+  .capa .slide__bg{object-position:50% 30%;}
+  .capa::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(9,52,30,.96) 0%,rgba(13,74,48,.9) 34%,rgba(10,111,121,.55) 62%,rgba(10,111,121,.12) 100%);}
+  .capa > *{z-index:2;}
+  .capa > .slide__bg{z-index:0;}
+  .capa::after{z-index:1;}
+  .capa-logo{position:absolute;left:5.2%;top:7.5%;width:20%;height:auto;filter:brightness(0) invert(1);}
+  .capa-selo{position:absolute;right:4.6%;top:6.5%;height:17cqh;width:auto;filter:brightness(0) invert(1);opacity:.95;}
+  .capa-bloco{position:absolute;left:5.2%;top:30%;width:60%;}
+  .capa-kicker{font-size:2.1cqh;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#bfe3a0;}
+  .capa-tit{font-size:12.5cqh;font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:2.2cqh !important;}
+  .capa-tit span{color:#bfe3a0;}
+  .capa-sub{font-size:5.4cqh;font-weight:500;letter-spacing:-.035em;line-height:1.15;margin-top:2.4cqh !important;}
+  .capa-sub b{font-weight:800;}
+  .capa-fio{width:9cqw;height:.7cqh;border-radius:1cqh;background:#94a853;margin-top:4cqh;}
+  .capa-data{font-size:2.5cqh;font-weight:500;margin-top:3cqh !important;color:rgba(255,255,255,.88);}
+
+  /* ---------- abertura de capítulo ---------- */
+  .sec{color:#fff;background:radial-gradient(125% 125% at 82% 8%,#2c7a0e 0%,var(--mb-green) 42%,#123c12 100%);}
+  .sec--azul{background:radial-gradient(125% 125% at 82% 8%,#12a0ad 0%,#0a6f79 44%,#073c45 100%);}
+  .sec::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+    background-image:radial-gradient(#fff 1.3px,transparent 1.3px);background-size:2.2cqw 2.2cqw;}
+  .sec-bola{position:absolute;right:-9cqw;top:-18cqh;width:52cqw;height:52cqw;border-radius:50%;background:rgba(255,255,255,.07);}
+  .sec-anel{position:absolute;right:-13cqw;top:-25cqh;width:60cqw;height:60cqw;border-radius:50%;border:.25cqh solid rgba(255,255,255,.22);}
+  .sec-n{position:absolute;right:7%;top:14%;font-size:46cqh;font-weight:800;letter-spacing:-.06em;line-height:.8;color:rgba(255,255,255,.14);}
+  .sec-bloco{position:absolute;left:6%;top:28%;width:66%;}
+  .sec-kicker{font-size:2cqh;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#cfeeb4;}
+  .sec--azul .sec-kicker{color:#a9eef0;}
+  .sec-tit{font-size:9cqh;font-weight:800;letter-spacing:-.045em;line-height:1.03;margin-top:2.4cqh !important;}
+  .sec-fio{width:8cqw;height:.7cqh;border-radius:1cqh;background:rgba(255,255,255,.75);margin-top:4cqh;}
+  .sec-sub{font-size:3.3cqh;font-weight:500;line-height:1.35;letter-spacing:-.02em;margin-top:3.4cqh !important;color:rgba(255,255,255,.92);max-width:58cqw;}
+
+  /* ---------- pessoa (foto + conquistas) ---------- */
+  .pes{display:grid;grid-template-columns:36% 1fr;gap:4cqw;height:100%;align-items:center;}
+  .pes-foto{position:relative;height:100%;border-radius:2.4cqh;overflow:hidden;box-shadow:0 1cqh 3cqh rgba(20,60,50,.2);}
+  .pes-foto img{width:100%;height:100%;object-fit:cover;display:block;}
+  .pes-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:6cqh 2.4cqh 2.2cqh;color:#fff;
+    background:linear-gradient(180deg,rgba(13,60,30,0) 0%,rgba(13,60,30,.92) 70%);}
+  .pes-foto b{display:block;font-size:5.4cqh;font-weight:800;letter-spacing:-.04em;line-height:1;}
+  .pes-foto span{display:block;font-size:2cqh;font-weight:600;margin-top:.8cqh;letter-spacing:-.01em;opacity:.95;}
+  .pes-tit{color:var(--ms-cor);font-size:4.6cqh;font-weight:700;letter-spacing:var(--ms-track);line-height:1.12;}
+  .lista{display:flex;flex-direction:column;gap:1.8cqh;margin-top:3.4cqh !important;}
+  .lista li{display:flex;align-items:center;gap:2.2cqh;background:#fff;border-radius:1.8cqh;padding:2.2cqh 2.6cqh;
+    box-shadow:0 .6cqh 2cqh rgba(20,60,50,.1);}
+  .bola-ic{flex:0 0 auto;width:7cqh;height:7cqh;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.6cqh;
+    background:radial-gradient(circle at 35% 30%,#4f9a3f 0%,#2b6a2b 70%);}
+  .bola-ic--azul{background:radial-gradient(circle at 35% 30%,#2f8596 0%,#1b5563 70%);}
+  .lista h3{color:var(--verde-txt);font-size:2.9cqh;font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+  .lista p{color:var(--texto);font-size:2.25cqh;font-weight:500;line-height:1.3;margin-top:.5cqh !important;}
+
+  /* ---------- cartões em colunas ---------- */
+  .cards{display:grid;gap:2.4cqw;margin-top:4cqh !important;}
+  .cards--3{grid-template-columns:repeat(3,1fr);} .cards--2{grid-template-columns:repeat(2,1fr);} .cards--5{grid-template-columns:repeat(5,1fr);gap:1.4cqw;}
+  .card{position:relative;background:#fff;border-radius:2cqh;overflow:hidden;box-shadow:0 .8cqh 2.4cqh rgba(20,60,50,.12);
+    padding:3.4cqh 3cqh 3.6cqh;display:flex;flex-direction:column;gap:1.6cqh;}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:1cqh;background:linear-gradient(90deg,var(--verde) 0%,var(--verde2) 100%);}
+  .card--azul::before{background:linear-gradient(90deg,var(--azul) 0%,var(--azul2) 100%);}
+  .card .bola-ic{width:8.4cqh;height:8.4cqh;font-size:4.2cqh;}
+  .card h3{color:var(--verde-txt);font-size:3.3cqh;font-weight:700;letter-spacing:-.025em;line-height:1.14;}
+  .card--azul h3{color:#1b5563;}
+  .card p{color:var(--texto);font-size:2.4cqh;font-weight:500;line-height:1.34;}
+  .card small{display:block;color:#5d7a2a;font-size:1.7cqh;font-weight:700;letter-spacing:.16em;text-transform:uppercase;}
+  .card--mini{align-items:center;text-align:center;padding:3cqh 1.6cqh;}
+  .card--mini h3{font-size:2.7cqh;}
+
+  /* marcação do que o apresentador ainda vai preencher */
+  .pend{border:.3cqh dashed #d9a520;background:#fff9e8;color:#7a5a06;border-radius:1.4cqh;}
+  .pend-tag{display:inline-block;background:#f3c64a;color:#4d3900;font-size:1.5cqh;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    padding:.5cqh 1.2cqh;border-radius:99px;}
+
+  /* ---------- MB Tratos ---------- */
+  .tr{display:grid;grid-template-columns:1fr 40%;gap:4cqw;height:100%;align-items:center;}
+  .tr-foto{height:100%;border-radius:2.4cqh;overflow:hidden;box-shadow:0 1cqh 3cqh rgba(20,60,50,.2);}
+  .tr-foto img{width:100%;height:100%;object-fit:cover;display:block;}
+  .tr-num{display:flex;align-items:center;gap:3cqh;margin-top:4cqh !important;padding:3cqh 3.4cqh;}
+  .tr-num b{font-size:13cqh;font-weight:800;letter-spacing:-.05em;line-height:.9;}
+  .tr-num span{font-size:3cqh;font-weight:700;letter-spacing:-.02em;line-height:1.2;}
+  .tr-proj{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqh;margin-top:2.4cqh !important;}
+  .tr-proj li{padding:2.2cqh 1.8cqh;font-size:2.2cqh;font-weight:600;line-height:1.25;}
+
+  /* ---------- frase em destaque ---------- */
+  .frase{display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 6cqw;}
+  .frase-aspas{font-size:18cqh;font-weight:800;line-height:.6;color:var(--mb-olive);height:8cqh;}
+  .frase p{color:var(--ms-cor);font-size:6.2cqh;font-weight:700;letter-spacing:var(--ms-track);line-height:1.2;}
+  .frase p em{font-style:normal;color:var(--verde);}
+  .frase small{display:block;margin-top:4cqh;color:#446146;font-size:2.6cqh;font-weight:600;}
+
+  /* ---------- organograma ---------- */
+  .org{display:flex;flex-direction:column;align-items:center;height:100%;}
+  .org-cx{border-radius:1.8cqh;color:#fff;text-align:center;padding:2cqh 3cqh;box-shadow:0 .8cqh 2.2cqh rgba(20,60,50,.18);}
+  .org-cx small{display:block;font-size:1.6cqh;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.9;}
+  .org-cx b{display:block;font-size:3.8cqh;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.4cqh;}
+  .org-cx span{display:block;font-size:2cqh;font-weight:500;line-height:1.3;margin-top:.7cqh;opacity:.95;}
+  .org-topo{background:linear-gradient(90deg,#0a6f79 0%,#12a0ad 100%);width:44%;}
+  .org-fio{width:.3cqh;height:3.2cqh;background:#9fb7a4;}
+  .org-trave{width:52.3%;height:.3cqh;background:#9fb7a4;}
+  .org-cols{display:grid;grid-template-columns:1fr 1fr;gap:4.6cqw;width:100%;}
+  .org-col{display:flex;flex-direction:column;align-items:center;}
+  .org-col .org-cx{width:100%;background:linear-gradient(90deg,var(--verde) 0%,var(--verde2) 100%);}
+  .org-sub{width:100%;background:#fff;border-radius:1.8cqh;padding:2cqh 2.4cqh;box-shadow:0 .6cqh 2cqh rgba(20,60,50,.1);border-top:.8cqh solid var(--mb-olive);}
+  .org-sub h3{color:var(--verde-txt);font-size:2.4cqh;font-weight:700;letter-spacing:-.02em;text-align:center;}
+  .org-chips{display:flex;justify-content:center;gap:1cqh;flex-wrap:wrap;margin-top:1.3cqh !important;}
+  .org-chips li{background:#eef5e6;color:#2a5a1c;font-size:2.1cqh;font-weight:700;padding:.8cqh 1.8cqh;border-radius:99px;}
+  .org-chips li.fr{background:#e7f3f5;color:#1b5563;}
+  .org-ia{width:100%;margin-top:auto;border-radius:1.8cqh;padding:1.8cqh 2.6cqh;display:flex;align-items:center;justify-content:center;gap:1.8cqh;color:#fff;
+    background:linear-gradient(90deg,#123c12 0%,#236209 45%,#0a6f79 100%);font-size:2.4cqh;font-weight:500;}
+  .org-ia b{font-weight:800;letter-spacing:.08em;}
+  .org-ia .ic{font-size:3.6cqh;}
+
+  /* ---------- pessoas e áreas ---------- */
+  .pp{display:grid;gap:2.4cqw;margin-top:4cqh !important;}
+  .pp--2{grid-template-columns:repeat(2,1fr);} .pp--3{grid-template-columns:repeat(3,1fr);}
+  .pp .card{gap:2cqh;}
+  .pp-nome{display:flex;align-items:center;gap:1.8cqh;}
+  .pp-ini{flex:0 0 auto;width:8.4cqh;height:8.4cqh;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
+    font-size:3.6cqh;font-weight:800;background:radial-gradient(circle at 35% 30%,#4f9a3f 0%,#2b6a2b 70%);}
+  .card--azul .pp-ini{background:radial-gradient(circle at 35% 30%,#2f8596 0%,#1b5563 70%);}
+  .pp-nome b{color:var(--verde-txt);font-size:4cqh;font-weight:800;letter-spacing:-.035em;line-height:1;}
+  .card--azul .pp-nome b{color:#1b5563;}
+  .tags{display:flex;flex-wrap:wrap;gap:1cqh;}
+  .tags li{background:#eef5e6;color:#2a5a1c;font-size:2.15cqh;font-weight:600;padding:.9cqh 1.7cqh;border-radius:99px;}
+  .card--azul .tags li{background:#e7f3f5;color:#1b5563;}
+  .nota{margin-top:3.4cqh !important;color:#446146;font-size:2.4cqh;font-weight:500;line-height:1.35;text-align:center;}
+
+  /* ---------- número em destaque ---------- */
+  .dest{display:grid;grid-template-columns:38% 1fr;gap:4cqw;height:100%;align-items:center;}
+  .dest-num{height:100%;border-radius:2.4cqh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(120% 120% at 80% 10%,#12a0ad 0%,#0a6f79 46%,#073c45 100%);box-shadow:0 1cqh 3cqh rgba(20,60,50,.2);padding:3cqh;}
+  .dest-num small{font-size:2.2cqh;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.9;}
+  .dest-num b{font-size:30cqh;font-weight:800;letter-spacing:-.06em;line-height:.95;}
+  .dest-num span{font-size:3.6cqh;font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+
+  /* ---------- trabalho híbrido ---------- */
+  .hib{display:flex;align-items:center;justify-content:center;gap:2.6cqw;margin-top:5cqh !important;}
+  .hib-lado{flex:0 0 27%;background:#fff;border-radius:2cqh;padding:3.2cqh 2.4cqh;text-align:center;box-shadow:0 .8cqh 2.4cqh rgba(20,60,50,.12);}
+  .hib-lado .bola-ic{margin:0 auto;width:10cqh;height:10cqh;font-size:5cqh;}
+  .hib-lado h3{color:var(--verde-txt);font-size:3.3cqh;font-weight:700;letter-spacing:-.025em;margin-top:1.8cqh !important;}
+  .hib-seta{color:var(--mb-olive);font-size:8cqh;}
+  .etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:4.4cqh !important;}
+  .etapas li{display:flex;align-items:center;gap:1.6cqh;background:#f2f7f1;border-radius:1.6cqh;padding:2cqh 2.2cqh;color:var(--verde-txt);font-size:2.5cqh;font-weight:600;line-height:1.25;}
+  .etapas b{flex:0 0 auto;width:5.4cqh;height:5.4cqh;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.6cqh;}
+
+  /* ---------- mensagem final ---------- */
+  .anos{display:grid;grid-template-columns:1fr auto 1fr;gap:3cqw;align-items:stretch;margin-top:1cqh;}
+  .ano{border-radius:2.4cqh;padding:4.4cqh 3.6cqh;color:#fff;box-shadow:0 1cqh 3cqh rgba(20,60,50,.2);}
+  .ano--26{background:linear-gradient(140deg,#123c12 0%,#2f6f2f 100%);} .ano--27{background:linear-gradient(140deg,#073c45 0%,#12a0ad 100%);}
+  .ano b{display:block;font-size:11cqh;font-weight:800;letter-spacing:-.05em;line-height:.9;}
+  .ano p{font-size:3.3cqh;font-weight:600;line-height:1.25;letter-spacing:-.02em;margin-top:2cqh !important;}
+  .anos-seta{align-self:center;color:var(--mb-olive);font-size:9cqh;}
+  .pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:3.6cqh !important;}
+  .pilares li{display:flex;align-items:center;gap:1.8cqh;background:#fff;border-radius:1.8cqh;padding:2.2cqh 2.4cqh;box-shadow:0 .6cqh 2cqh rgba(20,60,50,.1);
+    color:var(--verde-txt);font-size:2.7cqh;font-weight:700;letter-spacing:-.02em;line-height:1.2;}
+
+  /* ---------- controles que se escondem sozinhos ---------- */
+  .controls{position:fixed;left:18px;bottom:18px;display:flex;align-items:center;gap:14px;background:rgba(15,25,12,.62);backdrop-filter:blur(6px);
+    padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:50;}
+  .controls.show{opacity:1;pointer-events:auto;}
+  .controls button,.controls a{width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;font-size:15px;transition:background .15s ease;}
+  .controls button:hover:not(:disabled),.controls a:hover{background:rgba(255,255,255,.3);}
+  .controls button:disabled{opacity:.3;cursor:default;}
+  .controls output{color:#fff;font:600 12px var(--ms-fonte);min-width:44px;text-align:center;}
+</style>
+</head>
+<body>
+  <!-- ícones de traço (grade 24 x 24) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></symbol>
+    <symbol id="i-controle" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M19.5 20v-5"/></symbol>
+    <symbol id="i-crescer" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-ferramenta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17.5 13.6a4.6 4.6 0 0 1 4 4.6V20"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.2"/><path d="M11 13 20.5 3.5M17 3.5h3.5V7"/></symbol>
+    <symbol id="i-ciclo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.4L3.5 9"/><path d="M3.5 4.5V9H8M4 13a8 8 0 0 0 14.3 4.4l2.2-2.4"/><path d="M20.5 19.500V15H16"/></symbol>
+    <symbol id="i-ia" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.500h3M3 14.500h3M18 9.500h3M18 14.500h3"/><path d="M9.800 14.500l1.700-5 1.700 5M10.300 13h2.400M15 9.500v5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.500h16v11H11l-4.500 3.500v-3.500H4z"/><path d="M8 9.500h8M8 12.500h5"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 6.500c-2-1.600-4.800-2-8-2v13.500c3.200 0 6 .400 8 2 2-1.600 4.800-2 8-2V4.500c-3.200 0-6 .400-8 2zM12 6.500V20"/></symbol>
+    <symbol id="i-projeto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M7 9h6M7 12.500h10M7 16h4"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500"/><path d="M5.500 10v10h13V10M10 20v-5.500h4V20"/></symbol>
+    <symbol id="i-predio" viewBox="0 0 24 24"><rect x="5" y="3.500" width="14" height="17"/><path d="M9 7.500h2M13 7.500h2M9 11.500h2M13 11.500h2M10.500 20.500V16h3v4.500"/></symbol>
+    <symbol id="i-troca" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.500 2.200"/></symbol>
+    <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M3.500 8 12 3.500 20.500 8v8L12 20.500 3.500 16z"/><path d="M3.500 8 12 12.500 20.500 8M12 12.500v8"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19z"/><path d="M12 10v4.500M12 17.300v.2"/></symbol>
+    <symbol id="i-elo" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/></symbol>
+  </defs></svg>
+
+  <div class="stage">
+    <div class="deck" id="deck">
+
+      <!-- ===================== 1 — Capa ===================== -->
+      <section class="slide capa is-active" aria-label="Capa — CS MultSoft: Conquistas 2026 e estratégia 2027">
+        <img class="slide__bg" src="assets/cs-2027/equipe.jpg?v=1" alt="Equipe MultSoft reunida">
+        <img class="capa-logo an" style="--d:.1s" src="assets/erp-senior/logo-multsoft.webp?v=1" alt="MultSoft">
+        <img class="capa-selo an" style="--d:.2s" src="assets/erp-senior/s3-40anos.webp?v=1" alt="40 anos">
+        <div class="capa-bloco">
+          <p class="capa-kicker an an--esq" style="--d:.2s">Customer Success</p>
+          <h1 class="capa-tit an an--esq" style="--d:.3s">CS <span>MultSoft</span></h1>
+          <p class="capa-sub an an--esq" style="--d:.42s"><b>Conquistas 2026</b><br>e estratégia 2027</p>
+          <div class="capa-fio an an--esq" style="--d:.52s"></div>
+          <p class="capa-data an an--esq" style="--d:.6s">12 de dezembro de 2026</p>
+        </div>
+      </section>
+
+      <!-- ===================== 2 — Capítulo 1 ===================== -->
+      <section class="slide sec" aria-label="Capítulo 1 — Reconhecimento e conquistas de 2026">
+        <div class="sec-bola"></div><div class="sec-anel"></div><div class="sec-n an an--dir" style="--d:.1s">1</div>
+        <div class="sec-bloco">
+          <p class="sec-kicker an an--esq" style="--d:.15s">Conquistas 2026</p>
+          <h2 class="sec-tit an an--esq" style="--d:.25s">Reconhecimento<br>e conquistas</h2>
+          <div class="sec-fio an an--esq" style="--d:.35s"></div>
+          <p class="sec-sub an an--esq" style="--d:.45s">Um ano de evolução na gestão operacional e de sucesso do MB Tratos.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 3 — Laís ===================== -->
+      <section class="slide" aria-label="Laís — gestão operacional do CSI">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Gestão operacional do CSI</span></h2>
+        <p class="cad-cap">Conquistas 2026</p>
+        <div class="area"><div class="pes">
+          <figure class="pes-foto an an--esq" style="--d:.12s;margin:0"><img src="assets/cs-2027/lais.jpg?v=1" alt="Laís"><figcaption><b>Laís</b><span>Implantação · CSI</span></figcaption></figure>
+          <div>
+            <h3 class="pes-tit an" style="--d:.2s">Mais organização,<br>mais capacidade de implantar.</h3>
+            <ul class="lista">
+              <li class="an an--dir" style="--d:.3s"><span class="bola-ic"><svg class="ic"><use href="#i-agenda"/></svg></span><div><h3>Operação organizada</h3><p>Agendamentos, implantações, logística e viagens.</p></div></li>
+              <li class="an an--dir" style="--d:.4s"><span class="bola-ic"><svg class="ic"><use href="#i-caixa"/></svg></span><div><h3>Controles mais maduros</h3><p>Bonificações, estoques, equipamentos e ativos do MB Tratos.</p></div></li>
+              <li class="an an--dir" style="--d:.5s"><span class="bola-ic"><svg class="ic"><use href="#i-crescer"/></svg></span><div><h3>Capacidade ampliada</h3><p>Mais implantações com a mesma equipe.</p></div></li>
+            </ul>
+          </div>
+        </div></div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 4 — Evelyn ===================== -->
+      <section class="slide" aria-label="Evelyn — gestão operacional do atendimento">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Gestão operacional do atendimento</span></h2>
+        <p class="cad-cap">Conquistas 2026</p>
+        <div class="area"><div class="pes">
+          <figure class="pes-foto an an--esq" style="--d:.12s;margin:0"><img src="assets/cs-2027/evelyn.jpg?v=1" alt="Evelyn"><figcaption><b>Evelyn</b><span>Atendimento · N1/N2</span></figcaption></figure>
+          <div>
+            <h3 class="pes-tit an" style="--d:.2s">Qualidade no atendimento,<br>todos os dias.</h3>
+            <ul class="lista">
+              <li class="an an--dir" style="--d:.3s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-controle"/></svg></span><div><h3>Ferramentas e indicadores</h3><p>Controles do N1/N2 acompanhados e aprimorados.</p></div></li>
+              <li class="an an--dir" style="--d:.4s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-raio"/></svg></span><div><h3>Resposta imediata</h3><p>Ação diária nos atendimentos com baixa satisfação, mesmo sem avaliação formal.</p></div></li>
+              <li class="an an--dir" style="--d:.5s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-escudo"/></svg></span><div><h3>Prevenção de churn</h3><p>Trabalho integrado com a Natália.</p></div></li>
+            </ul>
+          </div>
+        </div></div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 5 — MB Tratos: implantações ===================== -->
+      <section class="slide" aria-label="Sucesso do MB Tratos — implantações de 2026">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Sucesso do MB Tratos</span></h2>
+        <p class="cad-cap">Conquistas 2026</p>
+        <div class="area"><div class="tr">
+          <div>
+            <h3 class="pes-tit an" style="--d:.14s">Um ano de implantações<br>e projetos relevantes.</h3>
+            <div class="tr-num pend an" style="--d:.26s"><b>00</b><span>implantações<br>em 2026<br><i class="pend-tag" style="font-style:normal">número a confirmar</i></span></div>
+            <ul class="tr-proj">
+              <li class="pend an" style="--d:.36s">Projeto relevante 1</li>
+              <li class="pend an" style="--d:.42s">Projeto relevante 2</li>
+              <li class="pend an" style="--d:.48s">Projeto relevante 3</li>
+            </ul>
+          </div>
+          <figure class="tr-foto an an--dir" style="--d:.2s;margin:0"><img src="assets/cs-2027/mbtratos.jpg?v=1" alt="Fábrica de ração com silo e vagão forrageiro"></figure>
+        </div></div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 6 — MB Tratos: avanços ===================== -->
+      <section class="slide" aria-label="MB Tratos — três avanços tecnológicos de 2026">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>MB Tratos: avanços entregues em 2026</span></h2>
+        <p class="cad-cap">Conquistas 2026</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Três grandes avanços tecnológicos e uma equipe pronta para <b>projetos mais complexos</b>.</p>
+          <ul class="cards cards--3">
+            <li class="card pend an" style="--d:.24s"><small>Avanço 1</small><h3>A confirmar</h3><p>Descrever em uma linha o que foi entregue.</p></li>
+            <li class="card pend an" style="--d:.32s"><small>Avanço 2</small><h3>A confirmar</h3><p>Descrever em uma linha o que foi entregue.</p></li>
+            <li class="card pend an" style="--d:.40s"><small>Avanço 3</small><h3>A confirmar</h3><p>Descrever em uma linha o que foi entregue.</p></li>
+          </ul>
+          <ul class="pilares">
+            <li class="an" style="--d:.52s"><span class="bola-ic"><svg class="ic"><use href="#i-crescer"/></svg></span>Evolução técnica</li>
+            <li class="an" style="--d:.58s"><span class="bola-ic"><svg class="ic"><use href="#i-pessoas"/></svg></span>Comprometimento da equipe</li>
+            <li class="an" style="--d:.64s"><span class="bola-ic"><svg class="ic"><use href="#i-alvo"/></svg></span>Projetos mais complexos</li>
+          </ul>
+        </div>
+        <img class="ms-logo an" style="--d:.8s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 7 — Capítulo 2 ===================== -->
+      <section class="slide sec sec--azul" aria-label="Capítulo 2 — Desenvolvimento de lideranças internas">
+        <div class="sec-bola"></div><div class="sec-anel"></div><div class="sec-n an an--dir" style="--d:.1s">2</div>
+        <div class="sec-bloco">
+          <p class="sec-kicker an an--esq" style="--d:.15s">Estratégia 2027</p>
+          <h2 class="sec-tit an an--esq" style="--d:.25s">Desenvolvimento de<br>lideranças internas</h2>
+          <div class="sec-fio an an--esq" style="--d:.35s"></div>
+          <p class="sec-sub an an--esq" style="--d:.45s">Reconhecer, formalizar e potencializar as lideranças que já existem naturalmente na equipe.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 8 — Lideranças: como ===================== -->
+      <section class="slide" aria-label="Como vamos desenvolver as lideranças">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Como vamos desenvolver lideranças</span></h2>
+        <p class="cad-cap">Estratégia 2027</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Novas oportunidades de desenvolvimento para quem já é referência no dia a dia.</p>
+          <ul class="cards cards--3">
+            <li class="card an" style="--d:.24s"><span class="bola-ic"><svg class="ic"><use href="#i-pessoas"/></svg></span><h3>Responsabilidade e autonomia</h3><p>Distribuir responsabilidades e incentivar o compartilhamento de conhecimento.</p></li>
+            <li class="card card--azul an" style="--d:.32s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-alvo"/></svg></span><h3>Visão estratégica</h3><p>Contribuição para os resultados coletivos.</p></li>
+            <li class="card an" style="--d:.40s"><span class="bola-ic"><svg class="ic"><use href="#i-ciclo"/></svg></span><h3>Ciclos de 4 meses</h3><p>Lideranças técnicas com revezamento, independentemente da performance, para desenvolver outros profissionais.</p></li>
+          </ul>
+        </div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 9 — Frase ===================== -->
+      <section class="slide" aria-label="Não estamos criando uma hierarquia">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro.webp?v=1" alt="" aria-hidden="true">
+        <div class="area" style="top:8%"><div class="frase">
+          <div class="frase-aspas an" style="--d:.1s">“</div>
+          <p class="an" style="--d:.2s">Não estamos criando uma hierarquia.<br><em>Estamos desenvolvendo pessoas para contribuir com o sucesso dos demais.</em></p>
+          <small class="an" style="--d:.4s">Lideranças internas · Estratégia 2027</small>
+        </div></div>
+        <img class="ms-logo an" style="--d:.6s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 10 — Capítulo 3 ===================== -->
+      <section class="slide sec" aria-label="Capítulo 3 — Nova estrutura do CS">
+        <div class="sec-bola"></div><div class="sec-anel"></div><div class="sec-n an an--dir" style="--d:.1s">3</div>
+        <div class="sec-bloco">
+          <p class="sec-kicker an an--esq" style="--d:.15s">Estratégia 2027 · Estrutura organizacional</p>
+          <h2 class="sec-tit an an--esq" style="--d:.25s">Nova estrutura<br>do CS</h2>
+          <div class="sec-fio an an--esq" style="--d:.35s"></div>
+          <p class="sec-sub an an--esq" style="--d:.45s">Gestão distribuída, integrando atendimento, implantação e processos transversais.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 11 — Organograma ===================== -->
+      <section class="slide" aria-label="Organograma do CS">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Modelo de gestão distribuída</span></h2>
+        <p class="cad-cap">Estrutura do CS</p>
+        <div class="area" style="top:13.5%;bottom:9%"><div class="org">
+          <div class="org-cx org-topo an" style="--d:.12s"><small>Referência geral do CS</small><b>Guilherme</b><span>Lideranças, clientes estratégicos, pré-vendas e resultados coletivos</span></div>
+          <div class="org-fio an" style="--d:.2s"></div><div class="org-trave an" style="--d:.22s"></div>
+          <div class="org-cols">
+            <div class="org-col">
+              <div class="org-fio an" style="--d:.24s"></div>
+              <div class="org-cx an" style="--d:.28s"><small>Atendimento N1/N2</small><b>Evelyn</b><span>Ferramentas, indicadores, qualidade e escalas</span></div>
+              <div class="org-fio an" style="--d:.36s"></div>
+              <div class="org-sub an" style="--d:.4s"><h3>Referências técnicas N2</h3><ul class="org-chips"><li>Raissa</li><li>Wiviane</li></ul></div>
+            </div>
+            <div class="org-col">
+              <div class="org-fio an" style="--d:.24s"></div>
+              <div class="org-cx an" style="--d:.32s"><small>Implantação CSI</small><b>Laís</b><span>Agendas, logística, equipamentos e resultados</span></div>
+              <div class="org-fio an" style="--d:.4s"></div>
+              <div class="org-sub an" style="--d:.44s"><h3>Coordenações técnicas CSI</h3><ul class="org-chips"><li class="fr">Reprodução e FIV</li><li>Juliana</li><li>Sérgio</li></ul></div>
+            </div>
+          </div>
+          <div class="org-ia an" style="--d:.56s"><svg class="ic"><use href="#i-ia"/></svg><span><b>EFICIÊNCIA OPERACIONAL VIA IA</b> · pilar transversal de toda a estrutura</span></div>
+        </div></div>
+        <img class="ms-logo an" style="--d:.8s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 12 — Referências técnicas N2 ===================== -->
+      <section class="slide" aria-label="Referências técnicas N2">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Referências técnicas N2</span></h2>
+        <p class="cad-cap">Atendimento · Evelyn</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Quem responde pelas frentes técnicas do atendimento.</p>
+          <ul class="pp pp--2">
+            <li class="card an" style="--d:.24s"><div class="pp-nome"><span class="pp-ini">R</span><b>Raissa</b></div>
+              <ul class="tags"><li>Reprodução</li><li>FIV</li><li>Comunicação</li><li>ABCZ</li><li>Melhoramento Genético</li></ul></li>
+            <li class="card card--azul an" style="--d:.34s"><div class="pp-nome"><span class="pp-ini">W</span><b>Wiviane</b></div>
+              <ul class="tags"><li>Produção Intensiva</li><li>Financeiro</li><li>LCDPR</li><li>SISBOV</li><li>Custos</li></ul></li>
+          </ul>
+          <p class="nota an" style="--d:.5s">Todos continuam em suas atividades técnicas e passam a contribuir, de forma mais intencional, com o desenvolvimento dos demais.</p>
+        </div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 13 — Coordenações técnicas CSI ===================== -->
+      <section class="slide" aria-label="Coordenações técnicas CSI">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Coordenações técnicas CSI</span></h2>
+        <p class="cad-cap">Implantação · Laís</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Três frentes técnicas na implantação.</p>
+          <ul class="pp pp--3">
+            <li class="card card--azul an" style="--d:.24s"><div class="pp-nome"><span class="pp-ini"><svg class="ic"><use href="#i-elo"/></svg></span><b>Frente 1</b></div>
+              <ul class="tags"><li>Reprodução</li><li>FIV</li></ul></li>
+            <li class="card an" style="--d:.32s"><div class="pp-nome"><span class="pp-ini">J</span><b>Juliana</b></div>
+              <ul class="tags"><li>Comunicação</li><li>ABCZ</li><li>Melhoramento Genético</li><li>Financeiro</li><li>LCDPR</li></ul></li>
+            <li class="card an" style="--d:.40s"><div class="pp-nome"><span class="pp-ini">S</span><b>Sérgio</b></div>
+              <ul class="tags"><li>Produção Intensiva</li><li>MB Tratos</li><li>Engorda a Pasto</li><li>SISBOV</li><li>Custos</li></ul></li>
+          </ul>
+        </div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 14 — Frentes transversais ===================== -->
+      <section class="slide" aria-label="Frentes transversais">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Frentes transversais</span></h2>
+        <p class="cad-cap">Estrutura do CS</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Processos que atravessam atendimento e implantação.</p>
+          <ul class="cards cards--3">
+            <li class="card an" style="--d:.24s"><span class="bola-ic"><svg class="ic"><use href="#i-escudo"/></svg></span><small>Natália</small><h3>Satisfação e retenção</h3><p>Prevenção de churn.</p></li>
+            <li class="card card--azul an" style="--d:.32s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-livro"/></svg></span><small>Raissa</small><h3>Capacitação contínua</h3><p>Gestão integrada dos treinamentos.</p></li>
+            <li class="card an" style="--d:.40s"><span class="bola-ic"><svg class="ic"><use href="#i-projeto"/></svg></span><small>Nova frente</small><h3>Gestão de projetos</h3><p>Acompanhamento dos projetos mais complexos.</p></li>
+          </ul>
+          <div class="org-ia an" style="--d:.54s;margin-top:3.6cqh"><svg class="ic"><use href="#i-ia"/></svg><span><b>EFICIÊNCIA OPERACIONAL VIA IA</b> · automação, conhecimento, indicadores e geração de valor</span></div>
+        </div>
+        <img class="ms-logo an" style="--d:.8s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 15 — Capítulo 4 ===================== -->
+      <section class="slide sec sec--azul" aria-label="Capítulo 4 — Inteligência Artificial e eficiência operacional">
+        <div class="sec-bola"></div><div class="sec-anel"></div><div class="sec-n an an--dir" style="--d:.1s">4</div>
+        <div class="sec-bloco">
+          <p class="sec-kicker an an--esq" style="--d:.15s">Estratégia 2027 · Prioridades de atuação</p>
+          <h2 class="sec-tit an an--esq" style="--d:.25s">Inteligência Artificial<br>e eficiência operacional</h2>
+          <div class="sec-fio an an--esq" style="--d:.35s"></div>
+          <p class="sec-sub an an--esq" style="--d:.45s">Menos tarefas repetitivas, mais tempo para o que gera valor ao cliente.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 16 — IA: três frentes ===================== -->
+      <section class="slide" aria-label="Onde a IA vai atuar">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Onde a IA vai atuar</span></h2>
+        <p class="cad-cap">Prioridades 2027</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Três frentes de automação para 2027.</p>
+          <ul class="cards cards--3">
+            <li class="card card--azul an" style="--d:.24s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-chat"/></svg></span><h3>Atendimento</h3><p>Automação, gestão do conhecimento e monitoramento de qualidade.</p></li>
+            <li class="card an" style="--d:.32s"><span class="bola-ic"><svg class="ic"><use href="#i-controle"/></svg></span><h3>Gestão</h3><p>Controles, indicadores, projetos e efetividade das implantações.</p></li>
+            <li class="card card--azul an" style="--d:.40s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-olho"/></svg></span><h3>Prevenção</h3><p>Identificar insatisfações antes que virem problema.</p></li>
+          </ul>
+        </div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 17 — Satisfação e churn ===================== -->
+      <section class="slide" aria-label="Satisfação e prevenção de churn">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Satisfação e prevenção de churn</span></h2>
+        <p class="cad-cap">Prioridades 2027</p>
+        <div class="area"><div class="dest">
+          <div class="dest-num an an--esq" style="--d:.14s"><small>Atenção especial aos primeiros</small><b>12</b><span>meses do cliente</span></div>
+          <div>
+            <h3 class="pes-tit an" style="--d:.2s">Atuar antes<br>do cancelamento.</h3>
+            <ul class="lista">
+              <li class="an an--dir" style="--d:.3s"><span class="bola-ic"><svg class="ic"><use href="#i-escudo"/></svg></span><div><h3>Gestão preventiva com a Natália</h3><p>Integrada com Evelyn, Guilherme e toda a equipe.</p></div></li>
+              <li class="an an--dir" style="--d:.4s"><span class="bola-ic"><svg class="ic"><use href="#i-alvo"/></svg></span><div><h3>Reconhecimento pela retenção</h3><p>Novas formas de reconhecer resultados coletivos.</p></div></li>
+            </ul>
+          </div>
+        </div></div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 18 — Gestão de projetos ===================== -->
+      <section class="slide" aria-label="Gestão de projetos">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Gestão de projetos</span></h2>
+        <p class="cad-cap">Prioridades 2027</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Parte da capacidade da equipe dedicada aos <b>projetos mais complexos</b>.</p>
+          <ul class="cards cards--5">
+            <li class="card card--mini an" style="--d:.24s"><span class="bola-ic"><svg class="ic"><use href="#i-projeto"/></svg></span><h3>Planejamento</h3></li>
+            <li class="card card--mini card--azul an" style="--d:.30s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-relogio"/></svg></span><h3>Prazos</h3></li>
+            <li class="card card--mini an" style="--d:.36s"><span class="bola-ic"><svg class="ic"><use href="#i-caixa"/></svg></span><h3>Entregas</h3></li>
+            <li class="card card--mini card--azul an" style="--d:.42s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-alerta"/></svg></span><h3>Riscos</h3></li>
+            <li class="card card--mini an" style="--d:.48s"><span class="bola-ic"><svg class="ic"><use href="#i-elo"/></svg></span><h3>Integração entre os envolvidos</h3></li>
+          </ul>
+        </div>
+        <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 19 — Trabalho híbrido ===================== -->
+      <section class="slide" aria-label="Experiência de trabalho híbrido">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Experiência de trabalho híbrido</span></h2>
+        <p class="cad-cap">Prioridades 2027</p>
+        <div class="area area--g">
+          <p class="sub an" style="--d:.12s">Uma experiência com <b>rodízio no N1/N2</b>.</p>
+          <div class="hib">
+            <div class="hib-lado an an--esq" style="--d:.22s"><span class="bola-ic"><svg class="ic"><use href="#i-predio"/></svg></span><h3>Escritório</h3></div>
+            <svg class="ic hib-seta an" style="--d:.3s"><use href="#i-troca"/></svg>
+            <div class="hib-lado an an--dir" style="--d:.22s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-casa"/></svg></span><h3>Casa</h3></div>
+          </div>
+          <ul class="etapas">
+            <li class="an" style="--d:.42s"><b>1</b>Iniciar o rodízio</li>
+            <li class="an" style="--d:.5s"><b>2</b>Avaliar produtividade, qualidade e organização</li>
+            <li class="an" style="--d:.58s"><b>3</b>Ampliar aos poucos, conforme os resultados</li>
+          </ul>
+        </div>
+        <img class="ms-logo an" style="--d:.8s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 20 — Mensagem de encerramento ===================== -->
+      <section class="slide" aria-label="Mensagem de encerramento">
+        <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
+        <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Para levar de hoje</span></h2>
+        <p class="cad-cap">Encerramento</p>
+        <div class="area area--g">
+          <div class="anos">
+            <div class="ano ano--26 an an--esq" style="--d:.14s"><b>2026</b><p>Um ano de grandes conquistas.</p></div>
+            <svg class="ic anos-seta an" style="--d:.26s"><use href="#i-seta"/></svg>
+            <div class="ano ano--27 an an--dir" style="--d:.2s"><b>2027</b><p>Crescer como empresa e como profissionais.</p></div>
+          </div>
+          <ul class="pilares">
+            <li class="an" style="--d:.4s"><span class="bola-ic"><svg class="ic"><use href="#i-pessoas"/></svg></span>Desenvolver nossas lideranças</li>
+            <li class="an" style="--d:.48s"><span class="bola-ic bola-ic--azul"><svg class="ic"><use href="#i-livro"/></svg></span>Compartilhar conhecimento</li>
+            <li class="an" style="--d:.56s"><span class="bola-ic"><svg class="ic"><use href="#i-ia"/></svg></span>Explorar o potencial da IA</li>
+          </ul>
+        </div>
+        <img class="ms-logo an" style="--d:.8s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
+      </section>
+
+      <!-- ===================== 21 — Obrigado ===================== -->
+      <section class="slide capa" aria-label="Obrigado">
+        <img class="slide__bg" src="assets/cs-2027/equipe-terraco.jpg?v=1" alt="Equipe MultSoft em confraternização" style="object-position:50% 40%">
+        <img class="capa-logo an" style="--d:.1s" src="assets/erp-senior/logo-multsoft.webp?v=1" alt="MultSoft">
+        <img class="capa-selo an" style="--d:.2s" src="assets/erp-senior/s3-40anos.webp?v=1" alt="40 anos">
+        <div class="capa-bloco">
+          <p class="capa-kicker an an--esq" style="--d:.2s">CS MultSoft · 2027</p>
+          <h2 class="capa-tit an an--esq" style="--d:.3s">Obrigado.</h2>
+          <p class="capa-sub an an--esq" style="--d:.42s">Mais valor para os<br>nossos clientes, <b>juntos.</b></p>
+          <div class="capa-fio an an--esq" style="--d:.52s"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="controls" id="controls">
+    <a id="inicio" href="../index.html" target="_blank" rel="noopener" aria-label="Início — abrir apresentações (nova aba)" title="Início — apresentações">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+    </a>
+    <button id="prev" type="button" aria-label="Slide anterior">‹</button>
+    <output id="conta">1 / 1</output>
+    <button id="next" type="button" aria-label="Próximo slide">›</button>
+    <button id="fs" type="button" aria-label="Tela cheia" title="Tela cheia">
+      <svg id="fs-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    /* Apresentação linear: avança com clique no slide, seta direita, espaço ou PageDown; volta com seta esquerda ou PageUp. */
+    const STORE = 'multsoft_cs_2027_slide';
+    const deck = document.getElementById('deck');
+    const slides = [...document.querySelectorAll('.slide')];
+    const TOTAL = slides.length;
+    slides.forEach((s, i) => { s.dataset.slide = i + 1; s.dataset.screenLabel = String(i + 1).padStart(2, '0'); });
+    let current = 1;
+    const DESLOC = 6;                     // % que o slide desliza na troca
+    function clamp(n){ return Math.max(1, Math.min(TOTAL, n)); }
+
+    function goToSlide(n){
+      n = clamp(n);
+      const de = current, mudou = (n !== de), frente = (n > de);
+      const saindo = slides[de - 1], entra = slides[n - 1];
+      if(mudou){
+        saindo.classList.add('is-saindo');
+        saindo.style.setProperty('--x', (frente ? -DESLOC : DESLOC) + '%');
+        clearTimeout(saindo._limpa);
+        saindo._limpa = setTimeout(() => { saindo.classList.remove('is-saindo'); saindo.style.removeProperty('--x'); }, 560);
+        entra.style.setProperty('--x', (frente ? DESLOC : -DESLOC) + '%');
+      }
+      slides.forEach((el, i) => el.classList.toggle('is-active', i === n - 1));
+      if(mudou){ void entra.offsetWidth; entra.style.setProperty('--x', '0%'); }
+      current = n;
+      try{ localStorage.setItem(STORE, String(n)); }catch(e){}
+      document.getElementById('prev').disabled = (n === 1);
+      document.getElementById('next').disabled = (n === TOTAL);
+      document.getElementById('conta').textContent = n + ' / ' + TOTAL;
+    }
+    window.goToSlide = goToSlide;
+    const avancar = () => goToSlide(current + 1), voltar = () => goToSlide(current - 1);
+
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); avancar(); }
+      else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ voltar(); }
+      else if(e.key === 'Home'){ goToSlide(1); }
+      else if(e.key === 'End'){ goToSlide(TOTAL); }
+      else if(e.key === 'f' || e.key === 'F'){ toggleFs(); }
+    });
+    deck.addEventListener('click', avancar);
+    document.getElementById('prev').addEventListener('click', voltar);
+    document.getElementById('next').addEventListener('click', avancar);
+
+    /* ---- Tela cheia ---- */
+    const fsBtn = document.getElementById('fs');
+    function isFs(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+    function toggleFs(){
+      if(isFs()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    }
+    fsBtn.addEventListener('click', toggleFs);
+
+    /* ---- Controles que se escondem sozinhos ---- */
+    const controls = document.getElementById('controls');
+    let hideT; const HOT_MARGIN = 110;
+    function show(){ controls.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => controls.classList.remove('show'), 1100); }
+    function nearControls(x, y){
+      const r = controls.getBoundingClientRect();
+      return x >= r.left - HOT_MARGIN && x <= r.right + HOT_MARGIN && y >= r.top - HOT_MARGIN && y <= r.bottom + HOT_MARGIN;
+    }
+    window.addEventListener('mousemove', (e) => { if(nearControls(e.clientX, e.clientY)) show(); });
+    controls.addEventListener('mouseenter', () => { controls.classList.add('show'); clearTimeout(hideT); });
+    controls.addEventListener('mouseleave', show);
+
+    /* ---- Slide inicial: #n no endereço ou o último visto ---- */
+    let start = 1;
+    const h = parseInt(location.hash.slice(1), 10);
+    if(h) start = clamp(h);
+    else { try{ const saved = parseInt(localStorage.getItem(STORE), 10); if(saved) start = clamp(saved); }catch(e){} }
+    goToSlide(start);
+    show();
+  </script>
+</body>
+</html>
