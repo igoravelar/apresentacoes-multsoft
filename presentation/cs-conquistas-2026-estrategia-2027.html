@@ -144,6 +144,24 @@
   .tr-proj{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqh;margin-top:2.4cqh !important;}
   .tr-proj li{padding:2.2cqh 1.8cqh;font-size:2.2cqh;font-weight:600;line-height:1.25;}
 
+  .tr--vid{grid-template-columns:27% 1fr;gap:3cqw;}
+  .tr--vid .pes-tit{font-size:4.2cqh;}
+  .tr-num--ok{display:block;border-radius:2cqh;color:#fff;margin-top:3cqh !important;padding:2.6cqh 3cqh 3cqh;
+    background:linear-gradient(140deg,#123c12 0%,#2f6f2f 100%);box-shadow:0 1cqh 3cqh rgba(20,60,50,.2);}
+  .tr-num--ok small{display:block;font-size:2.2cqh;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#cfeeb4;}
+  .tr-num--ok b{display:block;font-size:17cqh;line-height:.95;margin-top:.4cqh;}
+  .tr-num--ok span{display:block;font-size:2.8cqh;margin-top:.8cqh;}
+  .tr-rot{margin-top:2.8cqh !important;color:#5d7a2a;font-size:1.8cqh;font-weight:700;letter-spacing:.2em;text-transform:uppercase;}
+  .tr-dest{display:flex;flex-direction:column;gap:1.4cqh;margin-top:1.4cqh !important;}
+  .tr-dest li{background:#fff;border-radius:1.6cqh;padding:1.7cqh 2.2cqh;box-shadow:0 .6cqh 2cqh rgba(20,60,50,.1);border-left:.8cqh solid var(--mb-olive);}
+  .tr-dest b{display:block;color:var(--verde-txt);font-size:2.6cqh;font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+  .tr-dest span{display:block;color:var(--texto);font-size:2.2cqh;font-weight:500;margin-top:.3cqh;}
+  .tv-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;align-items:center;}
+  .tv{position:relative;margin:0;aspect-ratio:9/16;border-radius:2cqh;overflow:hidden;background:#0d2f17;box-shadow:0 1cqh 3cqh rgba(20,60,50,.22);}
+  .tv video{width:100%;height:100%;object-fit:cover;display:block;}
+  .tv figcaption{position:absolute;left:0;right:0;bottom:0;padding:5cqh 1.6cqh 1.6cqh;color:#fff;font-size:2cqh;font-weight:700;letter-spacing:-.01em;line-height:1.15;
+    background:linear-gradient(180deg,rgba(13,60,30,0) 0%,rgba(13,60,30,.9) 75%);}
+
   /* ---------- frase em destaque ---------- */
   .frase{display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 6cqw;}
   .frase-aspas{font-size:18cqh;font-weight:800;line-height:.6;color:var(--mb-olive);height:8cqh;}
@@ -326,17 +344,22 @@
         <img class="slide__bg" src="assets/erp-senior/fundo-claro-topo.webp?v=1" alt="" aria-hidden="true">
         <h2 class="cad-topo an" style="--d:.04s"><img src="assets/erp-senior/icone-mb.webp?v=1" alt="" aria-hidden="true"><span>Sucesso do MB Tratos</span></h2>
         <p class="cad-cap">Conquistas 2026</p>
-        <div class="area"><div class="tr">
+        <div class="area"><div class="tr tr--vid">
           <div>
-            <h3 class="pes-tit an" style="--d:.14s">Um ano de implantações<br>e projetos relevantes.</h3>
-            <div class="tr-num pend an" style="--d:.26s"><b>00</b><span>implantações<br>em 2026<br><i class="pend-tag" style="font-style:normal">número a confirmar</i></span></div>
-            <ul class="tr-proj">
-              <li class="pend an" style="--d:.36s">Projeto relevante 1</li>
-              <li class="pend an" style="--d:.42s">Projeto relevante 2</li>
-              <li class="pend an" style="--d:.48s">Projeto relevante 3</li>
+            <h3 class="pes-tit an" style="--d:.14s">Um ano de implantações e projetos relevantes.</h3>
+            <div class="tr-num tr-num--ok an" style="--d:.26s"><small>Mais de</small><b>50</b><span>implantações em 2026</span></div>
+            <p class="tr-rot an" style="--d:.34s">Destaques</p>
+            <ul class="tr-dest">
+              <li class="an" style="--d:.4s"><b>Scheffer</b><span>Fazenda Rafaela</span></li>
+              <li class="an" style="--d:.46s"><b>Agropastoril Jotabasso</b><span>Fazenda Verde</span></li>
             </ul>
           </div>
-          <figure class="tr-foto an an--dir" style="--d:.2s;margin:0"><img src="assets/cs-2027/mbtratos.jpg?v=1" alt="Fábrica de ração com silo e vagão forrageiro"></figure>
+          <div class="tv-grade">
+            <figure class="tv an" style="--d:0.20s"><video src="assets/cs-2027/tratos-1.mp4?v=1" poster="assets/cs-2027/tratos-1.jpg?v=1" muted loop playsinline preload="metadata" aria-label="MB Tratos em operação: Trato no confinamento"></video><figcaption>Trato no confinamento</figcaption></figure>
+            <figure class="tv an" style="--d:0.28s"><video src="assets/cs-2027/tratos-2.mp4?v=1" poster="assets/cs-2027/tratos-2.jpg?v=1" muted loop playsinline preload="metadata" aria-label="MB Tratos em operação: Fornecimento de tratos"></video><figcaption>Fornecimento de tratos</figcaption></figure>
+            <figure class="tv an" style="--d:0.36s"><video src="assets/cs-2027/tratos-3.mp4?v=1" poster="assets/cs-2027/tratos-3.jpg?v=1" muted loop playsinline preload="metadata" aria-label="MB Tratos em operação: Pá carregadeira"></video><figcaption>Pá carregadeira</figcaption></figure>
+            <figure class="tv an" style="--d:0.44s"><video src="assets/cs-2027/tratos-4.mp4?v=1" poster="assets/cs-2027/tratos-4.jpg?v=1" muted loop playsinline preload="metadata" aria-label="MB Tratos em operação: Fábrica de ração"></video><figcaption>Fábrica de ração</figcaption></figure>
+          </div>
         </div></div>
         <img class="ms-logo an" style="--d:.7s" src="assets/erp-senior/logo-mb-multsoft-h.webp?v=1" alt="MB | MultSoft">
       </section>
@@ -652,6 +675,8 @@
       slides.forEach((el, i) => el.classList.toggle('is-active', i === n - 1));
       if(mudou){ void entra.offsetWidth; entra.style.setProperty('--x', '0%'); }
       current = n;
+      /* vídeos tocam só no slide visível */
+      slides.forEach((el, i) => el.querySelectorAll('video').forEach(v => { if(i === n - 1){ const p = v.play(); if(p && p.catch) p.catch(() => {}); } else { v.pause(); } }));
       try{ localStorage.setItem(STORE, String(n)); }catch(e){}
       document.getElementById('prev').disabled = (n === 1);
       document.getElementById('next').disabled = (n === TOTAL);
