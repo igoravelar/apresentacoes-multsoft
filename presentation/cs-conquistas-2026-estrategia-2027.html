@@ -55,9 +55,18 @@
 
   /* ---------- capa e encerramento ---------- */
   .capa{background:#0d2f17;color:#fff;}
-  .capa .slide__bg{object-position:50% 30%;}
+  .capa .slide__bg{object-position:50% 0%;}
   .capa::after{content:"";position:absolute;inset:0;
     background:linear-gradient(100deg,rgba(9,52,30,.96) 0%,rgba(13,74,48,.9) 34%,rgba(10,111,121,.55) 62%,rgba(10,111,121,.12) 100%);}
+  .capa--fim::after{background:linear-gradient(0deg,rgba(7,44,26,.98) 0%,rgba(9,56,36,.94) 20%,rgba(10,90,80,.5) 34%,rgba(10,111,121,0) 46%);}
+  .capa--obg::after{background:linear-gradient(0deg,rgba(7,44,26,.98) 0%,rgba(9,56,36,.92) 16%,rgba(10,90,80,.4) 27%,rgba(10,111,121,0) 36%);}
+  .capa--fim .capa-bloco{top:auto;bottom:6.5%;width:74%;}
+  .capa--fim .capa-logo{position:static;width:17cqw;display:block;margin-bottom:2.6cqh;}
+  .capa--fim .capa-tit{font-size:10cqh;margin-top:1.4cqh !important;}
+  .capa--fim .capa-sub{font-size:4.2cqh;margin-top:1.6cqh !important;}
+  .capa--fim .capa-fio{display:none;}
+  .capa--fim .capa-data{font-size:2.3cqh;margin-top:1.6cqh !important;}
+  .capa--fim .capa-selo{top:auto;bottom:7.5%;right:4.6%;height:17cqh;}
   .capa > *{z-index:2;}
   .capa > .slide__bg{z-index:0;}
   .capa::after{z-index:1;}
@@ -209,7 +218,7 @@
     color:var(--verde-txt);font-size:2.7cqh;font-weight:700;letter-spacing:-.02em;line-height:1.2;}
 
   /* ---------- controles que se escondem sozinhos ---------- */
-  .controls{position:fixed;left:18px;bottom:18px;display:flex;align-items:center;gap:14px;background:rgba(15,25,12,.62);backdrop-filter:blur(6px);
+  .controls{position:fixed;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;background:rgba(15,25,12,.62);backdrop-filter:blur(6px);
     padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:50;}
   .controls.show{opacity:1;pointer-events:auto;}
   .controls button,.controls a{width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;text-decoration:none;
@@ -250,14 +259,14 @@
     <div class="deck" id="deck">
 
       <!-- ===================== 1 — Capa ===================== -->
-      <section class="slide capa is-active" aria-label="Capa — CS MultSoft: Conquistas 2026 e estratégia 2027">
-        <img class="slide__bg" src="assets/cs-2027/equipe.jpg?v=1" alt="Equipe MultSoft reunida">
-        <img class="capa-logo an" style="--d:.1s" src="assets/erp-senior/logo-multsoft.webp?v=1" alt="MultSoft">
+      <section class="slide capa capa--fim is-active" aria-label="Capa — CS MultSoft: Conquistas 2026 e estratégia 2027">
+        <img class="slide__bg" src="assets/cs-2027/capa-equipe.jpg?v=1" alt="Equipe MultSoft reunida">
         <img class="capa-selo an" style="--d:.2s" src="assets/erp-senior/s3-40anos.webp?v=1" alt="40 anos">
         <div class="capa-bloco">
+          <img class="capa-logo an" style="--d:.1s" src="assets/erp-senior/logo-multsoft.webp?v=1" alt="MultSoft">
           <p class="capa-kicker an an--esq" style="--d:.2s">Customer Success</p>
           <h1 class="capa-tit an an--esq" style="--d:.3s">CS <span>MultSoft</span></h1>
-          <p class="capa-sub an an--esq" style="--d:.42s"><b>Conquistas 2026</b><br>e estratégia 2027</p>
+          <p class="capa-sub an an--esq" style="--d:.42s"><b>Conquistas 2026</b> e estratégia 2027</p>
           <div class="capa-fio an an--esq" style="--d:.52s"></div>
           <p class="capa-data an an--esq" style="--d:.6s">12 de dezembro de 2026</p>
         </div>
@@ -588,14 +597,14 @@
       </section>
 
       <!-- ===================== 21 — Obrigado ===================== -->
-      <section class="slide capa" aria-label="Obrigado">
-        <img class="slide__bg" src="assets/cs-2027/equipe-terraco.jpg?v=1" alt="Equipe MultSoft em confraternização" style="object-position:50% 40%">
-        <img class="capa-logo an" style="--d:.1s" src="assets/erp-senior/logo-multsoft.webp?v=1" alt="MultSoft">
+      <section class="slide capa capa--fim capa--obg" aria-label="Obrigado">
+        <img class="slide__bg" src="assets/cs-2027/final-selfie.jpg?v=1" alt="Equipe MultSoft fazendo uma selfie" style="object-position:50% 45%">
+        <!-- marca já aparece na foto -->
         <img class="capa-selo an" style="--d:.2s" src="assets/erp-senior/s3-40anos.webp?v=1" alt="40 anos">
         <div class="capa-bloco">
           <p class="capa-kicker an an--esq" style="--d:.2s">CS MultSoft · 2027</p>
           <h2 class="capa-tit an an--esq" style="--d:.3s">Obrigado.</h2>
-          <p class="capa-sub an an--esq" style="--d:.42s">Mais valor para os<br>nossos clientes, <b>juntos.</b></p>
+          <p class="capa-sub an an--esq" style="--d:.42s">Mais valor para os nossos clientes, <b>juntos.</b></p>
           <div class="capa-fio an an--esq" style="--d:.52s"></div>
         </div>
       </section>
@@ -604,13 +613,12 @@
   </div>
 
   <div class="controls" id="controls">
-    <a id="inicio" href="../index.html" target="_blank" rel="noopener" aria-label="Início — abrir apresentações (nova aba)" title="Início — apresentações">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    <button id="inicio" type="button" aria-label="Início — voltar ao primeiro slide" title="Início">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>
       </svg>
-    </a>
+    </button>
     <button id="prev" type="button" aria-label="Slide anterior">‹</button>
-    <output id="conta">1 / 1</output>
     <button id="next" type="button" aria-label="Próximo slide">›</button>
     <button id="fs" type="button" aria-label="Tela cheia" title="Tela cheia">
       <svg id="fs-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -647,7 +655,7 @@
       try{ localStorage.setItem(STORE, String(n)); }catch(e){}
       document.getElementById('prev').disabled = (n === 1);
       document.getElementById('next').disabled = (n === TOTAL);
-      document.getElementById('conta').textContent = n + ' / ' + TOTAL;
+      document.getElementById('inicio').disabled = (n === 1);
     }
     window.goToSlide = goToSlide;
     const avancar = () => goToSlide(current + 1), voltar = () => goToSlide(current - 1);
@@ -660,6 +668,8 @@
       else if(e.key === 'f' || e.key === 'F'){ toggleFs(); }
     });
     deck.addEventListener('click', avancar);
+    const controls0 = document.getElementById('controls'); controls0.addEventListener('click', (e) => e.stopPropagation());
+    document.getElementById('inicio').addEventListener('click', () => goToSlide(1));
     document.getElementById('prev').addEventListener('click', voltar);
     document.getElementById('next').addEventListener('click', avancar);
 
