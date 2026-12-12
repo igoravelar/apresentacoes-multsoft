@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>40 anos de MultLokinhos</title>
+<style>
+  /* Vídeo em tela inteira, sem som, repetindo sem parar. Clique ou tecla F: tela cheia. Espaço: pausa. */
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;}
+  video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block;cursor:pointer;}
+  .controls{position:fixed;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;background:rgba(15,25,12,.62);backdrop-filter:blur(6px);
+    padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:5;}
+  .controls.show{opacity:1;pointer-events:auto;}
+  .controls button{width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease;}
+  .controls button:hover{background:rgba(255,255,255,.3);}
+  body.parado video{cursor:pointer;}
+  body.sem-mouse, body.sem-mouse video{cursor:none;}
+</style>
+</head>
+<body>
+  <video id="v" src="assets/videos/multlokinhos-40-anos.mp4?v=1" poster="assets/videos/multlokinhos-40-anos.jpg?v=1"
+    autoplay muted loop playsinline preload="auto" aria-label="Vídeo 40 anos de MultLokinhos"></video>
+
+  <div class="controls" id="controls">
+    <button id="inicio" type="button" aria-label="Voltar ao início do vídeo" title="Voltar ao início">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14M19 5l-10 7 10 7z"/></svg>
+    </button>
+    <button id="pausa" type="button" aria-label="Pausar ou continuar" title="Pausar / continuar">
+      <svg id="ic-pausa" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+    </button>
+    <button id="fs" type="button" aria-label="Tela cheia" title="Tela cheia">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const v = document.getElementById('v'), controls = document.getElementById('controls'), icPausa = document.getElementById('ic-pausa');
+    function tocar(){ const p = v.play(); if(p && p.catch) p.catch(() => {}); }
+    function isFs(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+    function toggleFs(){
+      if(isFs()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+    }
+    function togglePausa(){ if(v.paused) tocar(); else v.pause(); }
+    function desenhaPausa(){ icPausa.innerHTML = v.paused ? '<path d="M7 5l12 7-12 7z"/>' : '<path d="M8 5v14M16 5v14"/>'; }
+    v.addEventListener('play', desenhaPausa); v.addEventListener('pause', desenhaPausa);
+    /* garantia extra do loop, caso o navegador pare no fim */
+    v.addEventListener('ended', () => { v.currentTime = 0; tocar(); });
+
+    v.addEventListener('click', toggleFs);
+    document.getElementById('fs').addEventListener('click', toggleFs);
+    document.getElementById('pausa').addEventListener('click', togglePausa);
+    document.getElementById('inicio').addEventListener('click', () => { v.currentTime = 0; tocar(); });
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'f' || e.key === 'F'){ toggleFs(); }
+      else if(e.key === ' '){ e.preventDefault(); togglePausa(); }
+      else if(e.key === 'Home'){ v.currentTime = 0; tocar(); }
+    });
+
+    /* controles e ponteiro somem quando o mouse fica parado */
+    let hideT;
+    function show(){ controls.classList.add('show'); document.body.classList.remove('sem-mouse'); clearTimeout(hideT);
+      hideT = setTimeout(() => { controls.classList.remove('show'); document.body.classList.add('sem-mouse'); }, 2200); }
+    window.addEventListener('mousemove', show);
+    controls.addEventListener('mouseenter', () => { clearTimeout(hideT); controls.classList.add('show'); });
+    controls.addEventListener('mouseleave', show);
+    tocar(); show();
+  </script>
+</body>
+</html>
